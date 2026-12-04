@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dedektif Panosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby tool, a bit of noir play, but working parts stay clear
+   IDEA a real detective's cork board in a wooden frame: polaroids, index cards, sticky notes, red string
+   PICTURE the board itself, full width under a slim header; timeline and contradiction report as tabs
+   COLOUR walnut frame #3a2518, cork #c99a62, paper whites, string red #c1121f, sticky yellow
+   TYPE Special Elite (typewriter, for cards and titles) + IBM Plex Sans for controls
+   LAYOUT one-screen app: header + tabs, board fills the rest; phone: board scrolls inside its frame */
+:root{color-scheme:light dark;--bg:light-dark(#efe7da,#14100c);--ink:light-dark(#1d1712,#efe6d8);--mute:light-dark(#6b5d4f,#b3a493);--wood:light-dark(#3a2518,#21150d);--wood2:light-dark(#563723,#372317);--cork:light-dark(#c99a62,#7d5c38);--cork2:light-dark(#b8854d,#6a4c2c);--paper:light-dark(#fffdf6,#e9e2d2);--pink:light-dark(#f7c9cf,#d9aab0);--sticky:light-dark(#fbe38a,#d9c46e);--red:#c1121f;--panel:light-dark(#fffaf1,#1f1913);--line:light-dark(#dccfbd,#3b3027)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+button:hover{border-color:var(--mute)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.card:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+button.on{background:var(--red);border-color:var(--red);color:#fff}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:9px 10px;width:100%}
+label{display:block;font-size:14px;color:var(--mute)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--ink)}
+header{background:var(--wood);color:#f3e6d3;padding:10px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+header h1{font:400 clamp(24px,3vw,34px)/1.05 "Special Elite",monospace;margin:0;letter-spacing:-.01em}
+#caseTitle{font:400 18px "Special Elite",monospace;background:transparent;border:0;border-bottom:1px dashed #a3866a;border-radius:0;color:#f3e6d3;width:min(340px,100%);padding:6px 2px}
+header select{width:auto;background:var(--wood2);color:#f3e6d3;border-color:#6d4a33;min-height:44px}
+header button{background:var(--wood2);color:#f3e6d3;border-color:#6d4a33}
+.grow{flex:1}
+nav{display:flex;gap:4px;background:var(--wood);padding:0 max(16px,2vw);overflow-x:auto}
+nav button{border:0;border-radius:8px 8px 0 0;background:transparent;color:#d8c4aa;flex:none}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+nav .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;line-height:22px}
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+.view{display:none;flex:1;min-height:0}
+.view.show{display:flex;flex-direction:column}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(16px,2vw);align-items:center}
+.tools .hint{font-size:14px;color:var(--mute)}
+.frame{flex:1;min-height:420px;margin:0 max(16px,2vw) 16px;border:14px solid var(--wood2);border-radius:6px;box-shadow:inset 0 0 0 2px var(--wood),0 6px 18px rgba(0,0,0,.25);overflow:auto;background:var(--cork)}
+#board{position:relative;width:1500px;height:960px;background-color:var(--cork);background-image:radial-gradient(var(--cork2) 1.2px,transparent 1.6px),radial-gradient(color-mix(in srgb,var(--cork2) 60%,#fff) 1px,transparent 1.4px);background-size:9px 11px,13px 7px;background-position:0 0,4px 3px}
+#strings{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#strings .hit{pointer-events:stroke;cursor:pointer}
+#strings text{font:14px "Special Elite",monospace;fill:#1d1712}
+.card{position:absolute;z-index:2;color:#1d1712;font:15px/1.35 "Special Elite",monospace;box-shadow:2px 4px 8px rgba(0,0,0,.3);touch-action:none;cursor:grab;user-select:none}
+.card.drag{cursor:grabbing;box-shadow:6px 12px 22px rgba(0,0,0,.35);z-index:4}
+.card.pick{outline:3px solid var(--red);outline-offset:3px}
+.card h3{font:inherit;font-size:16px;margin:0 0 4px}
+.card p{margin:0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .ops{position:absolute;right:2px;bottom:2px;display:none;gap:2px}
+.card:hover .ops,.card:focus-within .ops,.card.pick .ops{display:flex}
+.card .ops button{min-height:30px;min-width:30px;padding:0;font-size:15px;background:#fff;color:#1d1712;border-color:#ccc}
+.t-kisi{width:150px;background:#fff;padding:10px 10px 30px}
+.t-kisi .ph{height:110px;background:#2e2a27;display:block;margin-bottom:8px}
+.t-yer{width:180px;background:var(--paper);padding:10px 10px 28px;border-top:22px solid #5c7c8a}
+.t-ipucu{width:170px;background:var(--sticky);padding:16px 12px 30px}
+.t-ifade{width:210px;background:var(--paper) repeating-linear-gradient(#fffdf6 0 21px,#b9d3ea 21px 22px);padding:12px 12px 30px;border-top:3px solid var(--red)}
+.t-celiski{width:210px;background:var(--pink);padding:14px 12px 30px;border:2px dashed var(--red)}
+.wrap{padding:8px max(16px,2vw) 40px;max-width:1240px;width:100%;margin:0 auto;overflow-y:auto}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+h2{font:400 clamp(26px,3vw,36px)/1.05 "Special Elite",monospace;margin:14px 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px}
+form.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+form.box h3{margin:0;font-size:17px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.day{font:400 20px "Special Elite",monospace;margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.ev{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.ev time{font:400 24px/1 "Special Elite",monospace;white-space:nowrap}
+.ev time small{display:block;font:13px "IBM Plex Sans",sans-serif;color:var(--mute);margin-top:4px}
+.ev .k{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--line);margin-right:6px}
+.ev .k.i{background:#cfe0f0;color:#10314f}
+.ev.bad{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 14%,transparent),transparent 60%)}
+.ev.bad time{color:var(--red)}
+.ev .meta{font-size:14px;color:var(--mute)}
+.ev button,.row-del{min-height:36px;padding:0 10px;font-size:14px}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
+.cf{border:1px solid var(--line);border-left:6px solid var(--red);border-radius:10px;background:var(--panel);padding:14px 16px;margin-bottom:14px}
+.cf h3{margin:0 0 10px;font-size:17px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:8px;align-items:stretch}
+.vs .side{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:15px}
+.vs .side b{display:block;font:400 19px "Special Elite",monospace}
+.vs .x{display:grid;place-items:center;font:400 22px "Special Elite",monospace;color:var(--red)}
+.cf .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.big{font:400 clamp(48px,7vw,72px)/1 "Special Elite",monospace;color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.nw{white-space:nowrap}
+.scroll{overflow-x:auto}
+.ovl{position:fixed;inset:0;background:rgba(10,6,3,.55);display:none;place-items:center;z-index:20;padding:16px}
+.ovl.show{display:grid}
+.dlg{background:var(--panel);border-radius:14px;padding:18px;width:min(460px,100%);display:grid;gap:12px;max-height:90vh;overflow:auto}
+.dlg h3{margin:0;font:400 22px "Special Elite",monospace}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.danger{color:var(--red)}
+details{margin:24px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header{gap:8px}.frame{border-width:8px;margin:0 8px 8px}.two{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:64px minmax(0,1fr)}.ev>button{grid-column:2;justify-self:start}.ev time{font-size:19px}.vs{grid-template-columns:minmax(0,1fr)}.vs .x{height:24px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <h1>Dedektif Panosu</h1>
+  <input id="caseTitle" aria-label="Vaka adı">
+  <span class="grow"></span>
+  <select id="caseSel" aria-label="Vaka seç"></select>
+  <button id="newCase">+ Yeni vaka</button>
+</header>
+<nav role="tablist">
+  <button role="tab" data-v="pano" aria-selected="true">Mantar pano</button>
+  <button role="tab" data-v="zaman" aria-selected="false">Zaman çizelgesi</button>
+  <button role="tab" data-v="ifade" aria-selected="false">İfadeler</button>
+  <button role="tab" data-v="celiski" aria-selected="false">Çelişki raporu<span class="n" id="nC">0</span></button>
+</nav>
+<main>
+  <section class="view show" id="v-pano">
+    <div class="tools">
+      <button data-add="kisi">+ Kişi</button>
+      <button data-add="yer">+ Yer</button>
+      <button data-add="ipucu">+ İpucu</button>
+      <button data-add="ifade">+ İfade notu</button>
+      <button id="linkBtn" aria-pressed="false">Kırmızı ip bağla</button>
+      <button id="undoBtn">Geri al</button>
+      <span class="hint" id="hint">Kartları sürükle · çift tıkla düzenle · ipe tıkla etiketle</span>
+    </div>
+    <div class="frame"><div id="board"><svg id="strings"></svg></div></div>
+  </section>
+
+  <section class="view" id="v-zaman">
+    <div class="wrap cols">
+      <div>
+        <h2>Zaman çizelgesi</h2>
+        <p class="sub">Olaylar ve ifadeler tek akışta. Kırmızı satırlar bir çelişkiye karışıyor.</p>
+        <div id="tl"></div>
+      </div>
+      <form class="box" id="evForm">
+        <h3>Olay ekle</h3>
+        <div class="two">
+          <label>Zaman<input type="datetime-local" id="evT" required></label>
+          <label>Süre (dk)<input type="number" id="evD" min="0" value="15"></label>
+        </div>
+        <label>Yer<input id="evP" list="places" placeholder="ör. Sahil yolu"></label>
+        <label>İlgili kişiler (virgülle)<input id="evW" list="people"></label>
+        <label>Ne oldu?<textarea id="evX" rows="3" required></textarea></label>
+        <label>Kaynak<input id="evS" placeholder="Kamera, telefon kaydı, canlı yayın…"></label>
+        <button type="submit">Çizelgeye ekle</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="view" id="v-ifade">
+    <div class="wrap">
+      <h2>İfadeler</h2>
+      <p class="sub">Kim, kimin hakkında, ne zaman, nerede olduğunu söyledi? Çelişki raporu buradan hesaplanır.</p>
+      <div class="cols">
+        <div class="scroll"><table class="stack" id="stTable"></table></div>
+        <form class="box" id="stForm">
+          <h3>İfade ekle</h3>
+          <div class="two">
+            <label>İfadeyi veren<input id="stBy" list="people" required></label>
+            <label>Hakkında<input id="stAb" list="people" required></label>
+          </div>
+          <div class="two">
+            <label>Başlangıç<input type="datetime-local" id="stF" required></label>
+            <label>Bitiş<input type="datetime-local" id="stTo"></label>
+          </div>
+          <label>Bulunduğu yer<input id="stP" list="places" required></label>
+          <label>Söylediği<textarea id="stX" rows="3"></textarea></label>
+          <label>Kaynak<input id="stS" placeholder="Canlı yayın, tutanak…"></label>
+          <button type="submit">İfadeyi kaydet</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-celiski">
+    <div class="wrap">
+      <div style="display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap">
+        <div class="big" id="cBig">0</div>
+        <div class="grow"><h2 id="cTitle">çelişki</h2><p class="sub" style="margin:0">Aynı kişi, aynı saatte iki farklı yerde gösteriliyorsa burada çıkar.</p></div>
+        <button id="copyRep">Raporu kopyala</button>
+      </div>
+      <div id="cList" style="margin-top:18px"></div>
+      <details>
+        <summary>Yedekle / yükle (JSON)</summary>
+        <p class="note">Bu vakanın verisi aşağıda. Kopyalayıp sakla ya da başka bir vakayı yapıştırıp yükle.</p>
+        <textarea id="json" rows="8" style="font:13px monospace"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button id="jsonLoad">Yapıştırılanı yeni vaka olarak yükle</button><button id="delCase" class="danger">Bu vakayı sil</button></div>
+      </details>
+    </div>
+  </section>
+</main>
+<p class="note" style="margin:0 max(16px,2vw) 8px">Örnek vaka tamamen kurgusaldır; veriler yalnızca bu tarayıcıda saklanır.</p>
+
+<datalist id="people"></datalist><datalist id="places"></datalist>
+
+<div class="ovl" id="ovl"><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const norm=s=>String(s||'').trim().toLocaleLowerCase('tr');
+const KEY='dedektif-panosu-v1';
+const W={kisi:150,yer:180,ipucu:170,ifade:210,celiski:210};
+const TYPE_TR={kisi:'Kişi',yer:'Yer',ipucu:'İpucu',ifade:'İfade notu',celiski:'Çelişki'};
+
+function sample(){
+  const c=(id,type,title,text,x,y)=>({id,type,title,text,x,y});
+  return{id:uid(),title:'Vaka: Deniz Kaya kayıp (örnek)',
+  cards:[
+    c('p1','kisi','Deniz Kaya','Kayıp, 34',640,40),
+    c('p2','kisi','Murat Kaya','Eşi',260,70),
+    c('p3','kisi','Elif Demir','Komşu, tanık',90,420),
+    c('p4','kisi','Kemal Usta','Bakkal',470,470),
+    c('p5','kisi','Burak Şen','İş arkadaşı',1050,90),
+    c('y1','yer','Sahil yolu','Son sinyal burada: 21:52',820,380),
+    c('y2','yer','Kemal\'in bakkalı','Eve 4 dk yürüme',300,700),
+    c('i1','ipucu','Gri sedan','MOBESE 21:20, plakanın son iki hanesi Murat\'ın arabasıyla aynı',1080,400),
+    c('i2','ipucu','Telefon','Deniz 19:45\'te annesini aradı, sesi gergindi',980,700),
+    c('f1','ifade','Murat','"Bütün akşam evdeydim. Deniz 21:00\'de çıktı."',30,160),
+    c('f2','ifade','Burak','"O gece vardiyadaydım, hiç çıkmadım."',1260,330)
+  ],
+  links:[
+    {id:uid(),a:'p2',b:'i1',label:'aynı araba?'},
+    {id:uid(),a:'p1',b:'y1',label:'son sinyal'},
+    {id:uid(),a:'p3',b:'y1',label:'21:15 gördü'},
+    {id:uid(),a:'p5',b:'f2',label:''},
+    {id:uid(),a:'p2',b:'f1',label:''},
+    {id:uid(),a:'p4',b:'y2',label:''},
+    {id:uid(),a:'p1',b:'i2',label:''},
+    {id:uid(),a:'p1',b:'p5',label:'sahilde konuştular'}
+  ],
+  events:[
+    {id:uid(),t:'2026-11-11T19:45',dur:6,place:'Ev',who:['Deniz Kaya'],text:'Deniz annesini aradı',source:'Telefon kaydı'},
+    {id:uid(),t:'2026-11-11T21:20',dur:2,place:'Sahil yolu',who:[],text:'Gri sedan kameraya girdi',source:'MOBESE'},
+    {id:uid(),t:'2026-11-11T21:52',dur:1,place:'Sahil yolu',who:['Deniz Kaya'],text:'Telefonun son sinyali',source:'Baz istasyonu'},
+    {id:uid(),t:'2026-11-12T09:30',dur:30,place:'Karakol',who:['Murat Kaya'],text:'Kayıp başvurusu yapıldı',source:'Tutanak'},
+    {id:uid(),t:'2026-11-14T14:10',dur:60,place:'Stüdyo',who:['Murat Kaya','Elif Demir'],text:'Canlı yayında yüzleşme',source:'Canlı yayın'}
+  ],
+  statements:[
+    {id:uid(),by:'Murat Kaya',about:'Murat Kaya',from:'2026-11-11T20:00',to:'2026-11-11T23:30',place:'Ev',text:'Bütün akşam evdeydim.',source:'Canlı yayın'},
+    {id:uid(),by:'Murat Kaya',about:'Deniz Kaya',from:'2026-11-11T21:00',to:'',place:'Ev',text:'Deniz 21:00\'de evden çıktı.',source:'Canlı yayın'},
+    {id:uid(),by:'Kemal Usta',about:'Deniz Kaya',from:'2026-11-11T21:10',to:'2026-11-11T21:15',place:'Bakkal',text:'Sigara aldı, telaşlıydı.',source:'Canlı yayın'},
+    {id:uid(),by:'Elif Demir',about:'Murat Kaya',from:'2026-11-11T21:15',to:'2026-11-11T21:30',place:'Sahil yolu',text:'Murat\'ın arabasını sahil yolunda gördüm, içinde o vardı.',source:'Canlı yayın'},
+    {id:uid(),by:'Elif Demir',about:'Deniz Kaya',from:'2026-11-11T21:40',to:'2026-11-11T21:50',place:'Sahil yolu',text:'Deniz biriyle tartışıyordu.',source:'Telefonla bağlandı'},
+    {id:uid(),by:'Elif Demir',about:'Burak Şen',from:'2026-11-11T21:40',to:'2026-11-11T21:50',place:'Sahil yolu',text:'Tartıştığı kişi Burak\'tı.',source:'Telefonla bağlandı'},
+    {id:uid(),by:'Burak Şen',about:'Burak Şen',from:'2026-11-11T20:30',to:'2026-11-11T23:00',place:'İş yeri',text:'Gece vardiyasındaydım.',source:'Canlı yayın'},
+    {id:uid(),by:'Kemal Usta',about:'Murat Kaya',from:'2026-11-11T22:00',to:'2026-11-11T22:10',place:'Bakkal',text:'Murat ekmek almaya geldi, üstü ıslaktı.',source:'Canlı yayın'}
+  ]};
+}
+
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const hot=window.claude?.hot?.data;
+if(hot&&hot.cases)S=hot;
+if(!S||!Array.isArray(S.cases)||!S.cases.length)S={cases:[sample()],cur:0,view:'pano'};
+window.claude?.hot?.snapshot?.(()=>S);
+const hist=[];
+let linking=false,pickA=null;
+const C=()=>S.cases[S.cur]||S.cases[0];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function mut(fn){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();fn();save();render()}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)}
+
+const fmtT=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})};
+const fmtD=s=>{const d=new Date(s);return isNaN(d)?'Tarihsiz':d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const dayKey=s=>String(s||'').slice(0,10);
+function hash(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return h}
+
+/* ---------- contradictions ---------- */
+function observations(c){
+  const o=[];
+  for(const s of c.statements){const a=+new Date(s.from);if(isNaN(a)||!s.place)continue;const b=s.to?+new Date(s.to):a;
+    o.push({src:s.id,subj:s.about,by:s.by,self:norm(s.by)===norm(s.about),a,b:Math.max(a,b),place:s.place,text:s.text,kind:'İfade'})}
+  for(const e of c.events){const a=+new Date(e.t);if(isNaN(a)||!e.place)continue;
+    for(const w of e.who||[])o.push({src:e.id,subj:w,by:e.source||'Kayıt',self:false,a,b:a+(+e.dur||0)*60000,place:e.place,text:e.text,kind:'Kayıt'})}
+  return o}
+function conflicts(c){
+  const o=observations(c),out=[];
+  for(let i=0;i<o.length;i++)for(let j=i+1;j<o.length;j++){const x=o[i],y=o[j];
+    if(x.src===y.src||norm(x.subj)!==norm(y.subj)||norm(x.place)===norm(y.place))continue;
+    if(x.a<=y.b&&y.a<=x.b){const [p,q]=y.self&&!x.self?[y,x]:[x,y];
+      out.push({p,q,subj:p.subj,self:p.self,start:Math.max(x.a,y.a)})}}
+  return out.sort((m,n)=>(n.self-m.self)||(m.start-n.start))}
+const range=o=>{const a=new Date(o.a),b=new Date(o.b);const f=d=>d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});return o.a===o.b?f(a):f(a)+'–'+f(b)};
+const verdict=k=>k.self?`${k.subj} kendi ifadesinde "${k.p.place}" diyor, ${k.q.by} ise aynı saatte "${k.q.place}" diyor.`:`${k.p.by} ve ${k.q.by}, ${k.subj} için aynı saatte farklı yerler söylüyor.`;
+
+/* ---------- board ---------- */
+const board=$('#board'),svg=$('#strings');
+function cardHTML(k){
+  const rot=(hash(k.id)%5)*0.7;
+  const ph=k.type==='kisi'?`<svg class="ph" viewBox="0 0 100 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="100" height="80" fill="hsl(${Math.abs(hash(k.title))%360} 22% 34%)"/><circle cx="50" cy="34" r="15" fill="#1b1816"/><path d="M18 82c4-22 18-30 32-30s28 8 32 30z" fill="#1b1816"/><rect width="100" height="80" fill="url(#gl)" opacity=".35"/></svg>`:'';
+  return`<div class="card t-${k.type}${pickA===k.id?' pick':''}" data-id="${esc(k.id)}" tabindex="0" style="left:${k.x}px;top:${k.y}px;transform:rotate(${rot}deg)">${ph}<h3>${esc(k.title)}</h3><p>${esc(k.text)}</p><div class="ops"><button data-op="edit" aria-label="Düzenle">✎</button><button data-op="del" aria-label="Sil">×</button></div></div>`}
+function pin(id){const el=board.querySelector(`.card[data-id="${CSS.escape(id)}"]`);if(!el)return null;return{x:el.offsetLeft+el.offsetWidth/2,y:el.offsetTop+10}}
+function drawStrings(){
+  const c=C();let h='<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+  const pins=new Set();
+  for(const l of c.links){const A=pin(l.a),B=pin(l.b);if(!A||!B)continue;pins.add(l.a);pins.add(l.b);
+    const mx=(A.x+B.x)/2,my=(A.y+B.y)/2+Math.min(40,Math.hypot(B.x-A.x,B.y-A.y)/10);
+    const d=`M${A.x} ${A.y}Q${mx} ${my} ${B.x} ${B.y}`;
+    h+=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2" transform="translate(2 3)"/><path d="${d}" fill="none" stroke="${'#c1121f'}" stroke-width="2.4"/><path class="hit" data-l="${esc(l.id)}" d="${d}" fill="none" stroke="transparent" stroke-width="16"/>`;
+    if(l.label){const tx=(A.x+2*mx+B.x)/4,ty=(A.y+2*my+B.y)/4,w=l.label.length*8.4+14;
+      h+=`<g class="hit" data-l="${esc(l.id)}" style="pointer-events:all;cursor:pointer"><rect x="${tx-w/2}" y="${ty-12}" width="${w}" height="24" fill="#fffdf6" stroke="#c1121f" transform="rotate(-2 ${tx} ${ty})"/><text x="${tx}" y="${ty+5}" text-anchor="middle" transform="rotate(-2 ${tx} ${ty})">${esc(l.label)}</text></g>`}}
+  for(const k of c.cards){const P=pin(k.id);if(!P)continue;
+    h+=`<circle cx="${P.x+1}" cy="${P.y+2}" r="7" fill="rgba(0,0,0,.3)"/><circle cx="${P.x}" cy="${P.y}" r="7" fill="${pins.has(k.id)?'#c1121f':'#2a6fdb'}"/><circle cx="${P.x-2}" cy="${P.y-2}" r="2.2" fill="#fff" opacity=".7"/>`}
+  svg.innerHTML=h}
+function renderBoard(){board.querySelectorAll('.card').forEach(e=>e.remove());board.insertAdjacentHTML('beforeend',C().cards.map(cardHTML).join(''));drawStrings()}
+
+let drag=null;
+board.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.card');if(!el||e.target.closest('button'))return;
+  const id=el.dataset.id;
+  if(linking){if(!pickA){pickA=id;el.classList.add('pick');$('#hint').textContent='Şimdi bağlanacak ikinci kartı seç';}
+    else if(pickA!==id){const a=pickA;pickA=null;mut(()=>C().links.push({id:uid(),a,b:id,label:''}));$('#hint').textContent='Bağlandı. Bir sonraki ilk kartı seç ya da modu kapat';}
+    return}
+  const k=C().cards.find(c=>c.id===id);
+  drag={el,k,sx:e.clientX,sy:e.clientY,ox:k.x,oy:k.y,moved:false,snap:JSON.stringify(S)};
+  el.setPointerCapture(e.pointerId);el.classList.add('drag')});
+board.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;
+  drag.k.x=Math.max(0,Math.min(1500-W[drag.k.type],drag.ox+dx));drag.k.y=Math.max(0,Math.min(900,drag.oy+dy));
+  drag.el.style.left=drag.k.x+'px';drag.el.style.top=drag.k.y+'px';drawStrings()});
+const endDrag=()=>{if(!drag)return;drag.el.classList.remove('drag');if(drag.moved){hist.push(drag.snap);save()}drag=null};
+board.addEventListener('pointerup',endDrag);board.addEventListener('pointercancel',endDrag);
+board.addEventListener('dblclick',e=>{const el=e.target.closest('.card');if(el)editCard(el.dataset.id)});
+board.addEventListener('keydown',e=>{const el=e.target.closest('.card');if(el&&e.key==='Enter'&&e.target===el)editCard(el.dataset.id)});
+board.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-op]');if(b){const id=b.closest('.card').dataset.id;
+    if(b.dataset.op==='edit')editCard(id);else mut(()=>{const c=C();c.cards=c.cards.filter(k=>k.id!==id);c.links=c.links.filter(l=>l.a!==id&&l.b!==id)});return}
+  const h=e.target.closest('[data-l]');if(h)editLink(h.dataset.l)});
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.add,f=$('.frame');
+  const k={id:uid(),type:t,title:'Yeni '+TYPE_TR[t].toLocaleLowerCase('tr'),text:'',x:Math.round(f.scrollLeft+40+Math.random()*120),y:Math.round(f.scrollTop+40+Math.random()*80)};
+  mut(()=>C().cards.push(k));editCard(k.id)});
+$('#linkBtn').onclick=()=>{linking=!linking;pickA=null;const b=$('#linkBtn');b.classList.toggle('on',linking);b.setAttribute('aria-pressed',linking);
+  $('#hint').textContent=linking?'Bağlamak için ilk kartı seç':'Kartları sürükle · çift tıkla düzenle · ipe tıkla etiketle';renderBoard()};
+$('#undoBtn').onclick=()=>{const h=hist.pop();if(!h){toast('Geri alınacak bir şey yok');return}S=JSON.parse(h);save();render();toast('Geri alındı')};
+
+/* ---------- dialogs ---------- */
+const ovl=$('#ovl'),dlg=$('#dlg');
+function open(html,onSave,onDel){dlg.innerHTML=html+`<div class="acts">${onDel?'<button data-x="del" class="danger">Sil</button><span class="grow"></span>':''}<button data-x="no">Vazgeç</button><button data-x="ok" class="on">Kaydet</button></div>`;
+  ovl.classList.add('show');dlg.querySelector('input,textarea')?.focus();
+  dlg.onclick=e=>{const x=e.target.dataset.x;if(!x)return;if(x==='ok')onSave();if(x==='del')onDel();close()};
+  dlg.onkeydown=e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.tagName==='INPUT'){onSave();close()}}}
+function close(){ovl.classList.remove('show')}
+ovl.addEventListener('click',e=>{if(e.target===ovl)close()});
+function editCard(id){const k=C().cards.find(c=>c.id===id);if(!k)return;
+  open(`<h3>Kartı düzenle</h3><label>Tür<select id="dT">${Object.keys(TYPE_TR).map(t=>`<option value="${t}"${t===k.type?' selected':''}>${TYPE_TR[t]}</option>`).join('')}</select></label><label>Başlık<input id="dH" value="${esc(k.title)}"></label><label>Not<textarea id="dX" rows="4">${esc(k.text)}</textarea></label>`,
+  ()=>mut(()=>{k.type=$('#dT').value;k.title=$('#dH').value.trim()||'Adsız';k.text=$('#dX').value}),
+  ()=>mut(()=>{const c=C();c.cards=c.cards.filter(x=>x.id!==id);c.links=c.links.filter(l=>l.a!==id&&l.b!==id)}))}
+function editLink(id){const l=C().links.find(x=>x.id===id);if(!l)return;
+  open(`<h3>Kırmızı ip</h3><label>Etiket<input id="dL" value="${esc(l.label)}" placeholder="ör. aynı araba?"></label>`,
+  ()=>mut(()=>{l.label=$('#dL').value.trim()}),()=>mut(()=>{C().links=C().links.filter(x=>x.id!==id)}))}
+
+/* ---------- timeline ---------- */
+function renderTimeline(c,cf){
+  const bad=new Set(cf.flatMap(k=>[k.p.src,k.q.src]));
+  const items=[...c.events.map(e=>({id:e.id,kind:'olay',t:e.t,end:e.dur?new Date(+new Date(e.t)+e.dur*60000):null,text:e.text,place:e.place,who:(e.who||[]).join(', '),source:e.source})),
+    ...c.statements.map(s=>({id:s.id,kind:'ifade',t:s.from,end:s.to?new Date(s.to):null,text:`${s.by}: "${s.text||'…'}"`,place:s.place,who:s.about,source:s.source}))]
+    .sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+  if(!items.length){$('#tl').innerHTML='<div class="empty">Henüz olay yok. Sağdaki formdan ilk olayı ekle.</div>';return}
+  let h='',day='';
+  for(const it of items){if(dayKey(it.t)!==day){day=dayKey(it.t);h+=`<div class="day">${esc(fmtD(it.t))}</div>`}
+    const end=it.end&&+it.end!==+new Date(it.t)?it.end.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'';
+    h+=`<div class="ev${bad.has(it.id)?' bad':''}"><time>${esc(fmtT(it.t))}${end?`<small>${esc(end)}'e kadar</small>`:''}</time><div><span class="k${it.kind==='ifade'?' i':''}">${it.kind==='ifade'?'İfade':'Olay'}</span>${esc(it.text)}<div class="meta">${[it.place&&'Yer: '+esc(it.place),it.who&&(it.kind==='ifade'?'Hakkında: ':'Kişiler: ')+esc(it.who),it.source&&'Kaynak: '+esc(it.source)].filter(Boolean).join(' · ')}</div></div><button data-del="${esc(it.id)}" data-kind="${it.kind}" aria-label="Sil">Sil</button></div>`}
+  $('#tl').innerHTML=h}
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
+  mut(()=>{const c=C();if(b.dataset.kind==='olay')c.events=c.events.filter(x=>x.id!==id);else c.statements=c.statements.filter(x=>x.id!==id)})});
+$('#evForm').addEventListener('submit',e=>{e.preventDefault();
+  const ev={id:uid(),t:$('#evT').value,dur:+$('#evD').value||0,place:$('#evP').value.trim(),who:$('#evW').value.split(',').map(s=>s.trim()).filter(Boolean),text:$('#evX').value.trim(),source:$('#evS').value.trim()};
+  mut(()=>C().events.push(ev));['#evP','#evW','#evX','#evS'].forEach(s=>$(s).value='');toast('Olay eklendi')});
+
+/* ---------- statements ---------- */
+function renderStatements(c,cf){
+  const bad=new Set(cf.flatMap(k=>[k.p.src,k.q.src]));
+  const rows=[...c.statements].sort((a,b)=>a.from.localeCompare(b.from));
+  $('#stTable').innerHTML=rows.length?`<thead><tr><th>Veren</th><th>Hakkında</th><th>Saat</th><th>Yer</th><th>Söylediği</th><th></th></tr></thead><tbody>${rows.map(s=>`<tr${bad.has(s.id)?' style="color:var(--red)"':''}><td>${esc(s.by)}</td><td>${esc(s.about)}</td><td class="nw">${esc(range({a:+new Date(s.from),b:s.to?+new Date(s.to):+new Date(s.from)}))}</td><td>${esc(s.place)}</td><td>${esc(s.text)}</td><td><button class="row-del" data-sd="${esc(s.id)}">Sil</button></td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="empty">Henüz ifade yok.</td></tr></tbody>'}
+$('#stTable').addEventListener('click',e=>{const b=e.target.closest('[data-sd]');if(b)mut(()=>{C().statements=C().statements.filter(s=>s.id!==b.dataset.sd)})});
+$('#stForm').addEventListener('submit',e=>{e.preventDefault();
+  const s={id:uid(),by:$('#stBy').value.trim(),about:$('#stAb').value.trim(),from:$('#stF').value,to:$('#stTo').value,place:$('#stP').value.trim(),text:$('#stX').value.trim(),source:$('#stS').value.trim()};
+  if(s.to&&s.to<s.from){toast('Bitiş, başlangıçtan önce olamaz');return}
+  mut(()=>C().statements.push(s));['#stX','#stTo'].forEach(x=>$(x).value='');toast('İfade kaydedildi')});
+
+/* ---------- contradictions view ---------- */
+function renderConflicts(cf){
+  $('#nC').textContent=cf.length;$('#cBig').textContent=cf.length;
+  $('#cTitle').textContent=cf.length?'çelişki bulundu':'çelişki yok';
+  const side=o=>`<div class="side"><b>${esc(o.place)}</b>${esc(range(o))} · ${esc(o.kind)}: ${esc(o.by)}<div class="note">${esc(o.text||'')}</div></div>`;
+  $('#cList').innerHTML=cf.length?cf.map((k,i)=>`<div class="cf"><h3>${esc(k.subj)} · ${esc(new Date(k.start).toLocaleDateString('tr-TR',{day:'numeric',month:'long'}))} ${esc(range({a:k.start,b:k.start}))}</h3><div class="vs">${side(k.p)}<div class="x">≠</div>${side(k.q)}</div><p style="margin:10px 0 0">${esc(verdict(k))}</p><div class="acts"><button data-pin="${i}">Panoya iğnele</button></div></div>`).join('')
+    :'<div class="empty">Kayıtlı ifadeler ve olaylar birbiriyle tutarlı görünüyor.</div>';
+  $('#cList').onclick=e=>{const b=e.target.closest('[data-pin]');if(!b)return;const k=cf[+b.dataset.pin];
+    mut(()=>C().cards.push({id:uid(),type:'celiski',title:'Çelişki: '+k.subj,text:`${k.p.place} ≠ ${k.q.place}\n${range(k.p)} / ${range(k.q)}`,x:600+Math.round(Math.random()*200),y:600}));toast('Panoya iğnelendi')}}
+$('#copyRep').onclick=async()=>{const c=C(),cf=conflicts(c);
+  const txt=`${c.title}\nÇelişki raporu (${cf.length})\n\n`+cf.map((k,i)=>`${i+1}. ${k.subj}\n   A) ${k.p.by}: ${k.p.place}, ${range(k.p)}\n   B) ${k.q.by}: ${k.q.place}, ${range(k.q)}\n   → ${verdict(k)}`).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);toast('Rapor kopyalandı')}catch(e){$('#json').value=txt;$('details').open=true;toast('Kopyalanamadı, metin aşağıda')}};
+
+/* ---------- cases ---------- */
+$('#caseTitle').addEventListener('change',e=>mut(()=>{C().title=e.target.value.trim()||'Adsız vaka'}));
+$('#caseSel').onchange=e=>{S.cur=+e.target.value;hist.length=0;save();render()};
+$('#newCase').onclick=()=>mut(()=>{S.cases.push({id:uid(),title:'Yeni vaka',cards:[],links:[],events:[],statements:[]});S.cur=S.cases.length-1});
+$('#delCase').onclick=()=>{if(S.cases.length<2){toast('Son vaka silinemez');return}mut(()=>{S.cases.splice(S.cur,1);S.cur=0});toast('Vaka silindi, Geri al ile dönebilirsin')};
+$('#jsonLoad').onclick=()=>{try{const d=JSON.parse($('#json').value);if(!d||!Array.isArray(d.cards))throw 0;
+  const n={id:uid(),title:String(d.title||'İçe aktarılan vaka'),cards:d.cards,links:d.links||[],events:d.events||[],statements:d.statements||[]};
+  mut(()=>{S.cases.push(n);S.cur=S.cases.length-1});toast('Vaka yüklendi')}catch(e){toast('Geçerli bir vaka JSON\'u değil')}};
+
+function setView(v){S.view=v;document.querySelectorAll('nav [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('show',s.id==='v-'+v));save()}
+document.querySelectorAll('nav [role=tab]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+
+function render(){
+  if(S.cur>=S.cases.length)S.cur=0;
+  const c=C(),cf=conflicts(c);
+  $('#caseSel').innerHTML=S.cases.map((k,i)=>`<option value="${i}"${i===S.cur?' selected':''}>${esc(k.title)}</option>`).join('');
+  $('#caseTitle').value=c.title;
+  const ppl=new Set([...c.cards.filter(k=>k.type==='kisi').map(k=>k.title),...c.statements.flatMap(s=>[s.by,s.about]),...c.events.flatMap(e=>e.who||[])]);
+  const pl=new Set([...c.cards.filter(k=>k.type==='yer').map(k=>k.title),...c.statements.map(s=>s.place),...c.events.map(e=>e.place)].filter(Boolean));
+  $('#people').innerHTML=[...ppl].map(p=>`<option value="${esc(p)}">`).join('');
+  $('#places').innerHTML=[...pl].map(p=>`<option value="${esc(p)}">`).join('');
+  renderBoard();renderTimeline(c,cf);renderStatements(c,cf);renderConflicts(cf);
+  $('#json').value=JSON.stringify(c,null,1)}
+
+const start=()=>{render();setView(S.view||'pano')};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawStrings);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+}
+</script>
+</body>
+</html>
