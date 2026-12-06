@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000;
+    font-family: "DejaVu Sans", sans-serif; }
+  canvas { position: absolute; inset: 0; }
+  .ov { position: absolute; left: 0; width: 1080px; text-align: center; pointer-events: none; }
+  #title { top: 120px; font-size: 86px; font-weight: 900; color: #fff; line-height: 1.05;
+    -webkit-text-stroke: 12px #111; paint-order: stroke fill; transform-origin: 50% 50%; }
+  #title span { color: #ffd23a; }
+  #cap { top: 1300px; font-size: 104px; font-weight: 900; color: #fff; line-height: 1.1;
+    -webkit-text-stroke: 16px #111; paint-order: stroke fill; padding: 0 50px; box-sizing: border-box; }
+  #cap .w { display: inline-block; margin: 0 12px; }
+  #cap .on { color: #ffd23a; transform: scale(1.12); }
+  #hud { position: absolute; left: 50px; top: 430px; width: 300px; display: none;
+    background: rgba(10,10,20,.72); border: 8px solid #111; border-radius: 28px; padding: 22px 26px;
+    color: #fff; font-weight: 900; }
+  #hud .lab { font-size: 30px; color: #bbb; }
+  #hud .val { font-size: 56px; margin-bottom: 12px; }
+  #hud .bar { height: 26px; border-radius: 13px; background: #333; overflow: hidden; border: 4px solid #111; }
+  #hud .fill { height: 100%; width: 0; background: linear-gradient(90deg, #3dd36b, #ffd23a, #ff5a2a, #fff3a0); }
+  #timer { top: 300px; font-size: 200px; font-weight: 900; color: #ffd23a; display: none;
+    -webkit-text-stroke: 18px #111; paint-order: stroke fill; }
+  #timer small { display: block; font-size: 64px; color: #fff; }
+  .pin { position: absolute; font-size: 62px; font-weight: 900; color: #fff; padding: 10px 26px;
+    border-radius: 22px; border: 7px solid #111; display: none; white-space: nowrap; transform: translate(-50%, -50%); }
+  #pinTR { background: #e3262f; }
+  #pinPA { background: #1f7ae0; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #brand { position: absolute; right: 40px; top: 40px; font-size: 34px; font-weight: 900; color: #fff;
+    background: rgba(0,0,0,.45); padding: 10px 22px; border-radius: 20px; }
+</style>
+</head>
+<body>
+<div id="title" class="ov"></div>
+<div id="hud"><div class="lab">DERİNLİK</div><div class="val" id="dep">0 km</div>
+  <div class="lab">SICAKLIK</div><div class="val" id="tmp">15°C</div><div class="bar"><div class="fill" id="fill"></div></div></div>
+<div id="timer" class="ov"></div>
+<div id="pinTR" class="pin">TÜRKİYE</div>
+<div id="pinPA" class="pin">PASİFİK OKYANUSU</div>
+<div id="cap" class="ov"></div>
+<div id="brand">NE OLURDU? #1</div>
+<div id="flash"></div>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
