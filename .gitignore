@@ -1,0 +1,3 @@
+.venv-blender/
+__pycache__/
+*.blend1

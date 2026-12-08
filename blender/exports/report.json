@@ -1,0 +1,92 @@
+[
+  {
+    "name": "cottage",
+    "meshes": [
+      {
+        "mesh": "Cottage",
+        "tris": 248,
+        "size_studs": [
+          13.92,
+          11.6,
+          10.97
+        ]
+      }
+    ],
+    "total_tris": 248
+  },
+  {
+    "name": "gold_coin",
+    "meshes": [
+      {
+        "mesh": "GoldCoin",
+        "tris": 272,
+        "size_studs": [
+          2.08,
+          0.34,
+          2.08
+        ]
+      }
+    ],
+    "total_tris": 272
+  },
+  {
+    "name": "lowpoly_tree",
+    "meshes": [
+      {
+        "mesh": "PineTree",
+        "tris": 80,
+        "size_studs": [
+          5.19,
+          5.29,
+          8.88
+        ]
+      }
+    ],
+    "total_tris": 80
+  },
+  {
+    "name": "rock_cluster",
+    "meshes": [
+      {
+        "mesh": "RockCluster",
+        "tris": 60,
+        "size_studs": [
+          5.13,
+          3.09,
+          2.34
+        ]
+      }
+    ],
+    "total_tris": 60
+  },
+  {
+    "name": "sword",
+    "meshes": [
+      {
+        "mesh": "Sword",
+        "tris": 128,
+        "size_studs": [
+          1.5,
+          0.43,
+          5.1
+        ]
+      }
+    ],
+    "total_tris": 128
+  },
+  {
+    "name": "treasure_chest",
+    "meshes": [
+      {
+        "mesh": "TreasureChest",
+        "tris": 228,
+        "size_studs": [
+          4.0,
+          2.83,
+          2.88
+        ]
+      }
+    ],
+    "total_tris": 228
+  }
+]
