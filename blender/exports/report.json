@@ -15,6 +15,21 @@
     "total_tris": 248
   },
   {
+    "name": "gift",
+    "meshes": [
+      {
+        "mesh": "Gift",
+        "tris": 332,
+        "size_studs": [
+          4.36,
+          4.36,
+          5.21
+        ]
+      }
+    ],
+    "total_tris": 332
+  },
+  {
     "name": "gold_coin",
     "meshes": [
       {
@@ -28,6 +43,21 @@
       }
     ],
     "total_tris": 272
+  },
+  {
+    "name": "launcher",
+    "meshes": [
+      {
+        "mesh": "Launcher",
+        "tris": 792,
+        "size_studs": [
+          8.8,
+          8.8,
+          9.73
+        ]
+      }
+    ],
+    "total_tris": 792
   },
   {
     "name": "lowpoly_tree",
@@ -58,6 +88,21 @@
       }
     ],
     "total_tris": 60
+  },
+  {
+    "name": "snowman",
+    "meshes": [
+      {
+        "mesh": "Snowman",
+        "tris": 526,
+        "size_studs": [
+          5.03,
+          3.2,
+          6.87
+        ]
+      }
+    ],
+    "total_tris": 526
   },
   {
     "name": "sword",

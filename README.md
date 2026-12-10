@@ -17,6 +17,10 @@
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
 
+## 🎁 Oyun: Hediyeyi Uzaya Fırlat
+
+Yılbaşı temalı, sürekli artan bir Roblox oyunu. Kurulum ve detaylar: [game/README.md](game/README.md)
+
 ## Roblox + Blender atölyesi
 
 Claude'un Roblox oyunları için **Blender'da script ile** low-poly modeller ürettiği çalışma alanı.
