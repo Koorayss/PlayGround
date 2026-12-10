@@ -69,21 +69,67 @@ local function withRetries(fn)
 	return false, lastErr
 end
 
+-- Oturum kilidi: aynı oyuncunun verisi aynı anda iki sunucuda açık olmasın.
+-- Kilidi tutan sunucu kayıt sırasında süreyi tazeler; LOCK_EXPIRE saniyedir tazelenmeyen kilit
+-- (çöken sunucu) devralınabilir. Oyuncu sunucu değiştirince eski sunucu kilidi bırakana kadar bekleriz.
+local LOCK_EXPIRE = AUTOSAVE_SECONDS * 3
+local LOAD_ATTEMPTS = 8
+
+local function lockIsOurs(lock): boolean
+	return type(lock) == "table" and lock.JobId == game.JobId
+end
+
+local function lockIsActive(lock): boolean
+	return type(lock) == "table" and lock.JobId ~= game.JobId and os.time() - (lock.Time or 0) < LOCK_EXPIRE
+end
+
 function DataService.Load(player: Player)
 	local data, canSave = nil, false
 	if store then
-		local ok, result = withRetries(function()
-			return store:GetAsync(keyFor(player))
-		end)
-		if ok then
-			data = result
-			canSave = true
-		else
-			warn("[DataService] Yüklenemedi:", player.Name, result)
+		for attempt = 1, LOAD_ATTEMPTS do
+			local locked = false
+			local ok, result = withRetries(function()
+				return store:UpdateAsync(keyFor(player), function(stored)
+					stored = type(stored) == "table" and stored or {}
+					-- son denemede kilit hâlâ duruyorsa sunucu çökmüş sayılır ve kilit devralınır
+					if lockIsActive(stored.SessionLock) and attempt < LOAD_ATTEMPTS then
+						locked = true
+						return nil -- yazma, sadece oku
+					end
+					locked = false
+					stored.SessionLock = { JobId = game.JobId, Time = os.time() }
+					return stored
+				end)
+			end)
+			if not ok then
+				warn("[DataService] Yüklenemedi:", player.Name, result)
+				break
+			end
+			if not locked then
+				data = result
+				canSave = true
+				break
+			end
+			if not player.Parent then
+				return nil
+			end
+			task.wait(5) -- eski sunucunun kaydedip kilidi bırakmasını bekle
 		end
 	end
 	data = reconcile(type(data) == "table" and data or {}, defaultData())
 	if not player.Parent then
+		-- oyuncu yükleme sırasında çıktı: kilidi bırak
+		if canSave then
+			pcall(function()
+				store:UpdateAsync(keyFor(player), function(stored)
+					if type(stored) == "table" and lockIsOurs(stored.SessionLock) then
+						stored.SessionLock = nil
+						return stored
+					end
+					return nil
+				end)
+			end)
+		end
 		return nil
 	end
 	profiles[player] = { Data = data, CanSave = canSave }
@@ -105,25 +151,39 @@ function DataService.WaitFor(player: Player, timeout: number?)
 	return DataService.Get(player)
 end
 
-function DataService.Save(player: Player)
+-- release = true: oyuncu çıkıyor, kilidi bırak
+function DataService.Save(player: Player, release: boolean?)
 	local profile = profiles[player]
 	if not profile or not profile.CanSave or not store then
 		return
 	end
 	profile.Data.LastOnline = os.time()
 	local snapshot = table.clone(profile.Data)
+	snapshot.SessionLock = if release then nil else { JobId = game.JobId, Time = os.time() }
+	local lostLock = false
 	local ok, err = withRetries(function()
-		store:UpdateAsync(keyFor(player), function()
+		store:UpdateAsync(keyFor(player), function(stored)
+			-- kilit başka sunucuya geçtiyse onun verisini ezme
+			if type(stored) == "table" and stored.SessionLock and not lockIsOurs(stored.SessionLock) then
+				lostLock = true
+				return nil
+			end
 			return snapshot
 		end)
 	end)
-	if not ok then
+	if lostLock then
+		profile.CanSave = false
+		warn("[DataService] Kilit başka sunucuda, kayıt durduruldu:", player.Name)
+		if player.Parent then
+			player:Kick("Hesabın başka bir sunucuda açıldı. Lütfen tekrar katıl.")
+		end
+	elseif not ok then
 		warn("[DataService] Kaydedilemedi:", player.Name, err)
 	end
 end
 
 function DataService.Release(player: Player)
-	DataService.Save(player)
+	DataService.Save(player, true)
 	profiles[player] = nil
 end
 
@@ -144,7 +204,7 @@ function DataService.Start()
 		for _, player in Players:GetPlayers() do
 			pending += 1
 			task.spawn(function()
-				DataService.Save(player)
+				DataService.Save(player, true)
 				pending -= 1
 			end)
 		end

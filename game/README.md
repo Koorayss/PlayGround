@@ -11,7 +11,7 @@ Yılbaşı temalı, **sürekli artan** (incremental) bir Roblox oyunu. Hediyeyi 
 | **12 bölge** | Her bölge daha yüksek para çarpanı verir (x1'den x100'e kadar). Uçarken gökyüzünün rengi değişir. |
 | **Yeniden doğ** | Para ve yükseltmeler sıfırlanır, karşılığında kalıcı olarak her şey +x0.5 artar. |
 | **Çevrimdışı kazanç** | Oyunda değilken, en çok 8 saat boyunca gelirinin yarısı birikir. |
-| **Kayıt** | DataStore ile otomatik kayıt (90 sn'de bir ve oyundan çıkışta). |
+| **Kayıt** | DataStore ile otomatik kayıt (90 sn'de bir ve oyundan çıkışta). Oturum kilidi sayesinde oyuncu sunucu değiştirirken ilerlemesi kaybolmaz. |
 
 **Denge:** `tools/simulate_economy.py` ile test edildi. Bölgelere ulaşma süreleri:
 - Bulutlar: 3 dk
@@ -42,6 +42,13 @@ Bunları Creator Dashboard'da oluşturduktan sonra `Id = 0` yazan yerlere kendi 
    - ReplicatedStorage içinde `Assets` adında bir klasör oluştur.
    - Modellerin adlarını **Gift**, **Launcher**, **Snowman** ve **PineTree** olarak değiştirip bu klasöre taşı.
 5. **Oyna:** Play'e bas.
+
+## Mağaza görselleri
+
+- İkon (512×512): `blender/renders/store/icon_512.png`
+- Küçük resim (1920×1080): `blender/renders/store/thumbnail_1920x1080.png`
+
+Yeniden üretmek için: `.venv-blender/bin/python blender/scenes/store_art.py && python3 tools/store_text.py`
 
 ## Dosyalar
 
