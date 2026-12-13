@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal, tense ve pronoun testi</title>
+<meta name="claude:search" content="An interactive English grammar quiz with 150 multiple-choice questions: 50 on modal verbs, 50 on tenses and 50 on pronouns. The learner picks an answer from five options, sees at once whether it was right with a short Turkish explanation, and tracks a running score. It looks like a clean test booklet with a blue header band, category tabs and a progress bar. Also known as a grammar test, practice exam or YDS-style question set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#141824,#eef0f6);--mute:light-dark(#5b6275,#a3a9b8);--band:light-dark(#2438c9,#1a2a96);--line:light-dark(#dfe2ea,#2a3040);--card:light-dark(#f4f5f9,#181c28);--acc:#ff6f59;--ok:light-dark(#11804a,#4fd18c);--okbg:light-dark(#e3f5ea,#11301f);--bad:light-dark(#c0322b,#ff8a80);--badbg:light-dark(#fdeceb,#3a1817)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:28px 16px 0}
+.w{max-width:860px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0 0 20px;color:#d9defc}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:600 15px Figtree,sans-serif;border:0;background:rgba(255,255,255,.14);color:#fff;padding:12px 16px;border-radius:10px 10px 0 0;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.tabs small{opacity:.75;font-weight:400;margin-left:4px}
+main{padding:20px 16px 48px}
+.stat{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;margin-bottom:10px;color:var(--mute)}
+.stat b{font-size:26px;color:var(--ink)}
+.stat .g b{color:var(--ok)}.stat .r b{color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;display:flex;margin-bottom:22px}
+.bar i{display:block;height:100%}
+.q{background:var(--card);border-radius:16px;padding:22px clamp(16px,3vw,30px)}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;margin-bottom:8px}
+.tag{background:var(--acc);color:#fff;border-radius:99px;padding:2px 10px;font-weight:600}
+.text{font-size:clamp(19px,2.6vw,23px);font-weight:600;line-height:1.4;margin:0 0 18px}
+.opts{display:grid;gap:8px}
+.opts button{display:flex;gap:12px;align-items:center;text-align:left;font:17px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 14px;min-height:50px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--band)}
+.opts button:disabled{cursor:default}
+.opts b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.opts .ok{border-color:var(--ok);background:var(--okbg)}.opts .ok b{background:var(--ok);color:#fff}
+.opts .bad{border-color:var(--bad);background:var(--badbg)}.opts .bad b{background:var(--bad);color:#fff}
+.ex{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:4px solid var(--acc)}
+.ex:empty{display:none}
+.nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.nav button,.tools button{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.nav .main{background:var(--band);border-color:var(--band);color:#fff;margin-left:auto}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:26px}
+.grid button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:13px Figtree,sans-serif;cursor:pointer;padding:0}
+.grid .g{background:var(--ok);border-color:var(--ok);color:#fff}.grid .r{background:var(--bad);border-color:var(--bad);color:#fff}
+.grid .cur{outline:3px solid var(--acc);outline-offset:1px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.tools label{display:flex;gap:8px;align-items:center;color:var(--mute);min-height:44px}
+.tools input{width:20px;height:20px}
+.hint{color:var(--mute);font-size:14px;margin-top:14px}
+.done{text-align:center;padding:30px 10px}
+.done strong{display:block;font-size:52px;line-height:1.05;color:var(--band)}
+:root[data-theme=dark] .done strong{color:#9fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .done strong{color:#9fb0ff}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>150 soru: modal, tense, pronoun</h1>
+<p>Her bölümde 50 soru. Şıkkı seç, cevabı ve açıklamasını hemen gör.</p>
+<div class="tabs" id="tabs"></div>
+</div></header>
+<main class="w">
+<div class="stat" id="stat"></div>
+<div class="bar" id="bar"></div>
+<div id="box"></div>
+<div class="tools">
+<label><input type="checkbox" id="wrongOnly"> Sadece yanlışlarım</label>
+<button id="reset">Bu bölümü sıfırla</button>
+</div>
+<div class="grid" id="grid"></div>
+<p class="hint">Klavye: A–E ya da 1–5 ile şık seç, ← → ile sorular arasında geç. Cevapların bu tarayıcıda saklanır.</p>
+</main>
+<script>
+{
+const RAW=`M|You ___ smoke here. It's a hospital.|mustn't|needn't|don't have to|could|might|Yasak bildirir: mustn't. "don't have to / needn't" zorunlu değil demektir.
+M|She ___ be at home now; I saw her leave for work an hour ago.|can't|must|should|has to|would|Olumsuz, kesine yakın çıkarım: can't be (evde olamaz).
+M|When I was a child, I ___ swim very well, but now I've forgotten.|could|must|should|may|have to|Geçmişteki genel yetenek: could.
+M|You ___ have told me earlier! I waited for two hours.|should|must|may|needn't|had better|Geçmişte yapılmayan bir şey için eleştiri/pişmanlık: should have V3.
+M|The ground is wet. It ___ have rained last night.|must|should|can't|needn't|ought|Kanıta dayalı güçlü geçmiş çıkarım: must have V3.
+M|You ___ bring any food; there will be plenty at the party.|needn't|mustn't|can't|couldn't|wouldn't|Gerek yok: needn't. mustn't yasak olurdu.
+M|I ___ go to the dentist tomorrow; I have an appointment.|have to|mustn't|can|might have|needn't|Dış koşuldan gelen zorunluluk (randevu): have to.
+M|___ I use your phone, please?|May|Must|Should|Need|Ought|Kibar izin isteme: May I ...?
+M|He didn't come to the meeting. He ___ have been ill.|might|should|must not|needn't|had better|Geçmişe dair olasılık (belki hastaydı): might have V3.
+M|You ___ see a doctor about that cough.|should|mustn't|needn't|couldn't|would|Tavsiye: should.
+M|We ___ hurry; we have plenty of time.|don't have to|must|mustn't|had better|should|Zorunluluk yok: don't have to.
+M|You ___ leave now, or you'll miss the bus.|had better|would rather|needn't|mustn't|may have|Uyarı içeren güçlü tavsiye: had better + V1 (yoksa kötü bir sonuç olur).
+M|I ___ stay at home than go out in this weather.|would rather|had better|should|must|can|Tercih: would rather ... than ...
+M|She ___ speak French fluently by the time she was twelve.|could|can|must|should|may|Geçmişteki genel yetenek: could.
+M|Despite the storm, the pilot ___ land the plane safely.|was able to|can|must|should|may|Geçmişte tek seferlik, başarılmış bir iş için was able to (managed to) kullanılır.
+M|You ___ have bought milk; there were already two bottles in the fridge.|needn't|mustn't|couldn't|can't|had better|Yapıldı ama gereksizdi: needn't have V3.
+M|Students ___ wear uniforms at this school; it's a rule.|have to|needn't|may not have|would rather|could have|Kurala bağlı zorunluluk: have to.
+M|It's only 6 o'clock. Tom ___ be at work yet; he starts at 9.|can't|must|has to|should have|could have|İmkânsızlık çıkarımı: can't be.
+M|___ you help me with these bags?|Could|Must|Should have|Need|Had|Kibar rica: Could you ...?
+M|The keys ___ be in the car, but I'm not sure.|might|must|can't|have to|need|Emin olmadığımız olasılık: might.
+M|If you want to lose weight, you ___ eat less sugar.|ought to|needn't|mustn't have|could have|would rather|Tavsiye: ought to (= should).
+M|I'm sorry, I ___ come to your party on Saturday; I'll be away.|won't be able to|mustn't|needn't|shouldn't have|had better|Gelecekte yapamama: won't be able to.
+M|She looks very tired. She ___ have slept well.|can't|must|should|need|would|Geçmişe dair olumsuz kesin çıkarım: can't have V3 (iyi uyumuş olamaz).
+M|You ___ park here. There's a "No Parking" sign.|aren't allowed to|don't have to|needn't|would rather|may|İzin yok / yasak: aren't allowed to.
+M|I ___ have gone to the concert, but I was too tired.|could|must|can't|needn't|should not|Geçmişte imkân vardı ama yapılmadı: could have V3.
+M|Take an umbrella. It's cloudy; it ___ rain later.|may|must|has to|needn't|ought|Gelecekteki olasılık: may.
+M|Visitors ___ feed the animals. It's dangerous.|must not|don't need to|needn't|can|would|Yasak: must not.
+M|You ___ worry about the exam; you've studied hard.|shouldn't|must|had better|have to|ought to|Olumsuz tavsiye: shouldn't.
+M|When we were young, we ___ play in the street for hours.|would|must|should|may|need|Geçmişteki tekrarlanan alışkanlık: would (= used to).
+M|He ___ be the thief. He was with me all evening.|can't|must|should|might|ought|Kanıta dayalı imkânsızlık: can't be.
+M|I ___ finish this report by Friday, or my boss will be angry.|must|needn't|mustn't|could have|would rather|Güçlü zorunluluk: must.
+M|___ we go for a walk? — Good idea!|Shall|Must|Need|Would rather|Have|Öneri: Shall we ...?
+M|You ___ have locked the door. I found it open.|can't|must|had better|needn't|would rather|Kanıt tersini gösteriyor: can't have V3 (kilitlemiş olamazsın).
+M|The film starts at 8. We ___ be late.|mustn't|needn't|don't have to|could have|would|Yapılmaması gereken: mustn't.
+M|Nobody answered the phone. They ___ have gone out.|must|can't|needn't|shouldn't|would rather|Güçlü geçmiş çıkarım: must have V3.
+M|In the past, people ___ travel abroad without a passport.|could|must|should|had better|ought|Geçmişteki genel imkân/izin: could.
+M|You look pale. You ___ lie down for a while.|had better|needn't|mustn't|can't|would rather|Güçlü tavsiye: had better + V1.
+M|I'm not sure where she is. She ___ be in the library.|could|must|can't|has to|needs|Belirsiz olasılık: could (= might).
+M|Children under 12 ___ be accompanied by an adult.|must|needn't|may not have|could have|would|Kural/zorunluluk: must.
+M|It was a great opportunity. You ___ accepted the offer.|should have|must have|can't have|needn't have|would rather|Geçmişteki kaçırılmış doğru davranış: should have V3.
+M|I ___ get up early tomorrow; it's Sunday.|don't have to|mustn't|have to|must|should|Zorunluluk yok: don't have to.
+M|My grandfather ___ read without glasses even at 80.|could|must|should|may|needs|Geçmişteki genel yetenek: could.
+M|The museum ___ be closed on Mondays; let me check.|may|must have|can't have|needn't|had better|Emin olmayan olasılık: may.
+M|You ___ apologise to her; you were very rude.|ought to|needn't|mustn't|couldn't|would rather|Ahlaki tavsiye: ought to.
+M|"Did you lock the car?" "I think so, but I ___ have forgotten."|may|must|can't|should|needn't|Geçmişe dair olasılık: may have V3.
+M|Shh! You ___ talk in the library.|mustn't|don't have to|needn't|could|might|Yasak: mustn't.
+M|She ___ have passed the exam; she didn't study at all.|can't|must|should|needn't|ought to|Geçmişe dair imkânsızlık çıkarımı: can't have V3.
+M|___ you like some more tea?|Would|Must|Should|Need|May|Kibar teklif: Would you like ...?
+M|I ___ to pay for the tickets; my friend paid for them.|didn't have|mustn't|couldn't|wasn't|shouldn't|Geçmişte zorunluluk yoktu: didn't have to.
+M|If I had more time, I ___ learn to play the guitar.|would|must|shall|need|have to|Type 2 conditional: If + V2, would + V1.
+T|She ___ to school every day.|goes|go|going|is go|gone|Rutin + 3. tekil şahıs: Simple Present, goes.
+T|Look! It ___ .|is raining|rains|rain|was rained|raining|"Look!" şu an olanı gösterir: Present Continuous.
+T|I ___ him since 2015.|have known|know|knew|am knowing|had known|"since" + şimdiye kadar süren durum: Present Perfect. know durum fiilidir, continuous olmaz.
+T|When I arrived, they ___ dinner.|were having|have|are having|have had|will have|Geçmişte biri gelince süren eylem: Past Continuous.
+T|By the time we got to the station, the train ___ .|had left|leaves|has left|is leaving|will leave|Geçmişteki bir andan önce tamamlanan eylem: Past Perfect.
+T|I ___ Paris last summer.|visited|have visited|visit|am visiting|will have visited|Belirli geçmiş zaman (last summer): Simple Past.
+T|She ___ here for three hours, and she's still waiting.|has been waiting|waits|is waiting|waited|will wait|Geçmişte başlayıp hâlâ süren eylem + süre: Present Perfect Continuous.
+T|Water ___ at 100 °C.|boils|is boiling|boiled|has boiled|will be boiling|Bilimsel gerçek: Simple Present.
+T|This time tomorrow I ___ on a beach.|will be lying|lie|am lying|have lain|lay|Gelecekte belirli bir anda sürüyor olacak eylem: Future Continuous.
+T|By 2030, scientists ___ a cure.|will have found|find|found|are finding|have found|"By + gelecek zaman": Future Perfect.
+T|I ___ my keys. I can't find them.|have lost|lose|was losing|am losing|will lose|Sonucu şu anı etkileyen geçmiş eylem: Present Perfect.
+T|We ___ to Rome next week; we've already bought the tickets.|are going|went|were going|have gone|had gone|Kesinleşmiş gelecek plan: Present Continuous.
+T|While I ___ a bath, the phone rang.|was having|have|am having|had had|will have|While + süren geçmiş eylem: Past Continuous.
+T|He ___ in London for ten years before he moved to Paris.|had lived|has lived|lives|is living|will live|Geçmişteki bir olaydan (moved) önceki süre: Past Perfect.
+T|The sky is very dark. It ___ rain.|is going to|rains|rained|has rained|was|Kanıta dayalı tahmin: be going to.
+T|I'm tired; I ___ all day.|have been working|work|am working|will work|had been working|Şu anki yorgunluğun sebebi olan, az önce biten süreç: Present Perfect Continuous.
+T|Shakespeare ___ many plays.|wrote|has written|writes|is writing|had been writing|Yaşamayan biri, bitmiş dönem: Simple Past.
+T|How long ___ English?|have you been learning|do you learn|are you learning|you have learnt|you learn|How long + hâlâ süren eylem: Present Perfect Continuous (soru düzeni).
+T|According to the programme, the film ___ at 8 p.m. tonight.|starts|started|has started|had started|starting|Tarife/program: Simple Present gelecek anlamı taşır.
+T|I ___ you as soon as I arrive.|will call|called|have called|had called|was calling|Ana cümle gelecek: will; as soon as'tan sonra present kullanılır.
+T|If it ___ tomorrow, we'll stay at home.|rains|will rain|rained|had rained|would rain|Type 1 conditional: If + Simple Present, will + V1.
+T|She ___ TV when the lights went out.|was watching|watches|has watched|is watching|will watch|Kesilen, süren geçmiş eylem: Past Continuous.
+T|They ___ married since 2010.|have been|are|were|had|will be|since + şimdiye kadar süren durum: Present Perfect.
+T|I ___ breakfast yet.|haven't had|am not having|don't have|hadn't had|won't have|"yet" olumsuz cümlede: Present Perfect.
+T|When she got home, she realised she ___ her bag on the bus.|had left|leaves|has left|is leaving|will leave|Geçmişteki farkındalıktan önce olan: Past Perfect.
+T|He usually ___ coffee, but today he ___ tea.|drinks / is drinking|drink / drinks|is drinking / drinks|drank / drinks|has drunk / drink|usually = Simple Present; today (şu an istisna) = Present Continuous.
+T|We ___ for two hours when the bus finally came.|had been waiting|have been waiting|are waiting|wait|will wait|Geçmişteki bir ana kadar süren eylem: Past Perfect Continuous.
+T|Don't call me at 9; I ___ dinner then.|will be having|have|had|have had|had had|Gelecekte belirli anda sürecek eylem: Future Continuous.
+T|___ you ever ___ sushi?|Have / eaten|Do / eat|Were / eaten|Had / ate|Are / eating|ever ile hayat deneyimi: Present Perfect.
+T|I ___ the report by Friday evening.|will have finished|finish|finished|had finished|have been finishing|by + gelecek an: Future Perfect.
+T|She ___ for the company since she graduated.|has worked|works|worked|is working|will work|since + geçmiş an: Present Perfect.
+T|Yesterday I ___ home, ___ dinner and went to bed.|came / had|come / have|was coming / having|have come / had|had come / have|Ardışık geçmiş eylemler: Simple Past.
+T|The baby ___ . Please be quiet.|is sleeping|sleeps|slept|has slept|sleep|Şu an süren eylem: Present Continuous.
+T|I ___ a strange noise last night.|heard|have heard|hear|am hearing|had been hearing|last night: Simple Past.
+T|By the end of this year, she ___ here for 20 years.|will have been working|works|worked|has worked|is working|Gelecekteki bir ana kadar süren süre: Future Perfect Continuous.
+T|The Earth ___ around the Sun.|goes|is going|went|has gone|had gone|Genel gerçek: Simple Present.
+T|Last year he ___ smoking.|gave up|has given up|gives up|is giving up|will give up|last year: Simple Past.
+T|I ___ to the gym twice so far this week.|have been|go|am going|had been|will have|"so far / this week" bitmemiş zaman dilimi: Present Perfect.
+T|She was tired because she ___ all night.|had been studying|has studied|studies|is studying|will study|Geçmişteki durumun sebebi olan süreç: Past Perfect Continuous.
+T|Next month, they ___ their new house; everything is arranged.|are moving into|moved into|have moved into|had moved into|were moving into|Ayarlanmış gelecek plan: Present Continuous.
+T|I ___ this book three times.|have read|am reading|was reading|had been reading|will read|Şimdiye kadarki tekrar sayısı: Present Perfect.
+T|What ___ at 10 o'clock last night?|were you doing|do you do|are you doing|have you done|will you do|Geçmişte belirli anda süren eylem: Past Continuous.
+T|Oh no! I ___ my wallet at home.|have left|leave|am leaving|had left|was leaving|Yeni fark edilen, şu anı etkileyen sonuç: Present Perfect.
+T|As soon as he ___ the news, he called his mother.|heard|hears|has heard|is hearing|will hear|Geçmişte ardışık iki olay: Simple Past.
+T|My father ___ his car every Sunday.|washes|is washing|wash|has washed|will have washed|every Sunday (rutin): Simple Present, 3. tekil -es.
+T|I ___ you for ages! How are you?|haven't seen|don't see|didn't see|am not seeing|won't see|"for ages" + şimdiye kadar: Present Perfect.
+T|By the time the police arrived, the thief ___ .|had escaped|escapes|has escaped|is escaping|will escape|Geçmişteki bir olaydan önce tamamlanan: Past Perfect.
+T|I think it ___ a nice day tomorrow.|will be|is|was|has been|had been|I think + gelecek tahmini: will.
+T|They ___ football when it started to rain.|were playing|play|have played|are playing|will play|Kesilen, süren geçmiş eylem: Past Continuous.
+T|Since he moved to Ankara, he ___ three different jobs.|has had|has|had had|is having|will have|since + şimdiye kadarki deneyim: Present Perfect.
+P|This is my book, and that one is ___ .|yours|your|you|yourself|you're|İsimden sonra tek başına iyelik zamiri: yours.
+P|She cut ___ while cooking.|herself|her|hers|she|itself|Özne ve nesne aynı kişi: dönüşlü zamir herself.
+P|___ and I went to the cinema.|He|Him|His|Himself|Its|Özne konumu: özne zamiri He.
+P|Can you give ___ the salt, please?|me|I|my|mine|myself|Fiilden sonra nesne zamiri: me.
+P|The dog wagged ___ tail.|its|it's|it|itself|their|Sahiplik sıfatı its (it's = it is).
+P|They built the house ___ , without any help.|themselves|them|their|theirs|they|Kimseden yardım almadan, kendileri: themselves.
+P|Is this umbrella ___ ?|hers|her|she|herself|she's|Tek başına iyelik zamiri: hers.
+P|The man ___ lives next door is a doctor.|who|which|whose|whom|what|İnsan + özne konumunda relative pronoun: who.
+P|The car ___ I bought last year is red.|which|who|whose|whom|what|Nesne/hayvan için relative pronoun: which.
+P|The girl ___ father is a pilot is my classmate.|whose|who|which|whom|that|Sahiplik bildiren relative pronoun: whose.
+P|There's ___ at the door. I heard the bell.|someone|anyone|no one|anything|nothing|Olumlu cümlede belirsiz kişi: someone.
+P|There isn't ___ milk in the fridge.|any|some|no|none|anything|Olumsuz cümlede: any (isn't zaten olumsuz, no kullanılmaz).
+P|I have two sisters, but ___ of them is married. They're both single.|neither|both|all|none|either|İki kişiden hiçbiri: neither.
+P|___ of the students passed the exam; it was too difficult.|None|No|Nobody|Any|Every|"... of the" ile hiçbiri: None of. (No/Nobody of olmaz)
+P|Help ___ to some cake, children!|yourselves|yourself|you|your|yours|Çoğul "siz" dönüşlüsü: yourselves.
+P|We enjoyed ___ at the party.|ourselves|us|our|ours|we|enjoy oneself kalıbı: ourselves.
+P|___ are your shoes? The black ones?|Which|Who|Whom|Whose|What of|Sınırlı seçenekler arasından seçim: Which.
+P|___ bag is this?|Whose|Who's|Who|Whom|Which of|Sahiplik sorusu: Whose (Who's = who is).
+P|John and Mary love ___ very much.|each other|themselves|them|theirs|itself|Karşılıklılık: each other (birbirlerini).
+P|I don't know ___ here; this is my first day.|anyone|no one|nobody|anything of|some|Olumsuz cümlede kişi: anyone (don't + nobody çift olumsuz olur).
+P|___ told me the truth; everybody lied.|Nobody|Anybody|Somebody|Everybody|Anyone|Hiç kimse: Nobody.
+P|The children are playing in the garden. Can you see ___ ?|them|they|their|theirs|themselves|Fiil nesnesi, çoğul: them.
+P|This is a photo of my sister and ___ .|me|I|my|mine|myself|Edattan (of) sonra nesne zamiri: me.
+P|"I'd like some apples." "Sorry, there aren't ___ left."|any|some|no|none|anything|Olumsuz cümlede: any.
+P|"How many apples are there?" "___ . The basket is empty."|None|No|Any|Nothing|Nobody|Sayılabilir şeylerden hiçbiri, tek başına: None.
+P|A friend of ___ is coming tonight.|mine|my|me|I|myself|"a friend of" + iyelik zamiri: mine.
+P|My sister and I share a room, but we each have ___ own desk.|our|ours|us|we|ourselves|"own" önünde iyelik sıfatı: our own.
+P|I like this jacket, but I prefer the blue ___ .|one|ones|it|this|them|Tekil sayılabilir ismin yerine: one.
+P|These shoes are too small. Do you have bigger ___ ?|ones|one|it|them|theirs|Çoğul sayılabilir ismin yerine: ones.
+P|___ is a beautiful day today.|It|There|Its|He|That's|Hava/zaman ifadesinde boş özne: It.
+P|___ are many people in the park.|There|It|They're|Their|This|Var olma: There are.
+P|The book, ___ was written in 1950, is still popular.|which|that|who|whose|what|Virgüllü (non-defining) cümlede that kullanılmaz: which.
+P|Ankara, ___ is the capital of Turkey, is in Central Anatolia.|which|that|where|who|what|Virgüllü ve özne konumunda: which (where'den sonra özne gerekir).
+P|Is that ___ car or ___ ?|your / hers|yours / her|you / she|your / her|yours / she|İsimden önce iyelik sıfatı (your), tek başına iyelik zamiri (hers).
+P|The woman to ___ I spoke was very kind.|whom|who|which|whose|that|Edattan (to) sonra insan için: whom.
+P|He hurt ___ playing football.|himself|him|his|he|itself|Özne ve nesne aynı: himself.
+P|___ of my parents speaks English. They only speak Turkish.|Neither|Both|Either|None|All|İki kişiden hiçbiri: Neither (tekil fiil: speaks).
+P|You can take ___ of these two pens; I don't mind which.|either|both|neither|all|none|İkisinden herhangi biri: either.
+P|I have ___ friends in Istanbul; I see them often.|some|any|no|none|much|Olumlu cümlede sayılabilir çoğul: some.
+P|"Who broke the window?" "Not ___ . I was at school."|me|I|my|mine|myself|Kısa cevaplarda nesne zamiri: Not me.
+P|___ of the money was spent on food.|Most|Many|Few|A few|Several|Sayılamayan isim (money) için: Most of.
+P|"Do you want tea or coffee?" "___ , thanks. I'm not thirsty."|Neither|Either|Both|None|Nothing|İki seçenekten hiçbiri: Neither.
+P|The cat is cleaning ___ .|itself|it|its|it's|themselves|Hayvan kendini temizliyor: itself.
+P|Our teacher ___ said the exam would be easy.|himself|him|his|he's|itself|Vurgu (bizzat): himself.
+P|That's not my pen. ___ is blue.|Mine|My|Me|I|Myself|Özne konumunda iyelik zamiri: Mine.
+P|___ who studies hard will pass.|Anyone|Any|Nobody|Who|Whose|Çalışan herkes/kim olursa: Anyone who.
+P|Ali and Ayşe are my neighbours. ___ house is next to ours.|Their|There|They're|Theirs|Them|İsimden önce iyelik sıfatı: Their.
+P|"Whose is this coat?" "It's ___ ; my brother left it here."|his|him|he|he's|himself|Tek başına iyelik zamiri: his.
+P|I can't find my glasses anywhere. Have you seen ___ ?|them|it|they|their|theirs|glasses her zaman çoğuldur: them.
+P|The students ___ passed the test will get a certificate.|who|which|whose|whom|what|İnsan + özne konumu: who.`;
+const NAME={M:'Modal',T:'Tense',P:'Pronoun'};
+const Q=RAW.trim().split('\n').map((l,i)=>{const p=l.split('|');const opts=p.slice(2,7);let s=(i+1)*9301+49297;const ord=[0,1,2,3,4];for(let k=4;k>0;k--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}return{id:i,c:p[0],t:p[1],o:ord.map(x=>opts[x]),a:ord.indexOf(0),e:p[7]}});
+const KEY='mtp150';
+let st={ans:{},cat:'all',pos:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const L='ABCDE';
+const wrongOnly=$('wrongOnly');
+const list=()=>{let l=Q.filter(q=>st.cat==='all'||q.c===st.cat);if(wrongOnly.checked)l=l.filter(q=>st.ans[q.id]!==undefined&&st.ans[q.id]!==q.a);return l};
+const tabs=[['all','Tümü',150],['M','Modal',50],['T','Tense',50],['P','Pronoun',50]];
+function render(){
+$('tabs').innerHTML=tabs.map(([k,n,c])=>`<button data-k="${k}" aria-pressed="${st.cat===k}">${n}<small>${c}</small></button>`).join('');
+const all=Q.filter(q=>st.cat==='all'||q.c===st.cat);
+const done=all.filter(q=>st.ans[q.id]!==undefined),ok=done.filter(q=>st.ans[q.id]===q.a).length,bad=done.length-ok;
+$('stat').innerHTML=`<span><b>${done.length}</b> / ${all.length} cevaplandı</span><span class="g"><b>${ok}</b> doğru</span><span class="r"><b>${bad}</b> yanlış</span>${done.length?`<span><b>%${Math.round(ok/done.length*100)}</b> başarı</span>`:''}`;
+$('bar').innerHTML=`<i style="width:${ok/all.length*100}%;background:var(--ok)"></i><i style="width:${bad/all.length*100}%;background:var(--bad)"></i>`;
+const l=list();
+let p=Math.min(st.pos[st.cat]||0,Math.max(l.length-1,0));st.pos[st.cat]=p;
+if(!l.length){$('box').innerHTML=`<div class="q done">${wrongOnly.checked?'<strong>Yanlış yok</strong><p>Bu bölümde yanlış cevabın yok. Kutuyu kaldırıp devam edebilirsin.</p>':''}</div>`;$('grid').innerHTML='';return}
+const q=l[p],my=st.ans[q.id],an=my!==undefined;
+$('box').innerHTML=`<div class="q"><div class="meta"><span class="tag">${NAME[q.c]}</span><span>Soru ${Q.filter(x=>x.c===q.c).indexOf(q)+1} / 50 · ${p+1}. sıradaki</span></div>
+<p class="text">${q.t}</p>
+<div class="opts">${q.o.map((o,i)=>`<button data-i="${i}" ${an?'disabled':''} class="${an&&i===q.a?'ok':an&&i===my?'bad':''}"><b>${L[i]}</b>${o}</button>`).join('')}</div>
+<div class="ex">${an?(my===q.a?'<strong>Doğru!</strong> ':`<strong>Yanlış.</strong> Doğru cevap ${L[q.a]}) ${q.o[q.a]}. `)+q.e:''}</div>
+<div class="nav"><button id="prev" ${p?'':'disabled'}>← Önceki</button><button class="main" id="next">${p<l.length-1?'Sonraki →':'Başa dön'}</button></div></div>`;
+$('grid').innerHTML=l.map((x,i)=>{const a=st.ans[x.id];return`<button data-g="${i}" class="${a===undefined?'':a===x.a?'g':'r'} ${i===p?'cur':''}" aria-label="Soru ${i+1}">${i+1}</button>`}).join('');
+save();
+}
+function go(d){const l=list();if(!l.length)return;st.pos[st.cat]=((st.pos[st.cat]||0)+d+l.length)%l.length;render()}
+function pick(i){const l=list(),q=l[st.pos[st.cat]||0];if(!q||st.ans[q.id]!==undefined)return;st.ans[q.id]=i;render()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.k){st.cat=b.dataset.k;render()}
+else if(b.dataset.i!==undefined)pick(+b.dataset.i);
+else if(b.dataset.g!==undefined){st.pos[st.cat]=+b.dataset.g;render()}
+else if(b.id==='next')go(1);else if(b.id==='prev')go(-1);
+else if(b.id==='reset'){Q.forEach(q=>{if(st.cat==='all'||q.c===st.cat)delete st.ans[q.id]});st.pos[st.cat]=0;render()}});
+wrongOnly.addEventListener('change',()=>{st.pos[st.cat]=0;render()});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toUpperCase();
+if(L.includes(k)&&k.length===1)pick(L.indexOf(k));else if('12345'.includes(e.key)&&e.key.length===1)pick(+e.key-1);
+else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+render();
+}
+</script>
+</body>
+</html>
