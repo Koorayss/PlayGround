@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Günlük İngilizce notları</title>
+<meta name="claude:search" content="Türkçe konuşan yetişkin bir başlangıç seviyesi öğrenci için A1'den günlük konuşma düzeyine İngilizce çalışma notları. Konu konu hazır cümleler, Türkçe okunuşları ve sesli dinleme düğmeleri, temel dilbilgisi tabloları ve 12 haftalık işaretlenebilir çalışma planı var. Lacivert ve sarı renkli, büyük ve okunaklı yazılı bir ders defteri gibi görünür.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1530);--ink:light-dark(#121a33,#eef1fb);--soft:light-dark(#5a6382,#a9b2d1);--blue:#1f3a93;--band:light-dark(#1f3a93,#16286a);--yel:#ffcf3f;--card:light-dark(#f2f5fd,#17204a);--line:light-dark(#d9dff0,#2a3567)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 8px}
+h3{font-size:20px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.hero{background:var(--band);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#dfe5ff;font-size:18px}
+.hero b{color:var(--yel)}
+.chat{background:#fff;color:#121a33;border-radius:22px;padding:22px;display:grid;gap:12px;box-shadow:0 18px 0 -6px rgba(0,0,0,.18)}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;display:grid;gap:2px}
+.msg.l{background:#e9eefc;border-bottom-left-radius:4px}
+.msg.r{background:var(--yel);justify-self:end;border-bottom-right-radius:4px}
+.msg span{font-size:14px;color:#4b5475}
+.msg .en{font-weight:600;font-size:18px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.steps div{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;background:var(--card);font-size:15px}
+.scroll a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 20px;color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.ph{background:var(--card);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.ph .e{font-weight:600;font-size:18px}
+.ph .t{color:var(--soft);font-size:15px}
+.ph .o{color:var(--blue);font-size:14px;font-style:italic}
+:root[data-theme=dark] .ph .o{color:var(--yel)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ph .o{color:var(--yel)}}
+.ph button{grid-row:1/span 3;grid-column:2}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;min-width:44px;padding:0 14px;background:var(--blue);color:#fff;font-size:15px}
+button.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button.on{background:var(--yel);color:#121a33}
+.topic{margin-top:34px}
+.topic>p{color:var(--soft)}
+.tip{background:var(--yel);color:#121a33;border-radius:16px;padding:16px 18px;margin-top:14px;max-width:80ch}
+.alt{background:var(--card)}
+.alt .ph{background:var(--bg)}
+.tw{overflow-x:auto;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;background:var(--bg);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--blue);color:#fff;font-weight:600}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.plan{display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:16px;padding:14px 16px}
+.wk input{width:28px;height:28px;margin:4px 0 0;accent-color:var(--blue)}
+.wk b{display:block}
+.wk span{color:var(--soft);font-size:15px}
+.bar{height:14px;background:var(--card);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--yel);width:0;transition:width .3s}
+.day{display:flex;flex-wrap:wrap;gap:0;border-radius:14px;overflow:hidden;margin:10px 0 6px}
+.day div{padding:12px 14px;color:#fff;font-size:15px}
+ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px}
+a{color:inherit}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <h1>Günlük İngilizce notları</h1>
+   <p>Hedef: markette, yolda, otelde ve sohbette <b>kendini anlatabilmek</b>. Mükemmel gramer değil, <b>anlaşılmak</b> önemli.</p>
+   <p>Her gün 20–30 dakika yeter. Mavi düğmeye bas, cümleyi dinle, yüksek sesle 3 kez tekrar et.</p>
+   <div class="steps"><div>1. Dinle</div><div>2. Tekrar et</div><div>3. Kendi hayatına uyarla</div><div>4. Birine söyle</div></div>
+  </div>
+  <div class="chat" aria-label="Örnek konuşma">
+   <div class="msg l"><div class="en">Hello! How are you? <button data-s="Hello! How are you?" aria-label="Dinle">▶</button></div><span>Merhaba! Nasılsın? · <i>helou! hau ar yu?</i></span></div>
+   <div class="msg r"><div class="en">I'm fine, thank you. And you? <button data-s="I'm fine, thank you. And you?" aria-label="Dinle">▶</button></div><span>İyiyim, teşekkürler. Ya sen? · <i>aym fayn, tenk yu. end yu?</i></span></div>
+   <div class="msg l"><div class="en">Where are you from? <button data-s="Where are you from?" aria-label="Dinle">▶</button></div><span>Nerelisin? · <i>veır ar yu from?</i></span></div>
+   <div class="msg r"><div class="en">I'm from Turkey. Nice to meet you! <button data-s="I'm from Turkey. Nice to meet you!" aria-label="Dinle">▶</button></div><span>Türkiye'denim. Tanıştığıma memnun oldum! · <i>aym from törki. nays tu mit yu!</i></span></div>
+  </div>
+ </div>
+</header>
+
+<nav><div class="scroll">
+ <a href="#plan">12 haftalık plan</a><a href="#cumleler">Hazır cümleler</a><a href="#gramer">Temel gramer</a><a href="#kelime">Sayılar ve zaman</a><a href="#ipucu">Nasıl çalışmalı</a>
+</div></nav>
+
+<section class="band" id="plan">
+ <div class="in">
+  <h2>12 haftada günlük konuşmaya</h2>
+  <p>Her haftayı bitirince kutuyu işaretle. İşaretler bu cihazda kalır.</p>
+  <div class="bar"><i id="prog"></i></div>
+  <p id="progt" style="color:var(--soft);font-size:15px"></p>
+  <h3>Bir günlük çalışma (25 dakika)</h3>
+  <div class="day">
+   <div style="background:#1f3a93;flex:5">5 dk dünü tekrar</div>
+   <div style="background:#3456c4;flex:10">10 dk dinle ve tekrar et</div>
+   <div style="background:#c79a10;flex:10">10 dk yüksek sesle konuş</div>
+  </div>
+  <p style="color:var(--soft);font-size:15px">Konuşma kısmında: o günün cümlelerini kendi hayatına göre değiştirip söyle (“I live in İzmir”, “I have two children”).</p>
+  <div class="plan" id="weeks"></div>
+ </div>
+</section>
+
+<section class="band alt" id="cumleler">
+ <div class="in">
+  <h2>Hazır cümleler</h2>
+  <p>Bunları ezberlemek, gramer kuralı öğrenmekten daha hızlı konuşturur. Okunuşlar Türkçe harflerle yaklaşık yazıldı; asıl doğrusu için sesi dinle.</p>
+  <div class="ctl">Konuşma hızı:
+   <button class="sec on" id="slow">Yavaş</button><button class="sec" id="norm">Normal</button>
+  </div>
+  <div id="topics"></div>
+ </div>
+</section>
+
+<section class="band" id="gramer">
+ <div class="in">
+  <h2>Sadece gereken gramer</h2>
+  <p>Günlük konuşmanın çoğu bu beş kalıpla kurulur. Her birini bir hafta boyunca kendi cümlelerinle kullan.</p>
+  <div class="g2">
+   <div>
+    <h3>1. “to be” – olmak (am / is / are)</h3>
+    <div class="tw"><table><tr><th>İngilizce</th><th>Türkçe</th></tr>
+     <tr><td>I am tired. (I'm)</td><td>Yorgunum.</td></tr>
+     <tr><td>You are kind. (You're)</td><td>Naziksin.</td></tr>
+     <tr><td>He / She / It is here.</td><td>O burada.</td></tr>
+     <tr><td>We / They are at home.</td><td>Biz / Onlar evdeyiz / evdeler.</td></tr>
+     <tr><td>I am <b>not</b> hungry.</td><td>Aç değilim.</td></tr>
+     <tr><td><b>Are</b> you okay?</td><td>İyi misin?</td></tr>
+    </table></div>
+   </div>
+   <div>
+    <h3>2. Geniş zaman – her gün yaptıkların</h3>
+    <div class="tw"><table><tr><th>İngilizce</th><th>Türkçe</th></tr>
+     <tr><td>I work / I live / I like</td><td>Çalışırım / Yaşarım / Severim</td></tr>
+     <tr><td>He work<b>s</b>. She like<b>s</b> tea.</td><td>O çalışır. O çay sever. (he/she ile -s)</td></tr>
+     <tr><td>I <b>don't</b> drink coffee.</td><td>Kahve içmem.</td></tr>
+     <tr><td>She <b>doesn't</b> smoke.</td><td>O sigara içmez.</td></tr>
+     <tr><td><b>Do</b> you speak Turkish?</td><td>Türkçe konuşur musun?</td></tr>
+    </table></div>
+   </div>
+   <div>
+    <h3>3. “can” – yapabilmek, rica etmek</h3>
+    <div class="tw"><table><tr><th>İngilizce</th><th>Türkçe</th></tr>
+     <tr><td>I can swim.</td><td>Yüzebilirim.</td></tr>
+     <tr><td>I can't hear you.</td><td>Seni duyamıyorum.</td></tr>
+     <tr><td><b>Can I</b> have water, please?</td><td>Su alabilir miyim lütfen?</td></tr>
+     <tr><td><b>Can you</b> help me?</td><td>Bana yardım edebilir misin?</td></tr>
+    </table></div>
+   </div>
+   <div>
+    <h3>4. Geçmiş zaman – dün ne yaptın</h3>
+    <div class="tw"><table><tr><th>İngilizce</th><th>Türkçe</th></tr>
+     <tr><td>I was at home. / They were busy.</td><td>Evdeydim. / Meşguldüler.</td></tr>
+     <tr><td>I work<b>ed</b>. I watch<b>ed</b> TV.</td><td>Çalıştım. TV izledim. (düzenli: -ed)</td></tr>
+     <tr><td>go → went, eat → ate, see → saw</td><td>gittim, yedim, gördüm</td></tr>
+     <tr><td>have → had, buy → bought, come → came</td><td>vardı/yaptım, aldım, geldim</td></tr>
+     <tr><td>I <b>didn't</b> go. <b>Did</b> you eat?</td><td>Gitmedim. Yedin mi?</td></tr>
+    </table></div>
+   </div>
+   <div>
+    <h3>5. Gelecek – plan ve niyet</h3>
+    <div class="tw"><table><tr><th>İngilizce</th><th>Türkçe</th></tr>
+     <tr><td>I'm <b>going to</b> visit my son.</td><td>Oğlumu ziyaret edeceğim. (planlı)</td></tr>
+     <tr><td>I <b>will</b> call you tomorrow.</td><td>Yarın seni ararım.</td></tr>
+     <tr><td>I <b>would like</b> a coffee.</td><td>Bir kahve istiyorum. (kibar)</td></tr>
+    </table></div>
+   </div>
+   <div>
+    <h3>Soru kelimeleri</h3>
+    <div class="tw"><table><tr><th>İngilizce</th><th>Türkçe</th></tr>
+     <tr><td>What? (vat)</td><td>Ne?</td></tr>
+     <tr><td>Where? (veır)</td><td>Nerede?</td></tr>
+     <tr><td>When? (ven)</td><td>Ne zaman?</td></tr>
+     <tr><td>Who? (hu)</td><td>Kim?</td></tr>
+     <tr><td>Why? (vay)</td><td>Neden?</td></tr>
+     <tr><td>How? / How much? / How many?</td><td>Nasıl? / Ne kadar (fiyat, miktar)? / Kaç tane?</td></tr>
+     <tr><td>Which? (viç)</td><td>Hangisi?</td></tr>
+    </table></div>
+   </div>
+  </div>
+  <div class="tip"><b>Altın kural:</b> Türkçede fiil sonda, İngilizcede ortada: <b>Ben – çay – içerim</b> değil, <b>I – drink – tea</b> (Kim + ne yapar + neyi).</div>
+ </div>
+</section>
+
+<section class="band alt" id="kelime">
+ <div class="in">
+  <h2>Sayılar, günler, saat</h2>
+  <div class="g2">
+   <div>
+    <h3>Sayılar</h3>
+    <div class="tw"><table><tr><th>Sayı</th><th>İngilizce</th><th>Okunuş</th></tr>
+     <tr><td>1–5</td><td>one, two, three, four, five</td><td>van, tu, tri, for, fayv</td></tr>
+     <tr><td>6–10</td><td>six, seven, eight, nine, ten</td><td>siks, sevın, eyt, nayn, ten</td></tr>
+     <tr><td>11–12</td><td>eleven, twelve</td><td>ilevın, tvelv</td></tr>
+     <tr><td>13 / 30</td><td>thir<b>teen</b> / <b>thir</b>ty</td><td>törtiin / törti (dikkat: karışır!)</td></tr>
+     <tr><td>20, 40, 50</td><td>twenty, forty, fifty</td><td>tventi, forti, fifti</td></tr>
+     <tr><td>100 / 1000</td><td>a hundred / a thousand</td><td>e handrıd / e tauzınd</td></tr>
+     <tr><td>25 €</td><td>twenty-five euros</td><td>tventi fayv yurıs</td></tr>
+    </table></div>
+   </div>
+   <div>
+    <h3>Günler ve saat</h3>
+    <div class="tw"><table><tr><th>İngilizce</th><th>Türkçe</th></tr>
+     <tr><td>Monday, Tuesday, Wednesday</td><td>Pazartesi, Salı, Çarşamba</td></tr>
+     <tr><td>Thursday, Friday</td><td>Perşembe, Cuma</td></tr>
+     <tr><td>Saturday, Sunday</td><td>Cumartesi, Pazar</td></tr>
+     <tr><td>today / tomorrow / yesterday</td><td>bugün / yarın / dün</td></tr>
+     <tr><td>What time is it?</td><td>Saat kaç?</td></tr>
+     <tr><td>It's three o'clock. / It's half past three.</td><td>Saat üç. / Üç buçuk.</td></tr>
+     <tr><td>in the morning / afternoon / evening</td><td>sabah / öğleden sonra / akşam</td></tr>
+    </table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ipucu">
+ <div class="in">
+  <h2>Nasıl çalışmalı</h2>
+  <div class="g2">
+   <div>
+    <h3>Her gün yapılacaklar</h3>
+    <ul>
+     <li><b>Gölge tekrar:</b> sesi dinle, hemen ardından aynı tonla söyle. Okunuşu en hızlı düzelten yöntem.</li>
+     <li><b>Kendine anlat:</b> yaptığın işi İngilizce söyle: “I'm making tea. I'm going to the market.”</li>
+     <li><b>Evi etiketle:</b> kapıya “door”, buzdolabına “fridge” yazan küçük kâğıtlar yapıştır.</li>
+     <li><b>Defter tut:</b> her gün 5 yeni kelime, her biriyle 1 cümle.</li>
+     <li><b>Hata serbest:</b> “I go yesterday” desen de karşındaki anlar. Önce konuş, sonra düzelt.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Faydalı ücretsiz kaynaklar</h3>
+    <ul>
+     <li><b>Duolingo</b> – günde 10 dakika, kelime ve alışkanlık için.</li>
+     <li><b>BBC Learning English</b> – “6 Minute English” ve başlangıç seviyesi videolar.</li>
+     <li><b>YouTube</b> – “English for beginners”, “easy English conversation” aramaları; altyazıyı İngilizce aç.</li>
+     <li><b>Google Çeviri</b> – mikrofon tuşuyla söyle, doğru yazıyorsa okunuşun anlaşılıyor demektir.</li>
+     <li><b>Aileyle pratik:</b> haftada iki akşam 10 dakika sadece İngilizce konuşun.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="tip"><b>Seviye testi:</b> 12. haftanın sonunda kendini tanıtıp, bir kafede sipariş verip, yol sorup, dün ne yaptığını 5 cümleyle anlatabiliyorsan hedefe ulaştın demektir (A2 civarı).</div>
+ </div>
+</section>
+
+<footer class="band"><div class="in">Okunuşlar Türkçe harflerle yaklaşık gösterimdir. Ses düğmeleri tarayıcının kendi İngilizce sesini kullanır; ses gelmiyorsa telefonun sesini ve dil ayarlarını kontrol et.</div></footer>
+
+<script>
+{
+const T=[
+ {id:"t1",h:"Selamlaşma ve tanışma",d:"Her konuşmanın ilk 30 saniyesi.",p:[
+  ["Good morning.","Günaydın.","gud morning"],
+  ["Good evening.","İyi akşamlar.","gud ivning"],
+  ["My name is Ahmet.","Benim adım Ahmet.","may neym iz ahmet"],
+  ["What's your name?","Adın ne?","vats yor neym?"],
+  ["Nice to meet you.","Tanıştığıma memnun oldum.","nays tu mit yu"],
+  ["See you later!","Sonra görüşürüz!","si yu leytır"],
+  ["Have a nice day.","İyi günler.","hev e nays dey"]]},
+ {id:"t2",h:"Kendini anlatma",d:"Adını değiştir, kendi bilgilerini koy.",p:[
+  ["I am sixty years old.","Altmış yaşındayım.","ay em siksti yiırs old"],
+  ["I live in Istanbul.","İstanbul'da yaşıyorum.","ay liv in istanbul"],
+  ["I am retired.","Emekliyim.","ay em ritayırd"],
+  ["I have two children.","İki çocuğum var.","ay hev tu çildrın"],
+  ["My son lives in London.","Oğlum Londra'da yaşıyor.","may san livz in landın"],
+  ["I like walking and reading.","Yürüyüş yapmayı ve okumayı severim.","ay layk voking end riding"]]},
+ {id:"t3",h:"Anlamadığında kurtarıcı cümleler",d:"En önemli bölüm. Bunlar varken hiçbir konuşmada kaybolmazsın.",p:[
+  ["Sorry, I don't understand.","Pardon, anlamıyorum.","sori, ay dont andırstend"],
+  ["Can you speak slowly, please?","Yavaş konuşabilir misiniz lütfen?","ken yu spik slouli, pliz?"],
+  ["Can you repeat that, please?","Tekrar eder misiniz lütfen?","ken yu ripit det, pliz?"],
+  ["My English is not very good.","İngilizcem çok iyi değil.","may inglişh iz not veri gud"],
+  ["What does this mean?","Bu ne demek?","vat daz dis min?"],
+  ["How do you say ... in English?","İngilizcede ... nasıl denir?","hau du yu sey ... in inglişh?"],
+  ["Can you write it, please?","Yazabilir misiniz lütfen?","ken yu rayt it, pliz?"]]},
+ {id:"t4",h:"Alışveriş",d:"Market, mağaza, pazar.",p:[
+  ["How much is this?","Bu ne kadar?","hau maç iz dis?"],
+  ["Do you have a bigger size?","Daha büyük bedeniniz var mı?","du yu hev e bigır sayz?"],
+  ["I'm just looking, thank you.","Sadece bakıyorum, teşekkürler.","aym cast luking, tenk yu"],
+  ["Can I pay by card?","Kartla ödeyebilir miyim?","ken ay pey bay kard?"],
+  ["I'll take it.","Bunu alıyorum.","ayl teyk it"],
+  ["Where is the bread?","Ekmek nerede?","veır iz dı bred?"]]},
+ {id:"t5",h:"Kafe ve restoran",d:"Sipariş vermek ve hesap istemek.",p:[
+  ["A table for two, please.","İki kişilik masa lütfen.","e teybıl for tu, pliz"],
+  ["Can I see the menu, please?","Menüyü görebilir miyim?","ken ay si dı menyu, pliz?"],
+  ["I would like a tea, please.","Bir çay istiyorum lütfen.","ay vud layk e ti, pliz"],
+  ["No sugar, please.","Şekersiz lütfen.","no şugır, pliz"],
+  ["This is delicious!","Bu çok lezzetli!","dis iz dilişıs"],
+  ["The bill, please.","Hesap lütfen.","dı bil, pliz"]]},
+ {id:"t6",h:"Yol sorma ve ulaşım",d:"Kaybolduğunda kurtarır.",p:[
+  ["Excuse me, where is the station?","Affedersiniz, istasyon nerede?","ikskyuz mi, veır iz dı steyşın?"],
+  ["Is it far?","Uzak mı?","iz it far?"],
+  ["Go straight, then turn left.","Düz git, sonra sola dön.","go streyt, den törn left"],
+  ["Turn right.","Sağa dön.","törn rayt"],
+  ["Which bus goes to the centre?","Hangi otobüs merkeze gider?","viç bas goz tu dı sentır?"],
+  ["One ticket, please.","Bir bilet lütfen.","van tikit, pliz"],
+  ["I am lost.","Kayboldum.","ay em lost"]]},
+ {id:"t7",h:"Havalimanı ve otel",d:"Seyahatte en çok lazım olanlar.",p:[
+  ["I have a reservation.","Rezervasyonum var.","ay hev e rezırveyşın"],
+  ["What time is breakfast?","Kahvaltı saat kaçta?","vat taym iz brekfıst?"],
+  ["Where is the toilet?","Tuvalet nerede?","veır iz dı toylıt?"],
+  ["The room is too cold.","Oda çok soğuk.","dı rum iz tu kold"],
+  ["My bag is lost.","Çantam kayboldu.","may beg iz lost"],
+  ["Can you call a taxi, please?","Taksi çağırır mısınız?","ken yu kol e teksi, pliz?"]]},
+ {id:"t8",h:"Sağlık ve acil durum",d:"Umarız lazım olmaz, ama bilmek rahatlatır.",p:[
+  ["I need a doctor.","Doktora ihtiyacım var.","ay nid e doktır"],
+  ["I have a headache.","Başım ağrıyor.","ay hev e hedeyk"],
+  ["It hurts here.","Burası acıyor.","it hörts hiır"],
+  ["Where is the pharmacy?","Eczane nerede?","veır iz dı farmısi?"],
+  ["I take blood pressure medicine.","Tansiyon ilacı kullanıyorum.","ay teyk blad preşır medsın"],
+  ["Help! Call the police!","İmdat! Polisi arayın!","help! kol dı polis!"]]},
+ {id:"t9",h:"Sohbet etmek",d:"Havadan, aileden, hayattan konuşmak.",p:[
+  ["It's a beautiful day.","Çok güzel bir gün.","its e byutıfıl dey"],
+  ["It's very hot today.","Bugün çok sıcak.","its veri hot tudey"],
+  ["What do you do?","Ne iş yapıyorsunuz?","vat du yu du?"],
+  ["Do you have children?","Çocuklarınız var mı?","du yu hev çildrın?"],
+  ["What did you do yesterday?","Dün ne yaptın?","vat did yu du yestırdey?"],
+  ["I went to the market.","Pazara gittim.","ay vent tu dı markıt"],
+  ["That's great! / That's too bad.","Harika! / Çok yazık.","dets greyt / dets tu bed"],
+  ["I think so. / I don't think so.","Bence öyle. / Sanmıyorum.","ay tink so / ay dont tink so"]]},
+ {id:"t10",h:"Telefonda",d:"Yüz yüze görmeden konuşmak daha zordur; bu kalıplar yardım eder.",p:[
+  ["Hello, this is Ahmet.","Alo, ben Ahmet.","helou, dis iz ahmet"],
+  ["Can I speak to Mary, please?","Mary ile görüşebilir miyim?","ken ay spik tu meri, pliz?"],
+  ["Sorry, I can't hear you.","Pardon, sizi duyamıyorum.","sori, ay kent hiır yu"],
+  ["I'll call you back.","Sizi geri ararım.","ayl kol yu bek"]]}
+];
+const W=[
+ ["Selamlaşma, tanışma, sayılar 1–20","Kendini 5 cümleyle tanıt."],
+ ["Kurtarıcı cümleler + “to be”","Anlamayınca ne diyeceğini ezbere bil."],
+ ["Kendini anlatma, aile, iş","“I have / I live / I like” ile 10 cümle."],
+ ["Geniş zaman: günlük rutin","Sabahtan akşama gününü anlat."],
+ ["Alışveriş, fiyatlar, sayılar 20–1000","Evdekilerle market rol oyunu yap."],
+ ["Kafe ve restoran, “can / would like”","Hayali bir sipariş ver ve hesap iste."],
+ ["Yol sorma ve ulaşım","Evden markete yolu İngilizce tarif et."],
+ ["Geçmiş zaman: was / were, -ed","Dün ne yaptığını 5 cümleyle anlat."],
+ ["Düzensiz fiiller: went, ate, saw, bought…","Geçen haftasonunu anlat."],
+ ["Otel, havalimanı, sağlık","Bir seyahati baştan sona canlandır."],
+ ["Gelecek: going to / will, telefonda konuşma","Gelecek haftaki planlarını anlat."],
+ ["Sohbet: hava, fikir, tekrar","Biriyle 5 dakika sadece İngilizce konuş."]
+];
+let st={};try{st=JSON.parse(localStorage.getItem("ing-weeks")||"{}")}catch(e){}
+let rate=0.75;
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const weeks=document.getElementById("weeks");
+weeks.innerHTML=W.map((w,i)=>`<label class="wk"><input type="checkbox" id="w${i+1}" ${st["w"+(i+1)]?"checked":""}><div><b>${i+1}. hafta · ${esc(w[0])}</b><span>Hafta sonu görevi: ${esc(w[1])}</span></div></label>`).join("");
+const prog=()=>{const n=W.filter((_,i)=>st["w"+(i+1)]).length;document.getElementById("prog").style.width=(n/W.length*100)+"%";document.getElementById("progt").textContent=`${n} / ${W.length} hafta tamamlandı`};
+weeks.addEventListener("change",e=>{st[e.target.id]=e.target.checked;try{localStorage.setItem("ing-weeks",JSON.stringify(st))}catch(x){}prog()});
+prog();
+document.getElementById("topics").innerHTML=T.map(t=>`<div class="topic" id="${t.id}"><h3>${esc(t.h)}</h3><p>${esc(t.d)}</p><div class="grid">${t.p.map(p=>`<div class="ph"><div class="e">${esc(p[0])}</div><div class="t">${esc(p[1])}</div><div class="o">${esc(p[2])}</div><button data-s="${esc(p[0])}" aria-label="Dinle: ${esc(p[0])}">▶</button></div>`).join("")}</div></div>`).join("");
+let voice=null;
+const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==="en-GB")||v.find(x=>x.lang==="en-US")||v.find(x=>x.lang.startsWith("en"))||null}catch(e){}};
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-s]");
+ if(b){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.s);u.lang=voice?voice.lang:"en-GB";if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)}catch(x){}return}
+ if(e.target.id==="slow"||e.target.id==="norm"){rate=e.target.id==="slow"?0.75:1;document.getElementById("slow").classList.toggle("on",rate<1);document.getElementById("norm").classList.toggle("on",rate===1)}
+});
+}
+</script>
+</body>
+</html>
