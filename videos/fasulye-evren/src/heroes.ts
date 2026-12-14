@@ -388,3 +388,36 @@ export const DOOM_SORC: Outfit = { ...DOOM, hero: "doomSorc" };
 HERO_HOOKS.doomGod = { ...HERO_HOOKS.doom, behind: cloak("#f2efe6"),
   headBack: (p, c) => { HERO_HOOKS.doom.headBack!(p, c); const u = c.u, top = c.hc - c.Hb; for (let k = -2; k <= 2; k++) p.poly([[300 + k * 22 * u - 9 * u, top - 4 * u], [300 + k * 24 * u, top - (40 - Math.abs(k) * 8) * u], [300 + k * 22 * u + 9 * u, top - 4 * u]], "#f1c94e", 2 * u); } };
 export const DOOM_GOD: Outfit = { ...DOOM, jacket: "#f2efe6", pants: "#d8d2c0", boots: "#e8c45a", hero: "doomGod" };
+
+// ---------------- Nick Fury ----------------
+HERO_HOOKS.fury = {
+  behind: (p, c) => { // long black coat tails
+    p.poly([[c.tcx - 0.62 * c.Ta, c.chin + 0.1 * c.HH], [c.tcx + 0.62 * c.Ta, c.chin + 0.1 * c.HH], [c.tcx + 0.95 * c.Ta, c.torsoBot + 0.75 * c.HH], [c.tcx - 0.95 * c.Ta, c.torsoBot + 0.75 * c.HH]], "#15151b", c.ow);
+  },
+  head: (p, c) => { // eye patch with strap
+    const u = c.u, ex = 300 - 22 * u + 7 * u * c.facing, ey = c.hc - 4 * u;
+    p.stroke([[300 - c.W * 0.5, c.hc - 22 * u], [300 + c.W * 0.5, c.hc + 2 * u]], 3.2 * u, INK);
+    p.ell(ex, ey, 13 * u, 11 * u, "#121216", 2 * u);
+  },
+};
+export const FURY: Outfit = { jacket: "#1d1d24", pants: "#1d1d24", boots: "#121216", hero: "fury", hat: null, skin: "#8a5a3c", belt: null };
+
+// ---------------- Hulk ----------------
+HERO_HOOKS.hulk = {
+  torso: (p, c) => { for (const s of [-1, 1]) p.arc(c.tcx + s * 0.22 * c.Ta, c.chin + 0.28 * c.HH, 0.2 * c.Ta, 0.12 * c.HH, 20, 160, 2.2 * c.u, "#3f7a28"); },
+};
+export const HULK: Outfit = { jacket: "#5fae3e", pants: "#6a3a9a", boots: "#5fae3e", hero: "hulk", hat: "hair", hair: "#1c1c1c", skin: "#5fae3e", build: "stout", belt: null };
+
+// ---------------- "SEN": the viewer, in a hoodie or in a Stark suit ----------------
+export const YOU: Outfit = { jacket: "#ff8a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "hair", hair: "#3a2a22" };
+HERO_HOOKS.suit = { torso: HERO_HOOKS.iron.torso, prop: HERO_HOOKS.iron.prop };
+HERO_HOOKS.suitBlack = { torso: (p, c) => { const x = c.tcx + 3 * c.u * c.facing, y = c.chin + 0.3 * c.HH; p.ell(x, y, 13 * c.u, 13 * c.u, "#9b5aff", 2.5 * c.u); p.ell(x, y, 7 * c.u, 7 * c.u, "#ffffff", 0); },
+  prop: (p, c) => { for (const [hx, hy] of c.hands) { p.ell(hx, hy, 9 * c.u, 9 * c.u, "#2a2a33", 2 * c.u); p.ell(hx, hy, 4 * c.u, 4 * c.u, "#c9a0ff", 0); } } };
+export const YOU_RED: Outfit = { ...YOU, jacket: "#c8262c", pants: "#b52328", boots: "#e8b93a", hero: "suit" };
+export const YOU_BLACK: Outfit = { ...YOU, jacket: "#26262e", pants: "#1d1d24", boots: "#3a3a46", hero: "suitBlack" };
+
+// ---------------- alien invader ----------------
+HERO_HOOKS.alien = {
+  headBack: (p, c) => { for (const s of [-1, 1]) { const top = c.hc - c.Hb; p.stroke([[300 + s * 20 * c.u, top + 10 * c.u], [300 + s * 38 * c.u, top - 40 * c.u]], 3 * c.u, INK); p.ell(300 + s * 38 * c.u, top - 44 * c.u, 8 * c.u, 8 * c.u, "#ff4fa8", 2 * c.u); } },
+};
+export const ALIEN: Outfit = { jacket: "#4a3a6a", pants: "#3a2a5a", boots: "#2a1a40", hero: "alien", hat: null, skin: "#8ad07a", belt: null };

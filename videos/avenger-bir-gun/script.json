@@ -1,0 +1,71 @@
+{
+ "title": "Avengerlar seni 1 günlüğüne işe alsaydı?",
+ "segments": [
+  {
+   "id": "s01",
+   "scene": "hook",
+   "caption": "Nick Fury kapını çaldı ve dedi ki: bugün Avengerlar'dasın. Ama sadece yirmi dört saatin var.",
+   "tts": "Nik Fyuri kapını çaldı, ve dedi ki: bugün Avencırlardasın. Ama sadece, yirmi dört saatin var."
+  },
+  {
+   "id": "s02",
+   "scene": "armor",
+   "caption": "Saat sekiz. Tony Stark sana bir zırh veriyor. Kırmızı altın mı, gizli siyah mı? A mı? Yoksa B mi?",
+   "tts": "Saat sekiz. Toni Stark sana bir zırh veriyor. Kırmızı altın mı, gizli siyah mı? A mı? Yoksa B mi?"
+  },
+  {
+   "id": "s03",
+   "scene": "hammer",
+   "caption": "Saat on iki. Thor çekicini yere koyuyor: kaldırabilirsen senindir.",
+   "tts": "Saat on iki. Tor çekicini yere koyuyor: kaldırabilirsen, senindir."
+  },
+  {
+   "id": "s04",
+   "scene": "lift",
+   "caption": "Var gücünle çekiyorsun. Çekiç kıpırdıyor ama yerinden kalkmıyor.",
+   "tts": "Var gücünle çekiyorsun. Çekiç kıpırdıyor, ama yerinden kalkmıyor."
+  },
+  {
+   "id": "s05",
+   "scene": "hulk",
+   "caption": "Saat on beş. Hulk sinirlendi. Kaçar mıydın, yoksa ona sarılır mıydın?",
+   "tts": "Saat on beş. Halk sinirlendi. Kaçar mıydın, yoksa ona sarılır mıydın?"
+  },
+  {
+   "id": "s06",
+   "scene": "aliens",
+   "caption": "Saat on sekiz. Şehre uzaylılar saldırıyor ve takımı sen yönetiyorsun.",
+   "tts": "Saat, on sekiz. Şehre uzaylılar saldırıyor, ve takımı sen yönetiyorsun."
+  },
+  {
+   "id": "s07",
+   "scene": "tease",
+   "caption": "Gece yarısına bir dakika kala Fury geri geliyor ve kararını söylüyor.",
+   "tts": "Gece yarısına bir dakika kala, Fyuri geri geliyor, ve kararını söylüyor."
+  },
+  {
+   "id": "s08",
+   "scene": "cta_mid",
+   "caption": "Ama ne dediğini söylemeden önce: takip etmeyi, like atmayı ve bu videoyu Avenger olacak arkadaşına göndermeyi unutma!",
+   "tts": "Ama ne dediğini söylemeden önce: takip etmeyi, layk atmayı ve bu videoyu, Avencır olacak arkadaşına göndermeyi unutma!"
+  },
+  {
+   "id": "s09",
+   "scene": "twist",
+   "caption": "Tebrikler. Seni Hawkeye'ın yerine aldık.",
+   "tts": "Tebrikler. Seni, Hokay'ın yerine aldık."
+  },
+  {
+   "id": "s10",
+   "scene": "hawk",
+   "caption": "Ve Hawkeye'ın bundan hiç haberi yoktu.",
+   "tts": "Ve Hokay'ın, bundan hiç haberi yoktu."
+  },
+  {
+   "id": "s11",
+   "scene": "outro",
+   "caption": "Sen hangi seçimleri yaptın? Yorumlara A ya da B yaz. Unutma: takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "tts": "Sen hangi seçimleri yaptın? Yorumlara A ya da B yaz. Unutma: takip edenlerin en çok beğeni alan yorumu, video oluyor!"
+  }
+ ]
+}
