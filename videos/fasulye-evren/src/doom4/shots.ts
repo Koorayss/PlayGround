@@ -1,7 +1,7 @@
 // "Doomsday — Bölüm 4": Thanos wants Doom's machine, Doom becomes God Emperor and rips out Thanos's spine
 // (the Secret Wars #8 (2015) scene); the twist is Reed Richards.
 // Shot times come from the word timings (timeline.json), so re-recording the voice keeps every cut in sync.
-import { FrontOpts, Pen, fxBurst, Outfit, HERO_HOOKS, rrect } from "../toon";
+import { FrontOpts, Pen, fxBurst, Outfit, HERO_HOOKS, rrect, bodyFront } from "../toon";
 import { ActorDef, CamKey, Shot, Video, V3, Tag, Counter } from "../types";
 import { DOOM, DOOM_GOD, THANOS, CAP, IRON, THOR, HAWK } from "../heroes";
 import TL from "./timeline.json";
@@ -28,8 +28,6 @@ const REED: Outfit = { jacket: "#2f5fc9", pants: "#24489a", boots: "#1c1c24", ha
 const D = (x: number, z: number, opts: ActorDef["opts"], extra: Partial<ActorDef> = {}): ActorDef => ({ o: DOOM, x, z, seed: 31, opts, ...extra });
 const G = (x: number, z: number, opts: ActorDef["opts"], extra: Partial<ActorDef> = {}): ActorDef => ({ o: DOOM_GOD, x, z, seed: 31, opts, ...extra });
 const T = (x: number, z: number, opts: ActorDef["opts"], extra: Partial<ActorDef> = {}): ActorDef => ({ o: THANOS_BARE, x, z, s: 1.3, seed: 50, mirror: true, opts, ...extra });
-/** Thanos collapsed: fallen pose, grey */
-const thanosDown = (x: number, z: number, extra: Partial<ActorDef> = {}): ActorDef => T(x, z, () => ({ mode: "fall", expr: "dazed", tilt: -16 }), { fade: () => 0.55, ...extra });
 
 // ---------------- effect cards ----------------
 const burst = (col: string) => (p: Pen, lt: number) => fxBurst(p, Math.min(1, lt * 2.2), col, 12, 30, 230);
@@ -53,6 +51,22 @@ const spine = (p: Pen, lt: number) => {
     p.stroke([[110 - w + 8, y + 10], [110 + w - 8, y + 10]], 4, "#d8ccb0");
   }
 };
+/** God Emperor Doom holding the spine up in his raised right hand */
+HERO_HOOKS.doomGodSpine = { ...HERO_HOOKS.doomGod, prop: (p, c) => {
+  const [hx, hy] = c.hands[1], k = (4.4 * c.HH) / 660, g = p.g;
+  g.save(); g.translate(hx - 110 * k, hy - 45 * k); g.scale(k, k); spine(new Pen(g), c.t); g.restore();
+} };
+const DOOM_GOD_SPINE: Outfit = { ...DOOM_GOD, hero: "doomGodSpine" };
+/** Thanos lying on the ground, greyed out: the standing body drawn rotated 90 degrees on a landscape card */
+const lying = (p: Pen) => {
+  const g = p.g; g.save(); g.filter = "grayscale(0.8) brightness(0.8)";
+  g.translate(500, 300); g.rotate(-Math.PI / 2); g.translate(-300, -520);
+  bodyFront(new Pen(g), THANOS_BARE, { mode: "stand", expr: "dazed", seed: 50, armL: [-0.9, 0.3], armR: [0.9, 0.4] });
+  g.restore();
+};
+const LYING = (x: number, z: number, from = -1): import("../types").PropDef =>
+  ({ key: "lying", draw: lying, cw: 1000, ch: 600, x, y: -0.45, z, w: 2.8, h: 1.68, anim: (lt) => ({ on: lt >= from }) });
+
 /** jagged crack across Doom's mask */
 const crack = (p: Pen) => {
   const pts: [number, number][] = [[40, 20], [95, 70], [70, 105], [130, 150], [110, 190], [165, 250]];
@@ -107,8 +121,8 @@ const SHOTS: Shot[] = [
     tags: [pur("DOOMSDAY • BÖLÜM 4", 0.15, -3, W("s01", "tek"), 0.9), gold("1 YUMRUK", tPunch1 + 0.05, 4)], kicks: [tPunch1] },
   { id: "hook2", a: W("s01", "Sonra"), b: E("s01"), env: "latveriaPurple", envAnim: spin,
     cam: [C([0, 1.2, 5.0], [0, 1.6, 0], 44, 3), C([0, 1.15, 4.2], [0, 1.7, 0], 42, 5)],
-    actors: [thanosDown(1.0, 0.2), G(-0.7, -0.2, stand("stern", { armR: [0.25, -1.0] }))],
-    props: [{ key: "hookSpine", draw: spine, cw: 220, ch: 660, x: -0.25, y: 2.0, z: -0.1, w: 0.42, h: 1.25, dynamic: true }],
+    actors: [G(-0.9, -0.3, stand("stern", { armR: [0.35, -1.0] }), { o: DOOM_GOD_SPINE })],
+    props: [LYING(0.9, 0.3)],
     tags: [red("OMURİLİK ✘", tSpine1 + 0.1, 4)], kicks: [tSpine1] },
   // s02 recap: the grey Avengers, then the purple sky
   { id: "recap", a: E("s01"), b: W("s02", "Sonra"), env: "latveria", envAnim: spin,
@@ -184,13 +198,13 @@ const SHOTS: Shot[] = [
   // s10 the Mad Titan falls; the source on screen
   { id: "fallen", a: E("s09"), b: W("s10", "Ve"), env: "latveriaPurple", envAnim: spin,
     cam: [C([0, 1.4, 5.6], [0.1, 1.4, 0], 44, -3), C([0, 1.35, 4.8], [0.1, 1.45, 0], 42, -5)],
-    actors: [...swap(tFall, T(1.0, 0.2, stand("dazed", { tilt: 14 })), { fade: () => 0.55, opts: () => ({ mode: "fall", expr: "dazed", tilt: -16 }) }),
-      G(-0.8, -0.2, stand("stern", { armR: [0.25, -1.0] }))],
-    props: [{ key: "fallSpine", draw: spine, cw: 220, ch: 660, x: -0.35, y: 2.0, z: -0.1, w: 0.42, h: 1.25, dynamic: true }],
+    actors: [T(0.9, 0.3, stand("dazed", { tilt: 14, headTilt: 12 }), { hide: (t) => t >= tFall }),
+      G(-0.9, -0.3, stand("stern", { armR: [0.35, -1.0] }), { o: DOOM_GOD_SPINE })],
+    props: [LYING(0.9, 0.3, tFall - E("s09"))],
     tags: [red("THANOS ✘", tFall + 0.05, 4)], kicks: [tFall] },
   { id: "source", a: W("s10", "Ve"), b: E("s10"), env: "latveriaPurple", envAnim: spin,
     cam: [C([0, 1.5, 5.0], [0, 1.5, 0], 44, 3), C([0, 1.5, 4.2], [0, 1.5, 0], 42, 4)],
-    actors: [G(-0.7, 0, stand("stern", { armR: [0.5, -0.6] }))],
+    actors: [G(-0.7, 0, stand("stern", { armR: [0.35, -1.0] }), { o: DOOM_GOD_SPINE })],
     props: [{ key: "sw8", draw: comic("SECRET WARS", "#8", "#c3242b"), cw: 300, ch: 420, x: 0.75, y: 1.0, z: 0.3, w: 0.85, h: 1.19, anim: (lt) => ({ on: lt > 0.15, y: 1.0 + 0.05 * Math.sin(lt * 4) }) }],
     tags: [grn("GERÇEK SAHNE ✔", W("s10", "gerçekten"), -4), src("Secret Wars #8 (2015)", W("s10", "Secret"))] },
   // s11 twist: the one man Doom fears
