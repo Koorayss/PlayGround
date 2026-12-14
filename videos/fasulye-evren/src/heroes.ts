@@ -174,3 +174,112 @@ export const BUCKY: Outfit = { jacket: "#2d3440", pants: "#252a33", boots: "#1c1
 export const CIVIL = (v: number): Outfit => ({ jacket: ["#3f6fb5", "#8c3b4a", "#5d7a3a"][v % 3], pants: "#3b3f52", boots: "#4a3426", hat: "hair", hair: ["#5a3b2a", "#2a201a", "#c99a50"][v % 3] });
 export { INK, shade };
 HERO_HOOKS.capNoShield = { ...HERO_HOOKS.cap, prop: undefined };
+
+// ================= Spider-Man video cast =================
+import type { Expr } from "./toon";
+type EyeStyle = "norm" | "angry" | "shock" | "happy" | "venom";
+const eyeStyle = (e: Expr): EyeStyle =>
+  e === "stern" || e === "pained" ? "angry" : e === "shock" || e === "nervous" || e === "dazed" ? "shock" : e === "grin" || e === "laugh" || e === "relief" || e === "relief_open" || e === "smile_closed" ? "happy" : "norm";
+/** big mask eyes (white with a thick black rim) */
+const maskEyes = (p: Pen, c: HeroCtx, style: EyeStyle, rim = INK, fill = "#ffffff") => {
+  const u = c.u, cy = c.hc - 4 * u, fx = 6 * u * c.facing;
+  for (const s of [-1, 1]) {
+    const cx = 300 + fx + s * 24 * u;
+    let pts: P2[];
+    if (style === "shock") pts = ellPts(cx, cy, 17 * u, 20 * u);
+    else if (style === "happy") { pts = []; for (let i = 0; i <= 16; i++) { const a = Math.PI + (Math.PI * i) / 16; pts.push([cx + 18 * u * Math.cos(a), cy + 4 * u + 13 * u * Math.sin(a)]); } pts.push([cx + 18 * u, cy + 8 * u], [cx - 18 * u, cy + 8 * u]); }
+    else if (style === "angry") pts = [[cx - s * 4 * u, cy - 2 * u], [cx + s * 20 * u, cy - 14 * u], [cx + s * 18 * u, cy + 10 * u], [cx + s * 2 * u, cy + 12 * u]].map(([x, y]) => [x, y] as P2);
+    else if (style === "venom") pts = [[cx - s * 8 * u, cy + 4 * u], [cx + s * 16 * u, cy - 20 * u], [cx + s * 20 * u, cy + 2 * u], [cx + s * 12 * u, cy + 14 * u], [cx - s * 2 * u, cy + 14 * u]].map(([x, y]) => [x, y] as P2);
+    else pts = ellPts(cx + s * 2 * u, cy - 2 * u, 14 * u, 21 * u, 0, 360, s * 32);
+    p.poly(pts, fill, 4.5 * u);
+    if (rim !== INK) p.poly(pts, null, 4.5 * u);
+  }
+};
+const webLines = (p: Pen, c: HeroCtx, col: string) => {
+  const u = c.u, cx = 300, cy = c.hc - 4 * u;
+  for (let k = 0; k < 10; k++) { const a = (k * Math.PI) / 5; p.stroke([[cx, cy], [cx + Math.cos(a) * c.W, cy + Math.sin(a) * c.W]], 1.4 * u, col); }
+  for (const r of [0.22, 0.42, 0.62]) p.arc(cx, cy, c.W * r, c.W * r * 0.9, 0, 360, 1.4 * u, col);
+};
+const fullMask = (p: Pen, c: HeroCtx, col: string, web: string | null, style: EyeStyle) => {
+  p.clip(c.hp, () => { p.poly(c.hp, col, 0); if (web) webLines(p, c, web); });
+  p.inkRing(c.hp, c.ow, c.thick);
+  maskEyes(p, c, style);
+};
+const spider = (p: Pen, x: number, y: number, s: number, col: string) => {
+  p.ell(x, y - 4 * s, 4 * s, 5 * s, col, 0); p.ell(x, y + 6 * s, 5 * s, 8 * s, col, 0);
+  for (const side of [-1, 1]) for (let k = 0; k < 4; k++) {
+    const yy = y - 4 * s + k * 4 * s;
+    p.stroke([[x, yy], [x + side * 10 * s, yy - 6 * s + k * 3 * s], [x + side * 15 * s, yy + (k - 1.5) * 6 * s]], 1.6 * s, col);
+  }
+};
+const bigSpider = (p: Pen, x: number, y: number, s: number, col: string) => { // the black suit's chest emblem (legs over the shoulders)
+  p.ell(x, y - 6 * s, 6 * s, 8 * s, col, 0); p.ell(x, y + 10 * s, 7 * s, 12 * s, col, 0);
+  for (const side of [-1, 1]) {
+    p.stroke([[x, y - 8 * s], [x + side * 22 * s, y - 26 * s], [x + side * 40 * s, y - 34 * s]], 4 * s, col);
+    p.stroke([[x, y - 4 * s], [x + side * 24 * s, y - 12 * s], [x + side * 42 * s, y - 6 * s]], 4 * s, col);
+    p.stroke([[x, y + 6 * s], [x + side * 24 * s, y + 14 * s], [x + side * 36 * s, y + 30 * s]], 4 * s, col);
+    p.stroke([[x, y + 12 * s], [x + side * 18 * s, y + 30 * s], [x + side * 22 * s, y + 50 * s]], 4 * s, col);
+  }
+};
+
+HERO_HOOKS.spidey = {
+  torso: (p, c) => {
+    for (const s of [-1, 1]) p.poly([[c.tcx + s * 0.55 * c.Ta, c.chin + 0.25 * c.HH], [c.tcx + s * 2 * c.Ta, c.chin + 0.1 * c.HH], [c.tcx + s * 2 * c.Ta, c.torsoBot], [c.tcx + s * 0.4 * c.Ta, c.torsoBot]], "#2a4fb5", 0);
+    for (let k = 0; k < 4; k++) p.stroke([[c.tcx - 0.55 * c.Ta, c.chin + (0.1 + k * 0.17) * c.HH], [c.tcx + 0.55 * c.Ta, c.chin + (0.1 + k * 0.17) * c.HH]], 1.2 * c.u, "#7a1218");
+    spider(p, c.tcx + 3 * c.u * c.facing, c.chin + 0.3 * c.HH, 1.6 * c.u / 2.36, INK);
+  },
+  head: (p, c) => fullMask(p, c, "#d62a32", "#7a1218", eyeStyle(c.expr)),
+};
+export const SPIDEY: Outfit = { jacket: "#d62a32", pants: "#2a4fb5", boots: "#d62a32", hero: "spidey", hat: null };
+
+HERO_HOOKS.black = {
+  torso: (p, c) => bigSpider(p, c.tcx + 3 * c.u * c.facing, c.chin + 0.32 * c.HH, 1.25 * c.u, "#f4f4f8"),
+  head: (p, c) => fullMask(p, c, "#18181f", null, eyeStyle(c.expr) === "norm" ? "angry" : eyeStyle(c.expr)),
+};
+export const BLACK: Outfit = { jacket: "#18181f", pants: "#18181f", boots: "#18181f", hero: "black", hat: null };
+
+/** unmasked Peter in the black suit (tired / angry faces readable) */
+HERO_HOOKS.blackPeter = { torso: HERO_HOOKS.black.torso,
+  head: (p, c) => { if (c.t >= 0 && c.expr === "stern") for (const s of [-1, 1]) p.ell(300 + s * 13 * c.u, c.hc + 9 * c.u, 9 * c.u, 3 * c.u, "rgba(80,60,110,.45)", 0); } };
+export const PETER_BLACK: Outfit = { jacket: "#18181f", pants: "#18181f", boots: "#18181f", hero: "blackPeter", hat: "hair", hair: "#4a3022" };
+export const PETER: Outfit = { jacket: "#4a6fa5", pants: "#3b3f52", boots: "#5a3b2a", hat: "hair", hair: "#4a3022" };
+
+/** halfway: red suit with black goo creeping over it, one venom eye */
+HERO_HOOKS.goo = {
+  torso: (p, c) => {
+    HERO_HOOKS.spidey.torso!(p, c);
+    const k = Math.min(1, Math.max(0, c.t / 2));
+    for (let i = 0; i < 7; i++) p.ell(c.tcx - 0.8 * c.Ta + (i % 3) * 0.7 * c.Ta, c.chin + (0.05 + 0.2 * i / 2) * c.HH, (20 + 14 * k) * c.u, (16 + 10 * k) * c.u, "#121218", 0);
+  },
+  head: (p, c) => {
+    p.clip(c.hp, () => { p.poly(c.hp, "#d62a32", 0); webLines(p, c, "#7a1218"); p.ell(300 - 30 * c.u, c.hc - 10 * c.u, 70 * c.u, 90 * c.u, "#121218", 0); });
+    p.inkRing(c.hp, c.ow, c.thick);
+    maskEyes(p, c, "venom");
+  },
+};
+export const GOO: Outfit = { jacket: "#d62a32", pants: "#121218", boots: "#121218", hero: "goo", hat: null };
+
+HERO_HOOKS.venom = {
+  torso: (p, c) => bigSpider(p, c.tcx, c.chin + 0.32 * c.HH, 1.3 * c.u, "#f4f4f8"),
+  head: (p, c) => {
+    p.clip(c.hp, () => p.poly(c.hp, "#121218", 0));
+    p.inkRing(c.hp, c.ow, c.thick);
+    maskEyes(p, c, "venom");
+    const u = c.u, my = c.hc + 30 * u, w = 46 * u, h = (c.expr === "laugh" || c.expr === "grin" ? 22 : 14) * u;
+    const top: P2[] = [], bot: P2[] = [];
+    for (let i = 0; i <= 12; i++) { const x = 300 - w + (2 * w * i) / 12, f = 1 - ((2 * i) / 12 - 1) ** 2; top.push([x, my - 4 * u * f]); bot.push([x, my + h * f]); }
+    p.poly([...top, ...bot.reverse()], "#5a0f1e", 3 * u);
+    for (let i = 0; i < 9; i++) { const x = 300 - w * 0.85 + (1.7 * w * i) / 8; p.poly([[x - 4.5 * u, my - 2 * u], [x + 4.5 * u, my - 2 * u], [x, my + 9 * u]], "#ffffff", 1.2 * u); p.poly([[x - 4 * u, my + h - 1 * u], [x + 4 * u, my + h - 1 * u], [x + 2 * u, my + h - 9 * u]], "#ffffff", 1.2 * u); }
+    if (c.expr === "laugh") p.line([[300 + 10 * u, my + h * 0.6], [300 + 30 * u, my + h + 18 * u], [300 + 18 * u, my + h + 34 * u]], "#e05a78", 9 * u);
+  },
+};
+export const VENOM: Outfit = { jacket: "#121218", pants: "#121218", boots: "#121218", hero: "venom", hat: null, skin: "#121218", build: "stout" };
+
+export const MJ: Outfit = { jacket: "#2f8a5a", pants: "#3b3f52", boots: "#5a3b2a", hat: "hair", hair: "#c0452a", dress: "#2f8a5a" };
+HERO_HOOKS.may = { head: (p, c) => { for (const s of [-1, 1]) p.ell(300 + 6 * c.u * c.facing + s * 13 * c.u, c.hc, 11 * c.u, 10 * c.u, null, 2.2 * c.u); p.stroke([[300 - 2 * c.u, c.hc], [300 + 2 * c.u, c.hc]], 2.2 * c.u); } };
+export const MAY: Outfit = { jacket: "#8a6aa8", pants: "#3b3f52", boots: "#5a3b2a", hat: "hair", hair: "#cfcfd6", dress: "#8a6aa8", hero: "may" };
+HERO_HOOKS.goblin = {
+  head: (p, c) => { const u = c.u, top = c.hc - c.Hb; p.poly([[300 - c.W * 0.5, c.hc - 10 * u], [300, top - 50 * u], [300 + c.W * 0.5, c.hc - 10 * u], [300 + c.W * 0.3, top + 20 * u], [300 - c.W * 0.3, top + 20 * u]], "#6a3a9a", c.ow); },
+};
+export const GOBLIN: Outfit = { jacket: "#4f8a3a", pants: "#3f6a2e", boots: "#6a3a9a", hero: "goblin", hat: null, skin: "#8cc152" };
+export const THUG: Outfit = { jacket: "#5a5a66", pants: "#2e2e36", boots: "#1c1c22", hat: "cap", cap: "#2e2e36" };

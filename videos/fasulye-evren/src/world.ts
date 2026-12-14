@@ -2,7 +2,7 @@
 import * as THREE from "three";
 
 export type Env = "hq" | "asgard" | "asgardFire" | "wakanda" | "titan" | "siberia" | "airport" | "nyc" | "sokovia" | "tokyo" | "home" | "xmas"
-  | "vormir" | "battle";
+  | "vormir" | "battle" | "nycNight" | "bell" | "room";
 
 const INKC = new THREE.Color("#0b0a0c");
 const inkMat = new THREE.MeshBasicMaterial({ color: INKC, side: THREE.BackSide });
@@ -111,8 +111,9 @@ const glowStrip = (G: THREE.Group, w: number, x: number, y: number, z: number, c
 };
 
 // ---------------- places ----------------
-const buildCity = (G: THREE.Group, mode: "day" | "dusk" | "night") => {
-  const pal = mode === "day" ? { walls: ["#8f97a8", "#a59a8a", "#7d8799", "#b0a596"], lit: ["#ffe9a3", "#fff4c9"], dark: "#3b4357" }
+const buildCity = (G: THREE.Group, mode: "day" | "dusk" | "night" | "ny") => {
+  const pal = mode === "ny" ? { walls: ["#3a4058", "#454a63", "#32364d", "#4a4458"], lit: ["#ffd98a", "#ffe9b0", "#ffc46a"], dark: "#1a1d2c" }
+    : mode === "day" ? { walls: ["#8f97a8", "#a59a8a", "#7d8799", "#b0a596"], lit: ["#ffe9a3", "#fff4c9"], dark: "#3b4357" }
     : mode === "dusk" ? { walls: ["#6e6a78", "#7d7468", "#5f6475"], lit: ["#ffcf7a"], dark: "#2e3040" }
       : { walls: ["#2a2440", "#30264a", "#1f2338"], lit: ["#ff4fa8", "#4ff2ff", "#ffe34f", "#9b6bff"], dark: "#15121f" };
   let i = 0;
@@ -214,6 +215,45 @@ export const buildEnv = (env: Env): THREE.Group => {
         for (let i = 0; i < 4; i++) box(G, 0.7, 0.6, 0.7, toon(["#e24a4a", "#4a8ae2", "#e2c24a", "#7ae24a"][i]), 2.4 + i * 0.6, 0, -3.4 + (i % 2) * 0.4, 0.04);
         for (let i = 0; i < 9; i++) sphere(G, 0.1, basic(["#ff4a4a", "#ffd84a", "#4ad8ff"][i % 3]), -8 + i * 2, 7.2 - (i % 2) * 0.2, -5.9, 1, 0);
       }
+      break;
+    }
+    case "nycNight": {
+      lights(G, "#a8b4f0", "#4a4a60", "#d8e0ff", 1.1, [-5, 9, 6]);
+      sky(G, "#060a1e", "#16224a", "#3a3a6a", 260);
+      const moon = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 16), basic("#fff4d6")); moon.position.set(60, 120, -300); G.add(moon);
+      ground(G, toon("#ffffff", gridTex("#6a6e84", "#585c70", "#8a8ea4")), 40);
+      { const n0 = G.children.length; buildCity(G, "ny"); G.children.slice(n0).forEach((o) => { o.position.y -= 16; }); }
+      const glow = new THREE.Mesh(new THREE.SphereGeometry(30, 24, 16), new THREE.MeshBasicMaterial({ color: "#3a4a8a", transparent: true, opacity: 0.25, fog: false })); glow.position.set(60, 120, -310); G.add(glow);
+      box(G, 20, 0.8, 0.6, toon("#4a4d5c"), 0, 0, -6, 0.05);
+      box(G, 1.6, 3.2, 1.6, toon("#8a6a50"), -5, 0, -9, 0.06); cyl(G, 1.3, 1.3, 2.4, toon("#9a7a58"), -5, 3.2, -9, 12, 0.06); cone(G, 1.5, 1.2, toon("#6a5444"), -5, 5.6, -9, 12);
+      box(G, 2.2, 1.2, 1.6, toon("#9aa0b0"), 4, 0, -7, 0.06); cyl(G, 0.25, 0.25, 3, toon("#7a7e8a"), 3, 0, -8, 8, 0.04);
+      break;
+    }
+    case "bell": {
+      lights(G, "#8a90d8", "#3a3040", "#c8b8ff", 1.0, [3, 9, 5]);
+      sky(G, "#060a1e", "#1c2550", "#4a3a6a", 200);
+      ground(G, toon("#ffffff", gridTex("#6a6470", "#55505c", "#7a7480")), 40);
+      const stone = toon("#ffffff", noiseTex("#8a8494", "#6a6474", 60, 3));
+      for (const x of [-4.5, 4.5]) box(G, 1.4, 12, 1.4, stone, x, 0, -3, 0.08);
+      box(G, 10.4, 1.4, 1.4, stone, 0, 10.6, -3, 0.08);
+      box(G, 0.3, 2.5, 0.3, toon("#4a3a2a"), 0, 8.2, -3, 0.04);
+      // the bell: lathe profile
+      const prof: THREE.Vector2[] = []; for (let i = 0; i <= 12; i++) { const y = i / 12; prof.push(new THREE.Vector2(0.55 + 1.35 * Math.pow(1 - y, 2.2) + (y < 0.08 ? 0.15 : 0), y * 3)); }
+      const bell = inked(new THREE.LatheGeometry(prof, 28), toon("#c99a3a"), 0.05); bell.position.set(0, 5.4, -3); bell.name = "bell"; G.add(bell);
+      sphere(G, 0.35, toon("#8a6a2a"), 0, 5.3, -3, 1, 0.03);
+      buildCity(G, "ny"); G.children.slice(-200).forEach((o) => { if (o.position.z < -14) o.position.y -= 18; });
+      break;
+    }
+    case "room": {
+      lights(G, "#8a9ae0", "#4a3a3a", "#ffe2b8", 0.75, [3, 8, 6]);
+      ground(G, toon("#ffffff", gridTex("#7a5a44", "#5a4030", "#8a6a50")), 40);
+      const wall = toon("#5a6a8a");
+      for (const [x, z, ry] of [[0, -6, 0], [-9, 0, Math.PI / 2], [9, 0, -Math.PI / 2]] as const) { const m = new THREE.Mesh(new THREE.PlaneGeometry(24, 8), wall); m.position.set(x, 4, z); m.rotation.y = ry; G.add(m); }
+      // bed + window (night city) + desk
+      box(G, 2.4, 0.6, 4, toon("#e6e0d0"), -3, 0, -3.8, 0.05); box(G, 2.4, 0.5, 2.6, toon("#c0392b"), -3, 0.6, -3.2, 0.04); box(G, 2.4, 1.4, 0.3, toon("#6a4a30"), -3, 0, -5.8, 0.05);
+      const win = new THREE.Mesh(new THREE.PlaneGeometry(3, 2.2), basic("#ffffff", windowsTex("#1a2040", ["#ffd98a"], "#0e1228", 7))); win.position.set(2.5, 3.2, -5.95); G.add(win);
+      box(G, 3.3, 0.15, 0.2, toon("#3a2a20"), 2.5, 2.0, -5.9, 0.03);
+      box(G, 2.2, 1.1, 1.0, toon("#7a5a3a"), 3.6, 0, -5.2, 0.05);
       break;
     }
     case "vormir": {

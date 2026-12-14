@@ -22,7 +22,7 @@ export type Outfit = {
   hero?: string;
 };
 export type HeroCtx = { tcx: number; chin: number; torsoBot: number; Ta: number; HH: number; u: number; W: number; hc: number; Hb: number;
-  facing: number; hands: [P2, P2]; light: number; thick: number; ow: number; tp: P2[]; t: number };
+  facing: number; hands: [P2, P2]; light: number; thick: number; ow: number; tp: P2[]; t: number; expr: Expr; hp: P2[] };
 export type HeroHooks = { behind?: (p: Pen, c: HeroCtx) => void; torso?: (p: Pen, c: HeroCtx) => void; head?: (p: Pen, c: HeroCtx) => void;
   headBack?: (p: Pen, c: HeroCtx) => void; prop?: (p: Pen, c: HeroCtx) => void };
 export const HERO_HOOKS: Record<string, HeroHooks> = {};
@@ -547,7 +547,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   }
   const hk = o.hero ? HERO_HOOKS[o.hero] : undefined;
   const hctx = (): HeroCtx => ({ tcx, chin, torsoBot, Ta: T.a, HH, u, W, hc, Hb: H.b, facing, hands: [arms[0]?.pts[2] ?? [0, 0], arms[1]?.pts[2] ?? [0, 0]],
-    light, thick, ow, tp, t: tt });
+    light, thick, ow, tp, t: tt, expr, hp: blobPts(300, hc, H) });
   const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
   // behind the body: rifle, sword, arms
   if (rifle) {

@@ -4,8 +4,8 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).parent
 SR = 48000
-TL = json.loads((HERE / "anim/src/timeline.json").read_text())
-SHOTS = (HERE / "anim/src/shots.ts").read_text()
+TL = json.loads((HERE / "../fasulye-evren/src/hawkeye/timeline.json").read_text())
+SHOTS = (HERE / "../fasulye-evren/src/hawkeye/shots.ts").read_text()
 total = TL["total"]
 N = int(total * SR)
 rng = np.random.default_rng(5)

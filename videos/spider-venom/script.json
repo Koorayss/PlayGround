@@ -1,0 +1,71 @@
+{
+ "title": "Ya Spider-Man Venom'u Hiç Bırakmasaydı?",
+ "segments": [
+  {
+   "id": "s01",
+   "scene": "hook",
+   "caption": "Peki ya Örümcek Adam, Venom'u hiç bırakmasaydı?",
+   "tts": "Peki ya Örümcek Adam, Venom'u hiç bırakmasaydı?"
+  },
+  {
+   "id": "s02",
+   "scene": "suit",
+   "caption": "Siyah kostüm ilk gün mükemmeldi. Daha güçlü, daha hızlı, ağlar kendiliğinden çıkıyor.",
+   "tts": "Siyah kostüm ilk gün mükemmeldi. Daha güçlü, daha hızlı, ağlar kendiliğinden çıkıyor."
+  },
+  {
+   "id": "s03",
+   "scene": "nosleep",
+   "caption": "Peter artık hiç yorulmuyordu. Ama hiç uyumuyordu da.",
+   "tts": "Pitır artık hiç yorulmuyordu. Ama hiç uyumuyordu da."
+  },
+  {
+   "id": "s04",
+   "scene": "change",
+   "caption": "Bir hafta sonra kostüm onu değiştirmeye başladı. Daha sinirli, daha kaba, daha acımasız.",
+   "tts": "Bir hafta sonra kostüm onu değiştirmeye başladı. Daha sinirli, daha kaba, daha acımasız."
+  },
+  {
+   "id": "s05",
+   "scene": "lose",
+   "caption": "Önce Mary Jane gitti. Sonra May Hala kapıyı kapattı.",
+   "tts": "Önce Meri Ceyn gitti. Sonra Mey Hala kapıyı kapattı."
+  },
+  {
+   "id": "s06",
+   "scene": "tease",
+   "caption": "Ve bir gece, kostüm artık sadece bir kostüm değildi.",
+   "tts": "Ve bir gece, kostüm artık sadece bir kostüm değildi."
+  },
+  {
+   "id": "s07",
+   "scene": "cta_mid",
+   "caption": "Ama bunu söylemeden önce: abone olmayı, like atmayı ve bu videoyu Venom hayranı arkadaşına göndermeyi unutma!",
+   "tts": "Ama bunu söylemeden önce: abone olmayı, layk atmayı ve bu videoyu, Venom hayranı arkadaşına göndermeyi unutma!"
+  },
+  {
+   "id": "s08",
+   "scene": "reveal",
+   "caption": "Peter ve simbiyot tamamen birleşti. Artık Spider-Man yoktu. Sadece Venom vardı.",
+   "tts": "Pitır ve simbiyot tamamen birleşti. Artık Spayder Men yoktu. Sadece, Venom vardı."
+  },
+  {
+   "id": "s09",
+   "scene": "fear",
+   "caption": "Kötüler bile ondan kaçıyordu. Avengers ise onu durdurmaya geldi.",
+   "tts": "Kötüler bile ondan kaçıyordu. Avencırlar ise onu durdurmaya geldi."
+  },
+  {
+   "id": "s10",
+   "scene": "bell",
+   "caption": "Ama simbiyotun iki zayıflığı var: ateş ve ses. Ve şehirde koca bir kilise çanı var.",
+   "tts": "Ama simbiyotun iki zayıflığı var: ateş ve ses. Ve şehirde, koca bir kilise çanı var."
+  },
+  {
+   "id": "s11",
+   "scene": "outro",
+   "caption": "Sence Peter kurtulabilir miydi? Yorumlara yaz. Unutma: abone olanların en çok beğeni alan yorumu video oluyor!",
+   "tts": "Sence Pitır kurtulabilir miydi? Yorumlara yaz. Unutma: abone olanların en çok beğeni alan yorumu, video oluyor!"
+  }
+ ]
+}

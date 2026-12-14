@@ -4,7 +4,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { buildEnv, Env } from "./world";
-import { SHOTS, Shot, shotAt, CamKey, V3 } from "./shots";
+import { Shot, shotAt, CamKey, V3, Video } from "./types";
 import { Pen, bodyFront, FrontOpts } from "./toon";
 import "./heroes";
 import { Overlay } from "./Overlay";
@@ -58,16 +58,17 @@ const camAt = (s: Shot, t: number): CamKey => {
   return { pos: lv(A.pos, B.pos, k), look: lv(A.look, B.look, k), fov: lerp(A.fov, B.fov, k), roll: lerp(A.roll ?? 0, B.roll ?? 0, k) };
 };
 
-const Scene: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+const Scene: React.FC<{ t: number; frame: number; v: Video }> = ({ t, frame, v }) => {
   const { camera, scene } = useThree();
   const envs = useMemo(() => {
     const m = new Map<Env, THREE.Group>();
-    for (const s of SHOTS) if (!m.has(s.env)) { const g = buildEnv(s.env); g.visible = false; scene.add(g); m.set(s.env, g); }
+    for (const s of v.shots) if (!m.has(s.env)) { const g = buildEnv(s.env); g.visible = false; scene.add(g); m.set(s.env, g); }
     return m;
   }, [scene]);
   const pool = useMemo(() => { const g = new THREE.Group(); scene.add(g); return makePool(g); }, [scene]);
-  const s = shotAt(t), lt = t - s.a;
+  const s = shotAt(v, t), lt = t - s.a;
   for (const [k, g] of envs) g.visible = k === s.env;
+  s.envAnim?.(envs.get(s.env), lt, t);
   scene.background = new THREE.Color(s.env === "hq" ? "#1c1730" : "#000000");
   scene.fog = s.env === "hq" || s.env === "home" || s.env === "xmas" || s.env === "siberia" ? null : new THREE.Fog(s.env === "tokyo" || s.env === "vormir" ? "#2a1f4a" : s.env === "titan" ? "#c86a4a" : "#c9dbef", 40, 260);
   // camera + kick
@@ -111,16 +112,16 @@ const Scene: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   return null;
 };
 
-export const Short: React.FC = () => {
+export const Short: React.FC<{ v: Video }> = ({ v }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const t = frame / fps;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <ThreeCanvas width={width} height={height} gl={{ antialias: true }} camera={{ fov: 38, position: [0, 1.5, 6] }} linear={false} flat>
-        <Scene t={t} frame={frame} />
+        <Scene t={t} frame={frame} v={v} />
       </ThreeCanvas>
-      <Overlay t={t} frame={frame} />
+      <Overlay t={t} frame={frame} v={v} />
     </AbsoluteFill>
   );
 };

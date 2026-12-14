@@ -1,7 +1,6 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import TL from "./timeline.json";
-import { shotAt, FLASH_AT } from "./shots";
+import { shotAt, Video } from "./types";
 
 const FONT = "'Inter', 'Inter Display', sans-serif";
 const pop = (x: number) => { if (x <= 0) return 0; if (x >= 1) return 1; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2; };
@@ -13,10 +12,11 @@ const outline = (w: number, col = "#000") => {
 const tru = (x: string) => x.replace(/i/g, "İ").replace(/ı/g, "I").toUpperCase();
 
 type W = { w: string; t: number };
-const ALL: W[] = (TL as any).segments.flatMap((s: any) => s.words.map((w: W, i: number, arr: W[]) => ({ ...w, end: i + 1 < arr.length ? arr[i + 1].t : s.start + s.dur + 0.2 })));
+const allWords = (TL: any): W[] => TL.segments.flatMap((s: any) => s.words.map((w: W, i: number, arr: W[]) => ({ ...w, end: i + 1 < arr.length ? arr[i + 1].t : s.start + s.dur + 0.2 })));
 
 /** 1-2 word chunks like the reference: white bold, black outline, centred at ~70 % height */
-const Caption: React.FC<{ t: number }> = ({ t }) => {
+const Caption: React.FC<{ t: number; v: Video }> = ({ t, v }) => {
+  const ALL = allWords(v.tl);
   const i = ALL.findIndex((w: any) => t >= w.t && t < w.end);
   if (i < 0) return null;
   const w: any = ALL[i];
@@ -34,9 +34,9 @@ const CaptionText: React.FC<{ txt: string; t: number }> = ({ txt, t }) => (
   </div>
 );
 
-const TAGC = { green: "#2e9e4a", red: "#d4363b", grey: "#5c5a6e", gold: "#e8a92a" } as const;
-const Tags: React.FC<{ t: number }> = ({ t }) => {
-  const s = shotAt(t);
+const TAGC = { green: "#2e9e4a", red: "#d4363b", grey: "#5c5a6e", gold: "#e8a92a", purple: "#7a3fd0" } as const;
+const Tags: React.FC<{ t: number; v: Video }> = ({ t, v }) => {
+  const s = shotAt(v, t);
   const live = (s.tags ?? []).filter((g) => t >= g.at && (g.until === undefined || t < g.until));
   return <>{live.map((g, i) => {
     const k = pop((t - g.at) / 0.22), size = g.size ?? 1;
@@ -51,12 +51,12 @@ const Tags: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** "KALAN EVREN"-style counter: dark box, red frame, spaced label, big number that ticks down */
-const Counter: React.FC<{ t: number }> = ({ t }) => {
-  const s = shotAt(t), c = s.counter;
+const Counter: React.FC<{ t: number; v: Video }> = ({ t, v }) => {
+  const s = shotAt(v, t), c = s.counter;
   if (!c || t < c.at) return null;
-  let v = c.from;
+  let val0 = c.from;
   for (const [ts, val] of c.steps) if (t >= ts) {
-    const k = Math.min(1, (t - ts) / 0.35); v = Math.round(v + (val - v) * k);
+    const k = Math.min(1, (t - ts) / 0.35); val0 = Math.round(val0 + (val - val0) * k);
   }
   const green = c.color === "green";
   const hit = c.steps.some(([ts]) => t >= ts && t < ts + 0.3);
@@ -66,17 +66,18 @@ const Counter: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ width: 640, background: green ? "rgba(14,60,30,.88)" : "rgba(70,12,16,.88)", border: `6px solid ${green ? "#3ad16a" : "#e0303a"}`, padding: "20px 0 12px",
         textAlign: "center", transform: `scale(${k * (hit ? 1.08 : 1)})` }}>
         <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: "#f4e9e9", letterSpacing: 6 }}>{tru(c.label)}</div>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, lineHeight: 1.05, color: green ? "#44f07c" : "#ff3540", textShadow: outline(4, "#120608") }}>%{v}</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, lineHeight: 1.05, color: green ? "#44f07c" : "#ff3540", textShadow: outline(4, "#120608") }}>%{val0}</div>
       </div>
     </div>);
 };
 
-const Bars: React.FC<{ t: number }> = ({ t }) => { // tease: three rates + a mystery one
-  const s = shotAt(t); if (s.ui !== "tease") return null;
+const Bars: React.FC<{ t: number; v: Video }> = ({ t, v }) => { // tease: three rates + a mystery one
+  const s = shotAt(v, t); if (s.ui !== "tease") return null;
   const lt = t - s.a;
-  const rows: [string, number, string][] = [["THOR", 33, "#5aa0ff"], ["IRON MAN", 40, "#ff4a3a"], ["CAPTAIN AMERICA", 50, "#3f6fe0"], ["???", 100, "#9b5cff"]];
+  if (!v.ui.bars) return null;
+  const rows = v.ui.bars.rows;
   return (<div style={{ position: "absolute", top: "6%", left: 70, right: 70, background: "rgba(16,12,28,.85)", border: "6px solid #0d0b10", borderRadius: 24, padding: "26px 34px" }}>
-    <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 46, color: "#ffd84a", letterSpacing: 4, textAlign: "center", marginBottom: 10 }}>SAVAŞ KAZANMA ORANI</div>
+    <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 46, color: "#ffd84a", letterSpacing: 4, textAlign: "center", marginBottom: 10 }}>{v.ui.bars.title}</div>
     {rows.map(([n, v, col], i) => {
       const k = Math.max(0, Math.min(1, (lt - 0.3 - i * 0.45) / 0.7)), shown = n === "???" ? Math.min(v, Math.round(k * v)) : Math.round(k * v);
       const shake = n === "???" && k > 0 ? Math.sin(lt * 60) * 4 : 0;
@@ -97,22 +98,23 @@ const Icon: React.FC<{ glyph: string; label: string; k: number; on: boolean }> =
     <div style={{ fontSize: 110, lineHeight: 1 }}>{glyph}</div>
     <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 34, color: "#fff", marginTop: 8 }}>{label}</div></div>);
 
-const CTA: React.FC<{ t: number }> = ({ t }) => {
-  const s = shotAt(t); if (s.ui !== "cta") return null;
-  const tSub = 31.6, tLike = 32.4, tShare = 34.9;
+const CTA: React.FC<{ t: number; v: Video }> = ({ t, v }) => {
+  const s = shotAt(v, t); if (s.ui !== "cta") return null;
+  const { sub: tSub, like: tLike, share: tShare, shareLabel = "ARKADAŞINA" } = v.ui.cta!;
   return (<div style={{ position: "absolute", top: "8%", width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
     <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 92, color: "#ffd84a", textShadow: outline(6) }}>AMA ÖNCE...</div>
     <SubBtn pressed={t > tSub + 0.35} k={pop((t - tSub) / 0.25) * (t > tSub + 0.3 && t < tSub + 0.45 ? 0.92 : 1)} />
     <div style={{ display: "flex", gap: 40 }}>
       <Icon glyph="👍" label="LIKE" k={pop((t - tLike) / 0.25)} on={t > tLike + 0.4} />
-      <Icon glyph="📲" label="ARKADAŞINA" k={pop((t - tShare) / 0.25)} on={t > tShare + 0.4} />
+      <Icon glyph="📲" label={shareLabel} k={pop((t - tShare) / 0.25)} on={t > tShare + 0.4} />
     </div></div>);
 };
 
-const Outro: React.FC<{ t: number }> = ({ t }) => {
-  const s = shotAt(t); if (s.ui !== "outro") return null;
-  const k = pop((t - 59.5) / 0.3), likes = Math.round(Math.max(0, Math.min(1, (t - 60.6) / 2.6)) * 12480);
-  const typed = "Tabii ki Hawkeye 🏹".slice(0, Math.max(0, Math.round((t - 59.7) * 9)));
+const Outro: React.FC<{ t: number; v: Video }> = ({ t, v }) => {
+  const s = shotAt(v, t); if (s.ui !== "outro") return null;
+  const O = v.ui.outro!;
+  const k = pop((t - O.card) / 0.3), likes = Math.round(Math.max(0, Math.min(1, (t - O.likesAt) / 2.6)) * 12480);
+  const typed = Array.from(O.typed).slice(0, Math.max(0, Math.round((t - O.typeAt) * 9))).join("");
   return (<div style={{ position: "absolute", top: "7%", left: 60, right: 60 }}>
     <div style={{ background: "#ffffff", borderRadius: 30, border: "6px solid #0d0b10", padding: "26px 30px", transform: `scale(${k})`, boxShadow: "0 12px 0 rgba(0,0,0,.35)" }}>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 32, color: "#777" }}>💬 YORUMLAR</div>
@@ -122,17 +124,17 @@ const Outro: React.FC<{ t: number }> = ({ t }) => {
           <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 48, color: "#111", minHeight: 58 }}>{typed}</div></div></div>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 36, color: "#2b6fff", marginTop: 12 }}>👍 {likes.toLocaleString("tr-TR")}</div>
     </div>
-    {t > 62.9 && <div style={{ display: "flex", justifyContent: "center", marginTop: 34 }}>
-      <div style={{ background: "#e8a92a", border: "6px solid #0d0b10", borderRadius: 16, padding: "16px 36px", transform: `rotate(-4deg) scale(${pop((t - 62.9) / 0.25)})` }}>
+    {t > O.video && <div style={{ display: "flex", justifyContent: "center", marginTop: 34 }}>
+      <div style={{ background: "#e8a92a", border: "6px solid #0d0b10", borderRadius: 16, padding: "16px 36px", transform: `rotate(-4deg) scale(${pop((t - O.video) / 0.25)})` }}>
         <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 64, color: "#fff", textShadow: outline(3, "#0d0b10") }}>VİDEO OLUYOR!</span></div></div>}
-    {t > 60.4 && <div style={{ display: "flex", justifyContent: "center", marginTop: 30 }}><SubBtn pressed={t > 61.3} k={pop((t - 60.4) / 0.25)} /></div>}
+    {t > O.sub && <div style={{ display: "flex", justifyContent: "center", marginTop: 30 }}><SubBtn pressed={t > O.subPress} k={pop((t - O.sub) / 0.25)} /></div>}
   </div>);
 };
 
-export const Overlay: React.FC<{ t: number; frame: number }> = ({ t }) => {
-  const fl = Math.max(0, ...FLASH_AT.map((a) => (t >= a && t < a + 0.25 ? 1 - (t - a) / 0.25 : 0)));
+export const Overlay: React.FC<{ t: number; frame: number; v: Video }> = ({ t, v }) => {
+  const fl = Math.max(0, ...v.flashAt.map((a) => (t >= a && t < a + 0.25 ? 1 - (t - a) / 0.25 : 0)));
   return (<AbsoluteFill>
-    <Counter t={t} /><Bars t={t} /><Tags t={t} /><CTA t={t} /><Outro t={t} /><Caption t={t} />
+    <Counter t={t} v={v} /><Bars t={t} v={v} /><Tags t={t} v={v} /><CTA t={t} v={v} /><Outro t={t} v={v} /><Caption t={t} v={v} />
     {fl > 0 && <AbsoluteFill style={{ background: "#fff", opacity: fl }} />}
   </AbsoluteFill>);
 };

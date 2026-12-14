@@ -1,19 +1,10 @@
 // Shot plan: times in seconds (from timeline.json word times). Each shot: place, camera move, actors, props, overlays.
-import { Env } from "./world";
-import { Outfit, FrontOpts, Pen } from "./toon";
-import { CAP, IRON, THOR, HAWK, THANOS, HELA, ULTRON, BUCKY, CIVIL, brokenShield } from "./heroes";
-import { fxBurst, fxPuff, fxStars } from "./toon";
+import { FrontOpts, Pen } from "../toon";
+import { CAP, IRON, THOR, HAWK, THANOS, HELA, ULTRON, BUCKY, CIVIL, brokenShield } from "../heroes";
+import { fxBurst, fxPuff, fxStars } from "../toon";
 
-export type V3 = [number, number, number];
-export type CamKey = { pos: V3; look: V3; fov: number; roll?: number };
-export type ActorDef = { o: Outfit; x: number; z: number; y?: number; s?: number; mirror?: boolean; seed: number;
-  opts?: (lt: number, t: number) => FrontOpts; move?: (lt: number) => [number, number]; hide?: (t: number) => boolean; fade?: (t: number) => number };
-export type PropDef = { key: string; draw: (p: Pen, lt: number) => void; cw: number; ch: number; x: number; y: number; z: number; w: number; h: number;
-  anim?: (lt: number) => { x?: number; y?: number; z?: number; s?: number; on?: boolean }; dynamic?: boolean };
-export type Tag = { text: string; color: "green" | "red" | "grey" | "gold"; at: number; until?: number; y?: number; rot?: number; size?: number };
-export type Counter = { label: string; from: number; steps: [number, number][]; color?: "red" | "green"; at: number };
-export type Shot = { id: string; a: number; b: number; env: Env; cam: [CamKey, CamKey]; actors: ActorDef[]; props?: PropDef[];
-  tags?: Tag[]; counter?: Counter; kicks?: number[]; ui?: "cta" | "outro" | "tease" };
+import { ActorDef, CamKey, Shot, Video, V3 } from "../types";
+import TL from "./timeline.json";
 
 const stand = (expr: FrontOpts["expr"], extra: Partial<FrontOpts> = {}) => (): FrontOpts => ({ mode: "stand", expr, ...extra });
 const at = (t0: number, before: Partial<FrontOpts>, after: Partial<FrontOpts>, base: Partial<FrontOpts> = { mode: "stand" }) =>
@@ -43,7 +34,7 @@ const cardPhone = (p: Pen) => { // "comment" phone card
   p.poly([[70, 60], [530, 60], [530, 940], [70, 940]], "#f4f2f8", 0);
 };
 
-export const SHOTS: Shot[] = [
+const SHOTS: Shot[] = [
   // ---- s01 hook ----
   { id: "hook_wide", a: 0, b: 2.3, env: "hq", cam: [C([0, 5.6, 6.6], [0, 0.7, 0.8], 44, -4), C([0, 4.4, 5.4], [0, 0.8, 0.8], 44, -2)],
     actors: [
@@ -163,5 +154,11 @@ export const SHOTS: Shot[] = [
       { o: CAP, x: 1.0, z: 2.4, seed: 3, opts: stand("nervous") }, { o: HAWK, x: 0, z: -2.0, seed: 4, opts: stand("grin", { wave: 0.6 }) }] },
 ];
 
-export const FLASH_AT = [37.45, 5.45];
-export const shotAt = (t: number) => SHOTS.find((s) => t >= s.a && t < s.b) ?? SHOTS[SHOTS.length - 1];
+export const HAWKEYE: Video = {
+  shots: SHOTS, tl: TL as any, flashAt: [37.45, 5.45],
+  ui: {
+    cta: { sub: 31.6, like: 32.4, share: 34.9 },
+    outro: { card: 59.5, typed: "Tabii ki Hawkeye 🏹", typeAt: 59.7, likesAt: 60.6, sub: 60.4, subPress: 61.3, video: 62.9 },
+    bars: { title: "SAVAŞ KAZANMA ORANI", rows: [["THOR", 33, "#5aa0ff"], ["IRON MAN", 40, "#ff4a3a"], ["CAPTAIN AMERICA", 50, "#3f6fe0"], ["???", 100, "#9b5cff"]] },
+  },
+};

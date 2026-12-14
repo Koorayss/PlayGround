@@ -1,4 +1,4 @@
-"""faster-whisper ile kelime zamanlaması + telaffuz kontrolü -> anim/src/timeline.json"""
+"""faster-whisper ile kelime zamanlaması + telaffuz kontrolü -> ../fasulye-evren/src/hawkeye/timeline.json"""
 import json, wave, pathlib
 from faster_whisper import WhisperModel
 here = pathlib.Path(__file__).parent
@@ -42,5 +42,5 @@ for s in segs:
     words = [{"w": c, "t": round(t + st[i2], 3)} for i2, c in enumerate(cap)]
     out.append({"id": s["id"], "scene": s["scene"], "start": round(t,3), "dur": round(d,3), "words": words})
     t += d + GAP
-json.dump({"segments": out, "total": round(t+1.0, 3)}, open(here/"anim/src/timeline.json","w"), ensure_ascii=False, indent=1)
+json.dump({"segments": out, "total": round(t+1.0, 3)}, open(here/"../fasulye-evren/src/hawkeye/timeline.json","w"), ensure_ascii=False, indent=1)
 print("total", t+1.0)
