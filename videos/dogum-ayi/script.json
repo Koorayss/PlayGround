@@ -1,0 +1,101 @@
+{
+ "title": "Doğum ayına göre hangi Marvel karakterisin?",
+ "segments": [
+  {
+   "id": "s01",
+   "scene": "hook",
+   "caption": "Doğum ayına göre hangi Marvel karakterisin? Aralık doğumlular sakın kaçırmasın.",
+   "tts": "Doğum ayına göre hangi Marvel karakterisin? Aralık doğumlular sakın kaçırmasın."
+  },
+  {
+   "id": "s02",
+   "scene": "ocak",
+   "caption": "Ocak: Captain America. Doğuştan lidersin ama hâlâ saat dokuzda uyuyorsun.",
+   "tts": "Ocak Kepteyn Amerika. Doğuştan lidersin ama hâlâ saat dokuzda uyuyorsun."
+  },
+  {
+   "id": "s03",
+   "scene": "subat",
+   "caption": "Şubat: Spider-Man. Herkese yardım ediyorsun ama kendi işlerin hep yarım.",
+   "tts": "Şubat Spayder Men. Herkese yardım ediyorsun ama kendi işlerin hep yarım."
+  },
+  {
+   "id": "s04",
+   "scene": "mart",
+   "caption": "Mart: Thor. Güçlüsün, karizmatiksin ama dokunduğun her şeyi kırıyorsun.",
+   "tts": "Mart Tor. Güçlüsün karizmatiksin ama dokunduğun her şeyi kırıyorsun."
+  },
+  {
+   "id": "s05",
+   "scene": "nisan",
+   "caption": "Nisan: Iron Man. Çok zekisin ve bunu herkese söylemeden duramıyorsun.",
+   "tts": "Nisan Ayrın Men. Çok zekisin ve bunu herkese söylemeden duramıyorsun."
+  },
+  {
+   "id": "s06",
+   "scene": "mayis",
+   "caption": "Mayıs: Hulk. Çok sakinsin… ta ki biri seni acıktırana kadar.",
+   "tts": "Mayıs Halk. Çok sakinsin. Ta ki biri seni acıktırana kadar."
+  },
+  {
+   "id": "s07",
+   "scene": "haziran",
+   "caption": "Haziran: Doctor Strange. Her şeyi önceden biliyorsun ama kimseye söylemiyorsun.",
+   "tts": "Haziran Doktır Streync. Her şeyi önceden biliyorsun ama kimseye söylemiyorsun."
+  },
+  {
+   "id": "s08",
+   "scene": "temmuz",
+   "caption": "Temmuz: Venom. Dışarıdan korkutucu, içeriden tam bir pamuk.",
+   "tts": "Temmuz Venom. Dışarıdan korkutucu içeriden tam bir pamuk."
+  },
+  {
+   "id": "s09",
+   "scene": "agustos",
+   "caption": "Ağustos: Hawkeye. Kimse seni ciddiye almıyor ama hiç kaybetmiyorsun.",
+   "tts": "Ağustos Hokay. Kimse seni ciddiye almıyor ama hiç kaybetmiyorsun."
+  },
+  {
+   "id": "s10",
+   "scene": "eylul",
+   "caption": "Eylül: Nick Fury. Herkesin sırrını biliyorsun, tek gözle bile.",
+   "tts": "Eylül Nik Füri. Herkesin sırrını biliyorsun. Tek gözle bile."
+  },
+  {
+   "id": "s11",
+   "scene": "ekim",
+   "caption": "Ekim: Hela. Biraz dramatiksin ama girişlerin efsane.",
+   "tts": "Ekim Hela. Biraz dramatiksin ama girişlerin efsane."
+  },
+  {
+   "id": "s12",
+   "scene": "kasim",
+   "caption": "Kasım: Thanos. Bir karar verdin mi, kimse fikrini değiştiremez.",
+   "tts": "Kasım Tanos. Bir karar verdin mi kimse fikrini değiştiremez."
+  },
+  {
+   "id": "s13",
+   "scene": "tease",
+   "caption": "Ve Aralık… hepsinden güçlü olan.",
+   "tts": "Ve Aralık. Hepsinden güçlü olan."
+  },
+  {
+   "id": "s14",
+   "scene": "cta_mid",
+   "caption": "Ama söylemeden önce: takip etmeyi, like atmayı ve bu videoyu Aralık doğumlu arkadaşına göndermeyi unutma!",
+   "tts": "Ama söylemeden önce takip etmeyi, layk atmayı ve bu videoyu Aralık doğumlu arkadaşına göndermeyi unutma!"
+  },
+  {
+   "id": "s15",
+   "scene": "aralik",
+   "caption": "Aralık: Doctor Doom. Bütün evrenler senin ayında titriyor. Avengers: Doomsday bile tam bu ay geliyor!",
+   "tts": "Aralık Doktır Dum. Bütün evrenler senin ayında titriyor. Avencırs Dumzdey bile tam bu ay geliyor!"
+  },
+  {
+   "id": "s16",
+   "scene": "outro",
+   "caption": "Senin ayın hangisi? Yorumlara yaz. Unutma: takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "tts": "Senin ayın hangisi? Yorumlara yaz. Unutma takip edenlerin en çok beğeni alan yorumu video oluyor!"
+  }
+ ]
+}
