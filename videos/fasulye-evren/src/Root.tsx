@@ -11,6 +11,7 @@ import { BIRGUN } from "./birgun/shots";
 import { XGEN } from "./xgen/shots";
 import { DOOM4 } from "./doom4/shots";
 import { AY } from "./ay/shots";
+import { AYYT } from "./ayyt/shots";
 const HawkeyeShort: React.FC = () => <Short v={HAWKEYE} />;
 const SpideyShort: React.FC = () => <Short v={SPIDEY} />;
 const Doom3Short: React.FC = () => <Short v={DOOM3} />;
@@ -20,6 +21,7 @@ const BirGunShort: React.FC = () => <Short v={BIRGUN} />;
 const XGenShort: React.FC = () => <Short v={XGEN} />;
 const Doom4Short: React.FC = () => <Short v={DOOM4} />;
 const AyShort: React.FC = () => <Short v={AY} />;
+const AyYtShort: React.FC = () => <Short v={AYYT} />;
 const dur = (v: { tl: { total: number } }) => Math.ceil(v.tl.total * 30);
 export const Root: React.FC = () => (<>
   <Composition id="Sheet" component={Sheet} width={1800} height={1100} fps={30} durationInFrames={1} />
@@ -31,5 +33,6 @@ export const Root: React.FC = () => (<>
   <Composition id="BirGun" component={BirGunShort} width={1080} height={1920} fps={30} durationInFrames={dur(BIRGUN)} />
   <Composition id="Doom4" component={Doom4Short} width={1080} height={1920} fps={30} durationInFrames={dur(DOOM4)} />
   <Composition id="DogumAyi" component={AyShort} width={1080} height={1920} fps={30} durationInFrames={dur(AY)} />
+  <Composition id="DogumAyiYT" component={AyYtShort} width={1080} height={1920} fps={30} durationInFrames={dur(AYYT)} />
   <Composition id="XGen" component={XGenShort} width={1080} height={1920} fps={30} durationInFrames={dur(XGEN)} />
 </>);
