@@ -89,9 +89,9 @@ const Bars: React.FC<{ t: number; v: Video }> = ({ t, v }) => { // tease: three 
     })}</div>);
 };
 
-const SubBtn: React.FC<{ pressed: boolean; k: number }> = ({ pressed, k }) => (
+const SubBtn: React.FC<{ pressed: boolean; k: number; follow?: boolean }> = ({ pressed, k, follow }) => (
   <div style={{ background: pressed ? "#606070" : "#e0222b", borderRadius: 22, padding: "26px 64px", border: "6px solid #0d0b10", transform: `scale(${k})`, boxShadow: "0 10px 0 rgba(0,0,0,.35)" }}>
-    <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: "#fff", letterSpacing: 2 }}>{pressed ? "ABONE OLUNDU ✓" : "ABONE OL"}</span></div>);
+    <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: "#fff", letterSpacing: 2 }}>{follow ? (pressed ? "TAKİP EDİLİYOR ✓" : "TAKİP ET") : pressed ? "ABONE OLUNDU ✓" : "ABONE OL"}</span></div>);
 const Icon: React.FC<{ glyph: string; label: string; k: number; on: boolean }> = ({ glyph, label, k, on }) => (
   <div style={{ width: 230, height: 230, borderRadius: 40, background: on ? "#2b6fff" : "rgba(20,16,32,.9)", border: "6px solid #0d0b10", display: "flex", flexDirection: "column",
     alignItems: "center", justifyContent: "center", transform: `scale(${k})` }}>
@@ -103,7 +103,7 @@ const CTA: React.FC<{ t: number; v: Video }> = ({ t, v }) => {
   const { sub: tSub, like: tLike, share: tShare, shareLabel = "ARKADAŞINA" } = v.ui.cta!;
   return (<div style={{ position: "absolute", top: "8%", width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
     <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 92, color: "#ffd84a", textShadow: outline(6) }}>AMA ÖNCE...</div>
-    <SubBtn pressed={t > tSub + 0.35} k={pop((t - tSub) / 0.25) * (t > tSub + 0.3 && t < tSub + 0.45 ? 0.92 : 1)} />
+    <SubBtn follow={v.ui.follow} pressed={t > tSub + 0.35} k={pop((t - tSub) / 0.25) * (t > tSub + 0.3 && t < tSub + 0.45 ? 0.92 : 1)} />
     <div style={{ display: "flex", gap: 40 }}>
       <Icon glyph="👍" label="LIKE" k={pop((t - tLike) / 0.25)} on={t > tLike + 0.4} />
       <Icon glyph="📲" label={shareLabel} k={pop((t - tShare) / 0.25)} on={t > tShare + 0.4} />
@@ -120,14 +120,14 @@ const Outro: React.FC<{ t: number; v: Video }> = ({ t, v }) => {
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 32, color: "#777" }}>💬 YORUMLAR</div>
       <div style={{ display: "flex", gap: 20, marginTop: 16, alignItems: "center" }}>
         <div style={{ width: 84, height: 84, borderRadius: 42, background: "#8e4fd8", border: "4px solid #0d0b10" }} />
-        <div><div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 30, color: "#888" }}>@aboneolan_sen</div>
+        <div><div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 30, color: "#888" }}>{v.ui.follow ? "@takipci_sen" : "@aboneolan_sen"}</div>
           <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 48, color: "#111", minHeight: 58 }}>{typed}</div></div></div>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 36, color: "#2b6fff", marginTop: 12 }}>👍 {likes.toLocaleString("tr-TR")}</div>
     </div>
     {t > O.video && <div style={{ display: "flex", justifyContent: "center", marginTop: 34 }}>
       <div style={{ background: "#e8a92a", border: "6px solid #0d0b10", borderRadius: 16, padding: "16px 36px", transform: `rotate(-4deg) scale(${pop((t - O.video) / 0.25)})` }}>
         <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 64, color: "#fff", textShadow: outline(3, "#0d0b10") }}>VİDEO OLUYOR!</span></div></div>}
-    {t > O.sub && <div style={{ display: "flex", justifyContent: "center", marginTop: 30 }}><SubBtn pressed={t > O.subPress} k={pop((t - O.sub) / 0.25)} /></div>}
+    {t > O.sub && <div style={{ display: "flex", justifyContent: "center", marginTop: 30 }}><SubBtn follow={v.ui.follow} pressed={t > O.subPress} k={pop((t - O.sub) / 0.25)} /></div>}
   </div>);
 };
 

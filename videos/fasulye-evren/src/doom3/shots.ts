@@ -186,8 +186,9 @@ const SHOTS: Shot[] = [
 export const DOOM3: Video = {
   shots: SHOTS, tl, flashAt: [E("s01"), E("s10"), W("s12", "Thanos")],
   ui: {
-    cta: { sub: W("s10", "abone") - 0.1, like: W("s10", "like"), share: W("s10", "arkadaşına"), shareLabel: "MARVEL FANI" },
-    outro: { card: W("s13", "Yorumlara") - 0.1, typed: "Doom kazanır, tartışmaya gerek yok 😤", typeAt: W("s13", "Yorumlara") + 0.2, likesAt: W("s13", "abone"),
-      sub: W("s13", "abone") - 0.2, subPress: W("s13", "olanların"), video: W("s13", "video") },
+    follow: true,
+    cta: { sub: W("s10", "takip") - 0.1, like: W("s10", "like"), share: W("s10", "arkadaşına"), shareLabel: "MARVEL FANI" },
+    outro: { card: W("s13", "Yorumlara") - 0.1, typed: "Doom kazanır, kesin 😤", typeAt: W("s13", "Yorumlara") + 0.2, likesAt: W("s13", "takip"),
+      sub: W("s13", "takip") - 0.2, subPress: W("s13", "edenlerin"), video: W("s13", "video") },
   },
 };

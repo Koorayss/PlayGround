@@ -14,6 +14,8 @@ export type Shot = { id: string; a: number; b: number; env: Env; cam: [CamKey, C
   tags?: Tag[]; counter?: Counter; kicks?: number[]; ui?: "cta" | "outro" | "tease"; envAnim?: (g: any, lt: number, t: number) => void };
 export type Timeline = { segments: { id: string; scene: string; start: number; dur: number; words: { w: string; t: number }[] }[]; total: number };
 export type UI = {
+  /** TikTok wording: "TAKİP ET" instead of "ABONE OL" */
+  follow?: boolean;
   cta?: { sub: number; like: number; share: number; shareLabel?: string };
   outro?: { card: number; typed: string; typeAt: number; likesAt: number; sub: number; subPress: number; video: number };
   bars?: { title: string; rows: [string, number, string][] };

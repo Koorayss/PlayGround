@@ -58,8 +58,8 @@
   {
    "id": "s10",
    "scene": "cta_mid",
-   "caption": "Ama bunu söylemeden önce: abone olmayı, like atmayı ve bu videoyu Marvel hayranı arkadaşına göndermeyi unutma!",
-   "tts": "Ama bunu söylemeden önce: abone olmayı, layk atmayı ve bu videoyu, Marvel hayranı arkadaşına göndermeyi unutma!"
+   "caption": "Ama bunu söylemeden önce: takip etmeyi, like atmayı ve bu videoyu Marvel hayranı arkadaşına göndermeyi unutma!",
+   "tts": "Ama bunu söylemeden önce: takip etmeyi, layk atmayı ve bu videoyu, Marvel hayranı arkadaşına göndermeyi unutma!"
   },
   {
    "id": "s11",
@@ -76,8 +76,8 @@
   {
    "id": "s13",
    "scene": "outro",
-   "caption": "Sence kim kazanır, Doom mu Thanos mu? Yorumlara yaz. Unutma: abone olanların en çok beğeni alan yorumu video oluyor!",
-   "tts": "Sence kim kazanır, Dum mu, Tanos mu? Yorumlara yaz. Unutma: abone olanların en çok beğeni alan yorumu, video oluyor!"
+   "caption": "Sence kim kazanır, Doom mu Thanos mu? Yorumlara yaz. Unutma: takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "tts": "Sence kim kazanır, Dum mu, Tanos mu? Yorumlara yaz. Unutma: takip edenlerin en çok beğeni alan yorumu, video oluyor!"
   }
  ]
 }
