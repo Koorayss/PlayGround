@@ -34,8 +34,8 @@
   {
    "id": "s06",
    "scene": "mayis",
-   "caption": "Mayıs: Hulk. Çok sakinsin… ta ki biri seni acıktırana kadar.",
-   "tts": "Mayıs Halk. Çok sakinsin. Ta ki biri seni acıktırana kadar."
+   "caption": "Mayıs: Hulk. Çok sakinsin… ama acıkınca herkes kaçsın.",
+   "tts": "Mayıs Halk. Çok sakinsin. Ama acıkınca herkes kaçsın."
   },
   {
    "id": "s07",
@@ -47,7 +47,7 @@
    "id": "s08",
    "scene": "temmuz",
    "caption": "Temmuz: Venom. Dışarıdan korkutucu, içeriden tam bir pamuk.",
-   "tts": "Temmuz Venom. Dışarıdan korkutucu içeriden tam bir pamuk."
+   "tts": "Temmuz. Venom. Dışarıdan korkutucu içeriden tam bir pamuk."
   },
   {
    "id": "s09",
