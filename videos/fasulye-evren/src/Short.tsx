@@ -45,7 +45,7 @@ const makePool = (scene: THREE.Group): Pool => {
     const b = new THREE.Mesh(CARD, new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
     b.rotation.x = -Math.PI / 2; b.renderOrder = 1; scene.add(b); P.blob.push(b);
   }
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 10; i++) {
     const m = new THREE.Mesh(CARD, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
     m.renderOrder = 3; scene.add(m); P.fx.push(m);
   }

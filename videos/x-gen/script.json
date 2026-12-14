@@ -1,0 +1,65 @@
+{
+ "title": "Ya X-genin aktifleşseydi?",
+ "segments": [
+  {
+   "id": "s01",
+   "scene": "hook",
+   "caption": "Bir sabah uyandın ve X-genin aktifleşti. Ama sadece tek bir güç seçebilirsin.",
+   "tts": "Bir sabah uyandın ve iks genin aktifleşti. Ama sadece tek bir güç seçebilirsin."
+  },
+  {
+   "id": "s02",
+   "scene": "tele",
+   "caption": "Birinci güç: ışınlanma. Okula tam bir saniyede gidiyorsun.",
+   "tts": "Birinci güç ışınlanma. Okula tam bir saniyede gidiyorsun."
+  },
+  {
+   "id": "s03",
+   "scene": "tele_bad",
+   "caption": "Ama bazen yanlış yere çıkıyorsun. Mesela öğretmenler odasına.",
+   "tts": "Ama bazen yanlış yere çıkıyorsun. Mesela öğretmenler odasına."
+  },
+  {
+   "id": "s04",
+   "scene": "mind",
+   "caption": "İkinci güç: zihin okuma. Herkesin ne düşündüğünü duyuyorsun.",
+   "tts": "İkinci güç zihin okuma. Herkesin ne düşündüğünü duyuyorsun."
+  },
+  {
+   "id": "s05",
+   "scene": "mind_bad",
+   "caption": "Ama sesler hiç susmuyor. Herkes aynı anda kafanın içinde bağırıyor.",
+   "tts": "Ama sesler hiç susmuyor. Herkes aynı anda kafanın içinde bağırıyor."
+  },
+  {
+   "id": "s06",
+   "scene": "tease",
+   "caption": "Üçüncü güç ise hepsinden tehlikeli. Bu güçle Thanos bile seni yenemez.",
+   "tts": "Üçüncü güç ise hepsinden tehlikeli. Bu güçle Tanos bile seni yenemez."
+  },
+  {
+   "id": "s07",
+   "scene": "cta_mid",
+   "caption": "Ama bunu söylemeden önce: takip etmeyi, like atmayı ve bu videoyu arkadaşına göndermeyi unutma!",
+   "tts": "Ama bunu söylemeden önce takip etmeyi layk atmayı ve bu videoyu arkadaşına göndermeyi unutma!"
+  },
+  {
+   "id": "s08",
+   "scene": "time",
+   "caption": "Üçüncü güç: zamanı durdurmak. Parmağını şıklatıyorsun ve bütün dünya donup kalıyor.",
+   "tts": "Üçüncü güç zamanı durdurmak. Parmağını şıklatıyorsun ve bütün dünya donup kalıyor."
+  },
+  {
+   "id": "s09",
+   "scene": "time_bad",
+   "caption": "Ama dünya dururken sen yaşlanmaya devam ediyorsun.",
+   "tts": "Ama dünya dururken sen yaşlanmaya devam ediyorsun."
+  },
+  {
+   "id": "s10",
+   "scene": "outro",
+   "caption": "Sen hangisini isterdin? Yorumlara bir, iki ya da üç yaz. Unutma: takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "tts": "Sen hangisini isterdin? Yorumlara bir iki ya da üç yaz. Unutma takip edenlerin en çok beğeni alan yorumu video oluyor!"
+  }
+ ]
+}
