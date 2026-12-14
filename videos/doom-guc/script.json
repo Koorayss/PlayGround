@@ -1,0 +1,71 @@
+{
+ "title": "Doctor Doom Ne Kadar Güçlü? (Çizgi romanlardan 5 an)",
+ "segments": [
+  {
+   "id": "s01",
+   "scene": "hook",
+   "caption": "Marvel'ın en tehlikeli kötüsü Thanos değil. Doctor Doom. Ve bunu çizgi romanlar kanıtlıyor.",
+   "tts": "Marvelın en tehlikeli kötüsü Tanos değil. Doktır Dum. Ve bunu, çizgi romanlar kanıtlıyor."
+  },
+  {
+   "id": "s02",
+   "scene": "intro",
+   "caption": "İşte Doom'un çizgi romanlarda yaptığı en çılgın beş şey.",
+   "tts": "İşte Dumun, çizgi romanlarda yaptığı, en çılgın beş şey."
+  },
+  {
+   "id": "s03",
+   "scene": "n5",
+   "caption": "Beş: Purple Man'in gücünü bir makineyle büyüttü ve bütün dünyanın aklını ele geçirdi. Avengerlar bile ona boyun eğdi.",
+   "tts": "Beş: Pörpıl Menin gücünü bir makineyle büyüttü, ve bütün dünyanın aklını ele geçirdi. Avencırlar bile ona boyun eğdi."
+  },
+  {
+   "id": "s04",
+   "scene": "n4",
+   "caption": "Dört: Silver Surfer'ı kalesine çağırdı ve onun kozmik gücünü çaldı.",
+   "tts": "Dört: Silvır Sörferı kalesine çağırdı, ve onun kozmik gücünü çaldı."
+  },
+  {
+   "id": "s05",
+   "scene": "n3",
+   "caption": "Üç: Doctor Strange'le cehenneme indi, Mephisto'yu alt etti ve annesinin ruhunu kurtardı.",
+   "tts": "Üç: Doktır Streyncle cehenneme indi, Mefistoyu alt etti, ve annesinin ruhunu kurtardı."
+  },
+  {
+   "id": "s06",
+   "scene": "n2",
+   "caption": "İki: Doctor Strange'in yerine Yüce Büyücü oldu. Sonra kendini bütün dünyanın imparatoru ilan etti.",
+   "tts": "İki: Doktır Streyncin yerine Yüce Büyücü oldu. Sonra kendini, bütün dünyanın imparatoru ilan etti."
+  },
+  {
+   "id": "s07",
+   "scene": "tease",
+   "caption": "Ama birinci sıradaki, hepsinden çok daha büyük.",
+   "tts": "Ama birinci sıradaki, hepsinden çok daha büyük."
+  },
+  {
+   "id": "s08",
+   "scene": "cta_mid",
+   "caption": "Ama bunu söylemeden önce: takip etmeyi, like atmayı ve bu videoyu Marvel hayranı arkadaşına göndermeyi unutma!",
+   "tts": "Ama bunu söylemeden önce: takip etmeyi, layk atmayı ve bu videoyu, Marvel hayranı arkadaşına göndermeyi unutma!"
+  },
+  {
+   "id": "s09",
+   "scene": "n1",
+   "caption": "Bir: Doom, çoklu evreni yok eden Beyonder'ları öldürdü ve onların gücünü aldı.",
+   "tts": "Bir: Dum, çoklu evreni yok eden, Biyondır'ları öldürdü. Ve onların gücünü aldı."
+  },
+  {
+   "id": "s10",
+   "scene": "god",
+   "caption": "Kalan evrenlerden kendi dünyasını yarattı ve Tanrı İmparator Doom oldu.",
+   "tts": "Kalan evrenlerden kendi dünyasını yarattı, ve Tanrı İmparator Dum oldu."
+  },
+  {
+   "id": "s11",
+   "scene": "outro",
+   "caption": "Sence Doom'u kim yenebilir? Yorumlara yaz. Unutma: takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "tts": "Sence Dumu kim yenebilir? Yorumlara yaz. Unutma: takip edenlerin en çok beğeni alan yorumu, video oluyor!"
+  }
+ ]
+}

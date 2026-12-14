@@ -340,3 +340,51 @@ HERO_HOOKS.capBroken = { ...HERO_HOOKS.cap, prop: (p, c) => {
   p.line([[x + r * 0.35, y - r], [x - r * 0.1, y], [x + r * 0.5, y + r]], "#241726", 4 * c.u);
 } };
 export const CAP_BROKEN: Outfit = { ...CAP, hero: "capBroken" };
+
+// ================= "Doom ne kadar güçlü?" cast =================
+/** Purple Man: purple skin, purple suit */
+export const PURPLE: Outfit = { jacket: "#5a2a8a", pants: "#4a2272", boots: "#2a1440", hat: "hair", hair: "#2a1440", skin: "#b07ad8" };
+/** Silver Surfer: chrome skin and body, surfboard behind */
+HERO_HOOKS.surfer = {
+  behind: (p, c) => { // board standing behind him
+    p.ell(c.tcx + 1.6 * c.Ta, c.chin + 0.6 * c.HH, 0.22 * c.HH, 1.05 * c.HH, "#d9e2ec", c.ow * 0.8);
+    p.ell(c.tcx + 1.6 * c.Ta - 0.05 * c.HH, c.chin + 0.4 * c.HH, 0.08 * c.HH, 0.6 * c.HH, "#ffffff", 0);
+  },
+  head: (p, c) => { p.clip(c.hp, () => { p.ell(300 - 26 * c.u, c.hc - 26 * c.u, 24 * c.u, 36 * c.u, "#ffffff", 0); }); },
+  torso: (p, c) => { p.ell(c.tcx - 0.6 * c.Ta, c.chin + 0.3 * c.HH, 0.35 * c.Ta, 0.3 * c.HH, "#f2f6fa", 0); },
+};
+export const SURFER: Outfit = { jacket: "#b9c4d0", pants: "#a9b4c0", boots: "#a9b4c0", hero: "surfer", hat: null, skin: "#c9d3de", belt: null };
+/** Doctor Strange: blue tunic, red cloak, grey temples, goatee, amulet */
+const cloak = (col: string) => (p: Pen, c: HeroCtx) => {
+  p.poly([[c.tcx - 1.0 * c.Ta, c.chin - 0.05 * c.HH], [c.tcx + 1.0 * c.Ta, c.chin - 0.05 * c.HH], [c.tcx + 1.5 * c.Ta, c.torsoBot + 1.1 * c.HH],
+    [c.tcx - 1.5 * c.Ta, c.torsoBot + 1.1 * c.HH]], col, c.ow);
+  for (const s of [-1, 1]) p.poly([[c.tcx + s * 0.5 * c.Ta, c.chin - 0.05 * c.HH], [c.tcx + s * 1.45 * c.Ta, c.chin - 0.55 * c.HH], [c.tcx + s * 1.25 * c.Ta, c.chin + 0.1 * c.HH]], col, c.ow * 0.8);
+};
+const amulet = (p: Pen, c: HeroCtx) => { const y = c.chin + 0.15 * c.HH; p.ell(c.tcx, y, 11 * c.u, 11 * c.u, "#e8c45a", 2 * c.u); p.ell(c.tcx, y, 6 * c.u, 4 * c.u, "#5aff9a", 1.4 * c.u); };
+HERO_HOOKS.strange = {
+  behind: cloak("#c3242b"),
+  torso: (p, c) => { p.band([[c.tcx - 2 * c.Ta, c.torsoBot - 0.35 * c.HH], [c.tcx + 2 * c.Ta, c.torsoBot - 0.35 * c.HH]], "#e8c45a", 0.08 * c.HH, 1.4 * c.u); amulet(p, c); },
+  head: (p, c) => {
+    const u = c.u; helm(p, c, "#2a2228", 0.3, 1.04);
+    for (const s of [-1, 1]) p.ell(300 + s * c.W * 0.47, c.hc - c.Hb * 0.35, 7 * u, 14 * u, "#e8e8ee", 1.6 * u);
+    p.poly([[300 - 12 * u, c.hc + c.Hb * 0.62], [300 + 12 * u, c.hc + c.Hb * 0.62], [300, c.hc + c.Hb * 1.0]], "#2a2228", 1.6 * u);
+  },
+};
+export const STRANGE: Outfit = { jacket: "#2a3f8a", pants: "#1f2a5a", boots: "#2a2030", hero: "strange", hat: null, belt: null };
+/** Mephisto: red skin, horns, dark cape */
+HERO_HOOKS.mephisto = {
+  behind: cloak("#2a0a14"),
+  head: (p, c) => {
+    const u = c.u, top = c.hc - c.Hb;
+    for (const s of [-1, 1]) p.poly([[300 + s * 22 * u, top + 16 * u], [300 + s * 62 * u, top - 46 * u], [300 + s * 44 * u, top + 24 * u]], "#1a0a10", 2.2 * u);
+    p.poly([[300 - 14 * u, c.hc + c.Hb * 0.6], [300 + 14 * u, c.hc + c.Hb * 0.6], [300, c.hc + c.Hb * 1.05]], "#1a0a10", 1.6 * u);
+  },
+};
+export const MEPHISTO: Outfit = { jacket: "#8a1424", pants: "#5a0a16", boots: "#2a0a10", hero: "mephisto", hat: null, skin: "#e0303a", build: "stout", belt: null };
+/** Doom as Sorcerer Supreme: red cloak + amulet over the usual armour */
+HERO_HOOKS.doomSorc = { ...HERO_HOOKS.doom, behind: cloak("#c3242b"), torso: (p, c) => { HERO_HOOKS.doom.torso!(p, c); amulet(p, c); } };
+export const DOOM_SORC: Outfit = { ...DOOM, hero: "doomSorc" };
+/** God Emperor Doom: white robe, gold mask trim */
+HERO_HOOKS.doomGod = { ...HERO_HOOKS.doom, behind: cloak("#f2efe6"),
+  headBack: (p, c) => { HERO_HOOKS.doom.headBack!(p, c); const u = c.u, top = c.hc - c.Hb; for (let k = -2; k <= 2; k++) p.poly([[300 + k * 22 * u - 9 * u, top - 4 * u], [300 + k * 24 * u, top - (40 - Math.abs(k) * 8) * u], [300 + k * 22 * u + 9 * u, top - 4 * u]], "#f1c94e", 2 * u); } };
+export const DOOM_GOD: Outfit = { ...DOOM, jacket: "#f2efe6", pants: "#d8d2c0", boots: "#e8c45a", hero: "doomGod" };
