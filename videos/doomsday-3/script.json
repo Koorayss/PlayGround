@@ -1,0 +1,83 @@
+{
+ "title": "Doomsday — Bölüm 3: Doom Avengerları Yargılıyor",
+ "segments": [
+  {
+   "id": "s01",
+   "scene": "hook",
+   "caption": "Doom bütün Avengerları teker teker yok etti. Ve bence haklıydı.",
+   "tts": "Dum, bütün Avencırları teker teker yok etti. Ve bence, haklıydı."
+  },
+  {
+   "id": "s02",
+   "scene": "recap",
+   "caption": "Geçen bölümde Doom, Incursion'ı durdurdu ve evrenin lordu oldu.",
+   "tts": "Geçen bölümde Dum, inkörjını durdurdu ve evrenin lordu oldu."
+  },
+  {
+   "id": "s03",
+   "scene": "plan",
+   "caption": "Ama Avengerlar bir kral istemedi. Özgürlük için Doom'un makinesini yok etmeye geldiler.",
+   "tts": "Ama Avencırlar bir kral istemedi. Özgürlük için, Dumun makinesini yok etmeye geldiler."
+  },
+  {
+   "id": "s04",
+   "scene": "threat",
+   "caption": "Sorun şu: makine durursa çöküş geri döner. Milyonlarca insan yok olur.",
+   "tts": "Sorun şu: makine durursa, çöküş geri döner. Milyonlarca insan yok olur."
+  },
+  {
+   "id": "s05",
+   "scene": "accuse",
+   "caption": "Doom sadece şunu sordu: Özgürlüğünüz, milyonlarca hayattan daha mı değerli?",
+   "tts": "Dum sadece şunu sordu: Özgürlüğünüz, milyonlarca hayattan daha mı değerli?"
+  },
+  {
+   "id": "s06",
+   "scene": "iron",
+   "caption": "İlk Iron Man saldırdı. Doom zırhını tek hamlede kapattı.",
+   "tts": "İlk, Ayrın Men saldırdı. Dum, zırhını tek hamlede kapattı."
+  },
+  {
+   "id": "s07",
+   "scene": "thor",
+   "caption": "Thor yıldırımı çağırdı. Doom yıldırımı ona geri gönderdi.",
+   "tts": "Tor, yıldırımı çağırdı. Dum, yıldırımı ona geri gönderdi."
+  },
+  {
+   "id": "s08",
+   "scene": "hawk",
+   "caption": "Hawkeye bir ok fırlattı. Doom oku havada durdurdu.",
+   "tts": "Hokay, bir ok fırlattı. Dum, oku, havada durdurdu."
+  },
+  {
+   "id": "s09",
+   "scene": "cap",
+   "caption": "Geriye sadece Captain America kaldı. Kalkanı kırıktı ama geri adım atmadı.",
+   "tts": "Geriye sadece Kepteyn Amerika kaldı. Kalkanı kırıktı, ama geri adım atmadı."
+  },
+  {
+   "id": "s10",
+   "scene": "cta_mid",
+   "caption": "Ama bunu söylemeden önce: abone olmayı, like atmayı ve bu videoyu Marvel hayranı arkadaşına göndermeyi unutma!",
+   "tts": "Ama bunu söylemeden önce: abone olmayı, layk atmayı ve bu videoyu, Marvel hayranı arkadaşına göndermeyi unutma!"
+  },
+  {
+   "id": "s11",
+   "scene": "lastblow",
+   "caption": "Doom son darbeyi vurdu. Avengerlar artık yoktu.",
+   "tts": "Dum, son darbeyi vurdu. Avencırlar, artık yoktu."
+  },
+  {
+   "id": "s12",
+   "scene": "twist",
+   "caption": "Ama tam o anda gökyüzü mora döndü. Thanos gelmişti.",
+   "tts": "Ama tam o anda, gökyüzü, mora döndü. Tanos, gelmişti."
+  },
+  {
+   "id": "s13",
+   "scene": "outro",
+   "caption": "Sence kim kazanır, Doom mu Thanos mu? Yorumlara yaz. Unutma: abone olanların en çok beğeni alan yorumu video oluyor!",
+   "tts": "Sence kim kazanır, Dum mu, Tanos mu? Yorumlara yaz. Unutma: abone olanların en çok beğeni alan yorumu, video oluyor!"
+  }
+ ]
+}

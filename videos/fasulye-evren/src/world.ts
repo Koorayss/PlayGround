@@ -2,7 +2,7 @@
 import * as THREE from "three";
 
 export type Env = "hq" | "asgard" | "asgardFire" | "wakanda" | "titan" | "siberia" | "airport" | "nyc" | "sokovia" | "tokyo" | "home" | "xmas"
-  | "vormir" | "battle" | "nycNight" | "bell" | "room";
+  | "vormir" | "battle" | "nycNight" | "bell" | "room" | "latveria" | "latveriaPurple";
 
 const INKC = new THREE.Color("#0b0a0c");
 const inkMat = new THREE.MeshBasicMaterial({ color: INKC, side: THREE.BackSide });
@@ -254,6 +254,29 @@ export const buildEnv = (env: Env): THREE.Group => {
       const win = new THREE.Mesh(new THREE.PlaneGeometry(3, 2.2), basic("#ffffff", windowsTex("#1a2040", ["#ffd98a"], "#0e1228", 7))); win.position.set(2.5, 3.2, -5.95); G.add(win);
       box(G, 3.3, 0.15, 0.2, toon("#3a2a20"), 2.5, 2.0, -5.9, 0.03);
       box(G, 2.2, 1.1, 1.0, toon("#7a5a3a"), 3.6, 0, -5.2, 0.05);
+      break;
+    }
+    case "latveria": case "latveriaPurple": { // Doom's castle courtyard with the machine that holds the incursions back
+      const pu = env === "latveriaPurple";
+      lights(G, pu ? "#c8a0ff" : "#9ad8b0", "#2a2a30", pu ? "#e0b0ff" : "#d8ffe0", 1.0, [-4, 9, 6]);
+      if (pu) sky(G, "#1a0630", "#6a2a9a", "#c070e0", 120); else sky(G, "#050c0a", "#12302a", "#2f5a48", 180);
+      ground(G, toon("#ffffff", gridTex("#5a5e66", "#464a52", "#6a7078")), 60);
+      const stone = toon("#ffffff", noiseTex("#5d636c", "#41464e", 70, 4));
+      box(G, 44, 9, 1.6, stone, 0, 0, -12, 0.08);
+      for (let i = -10; i <= 10; i++) box(G, 1.2, 1.2, 1.6, stone, i * 2.1, 9, -12, 0.05);
+      for (const x of [-16, 16]) { cyl(G, 3, 3.2, 16, stone, x, 0, -12, 12, 0.08); cone(G, 3.8, 6, toon(pu ? "#4a2a6a" : "#24583a"), x, 16, -12, 12); }
+      for (const x of [-7, 7]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 6), toon("#2a7a44")); b.position.set(x, 5, -11.1); G.add(b);
+        const e = new THREE.Mesh(new THREE.CircleGeometry(0.7, 20), basic("#d9b84a")); e.position.set(x, 6, -11.05); G.add(e); }
+      // throne
+      box(G, 2.4, 0.6, 2, stone, 0, 0, -8, 0.05); box(G, 2.4, 4.2, 0.5, toon("#2a3a30"), 0, 0.6, -8.9, 0.05);
+      for (const x of [-1.1, 1.1]) box(G, 0.3, 1.4, 1.8, toon("#2a3a30"), x, 0.6, -8, 0.04);
+      // the machine: a big glowing ring on a pedestal, behind and to the left
+      const M = new THREE.Group(); M.name = "machine";
+      const ring = inked(new THREE.TorusGeometry(3.2, 0.35, 12, 48), toon(pu ? "#8a5ac0" : "#3a4a44", undefined, pu ? "#3a1060" : "#0a3a1c"), 0.04); M.add(ring);
+      const core = new THREE.Mesh(new THREE.CircleGeometry(2.85, 40), new THREE.MeshBasicMaterial({ color: pu ? "#b070ff" : "#5aff9a", transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
+      core.name = "core"; M.add(core);
+      M.position.set(-7.5, 4.4, -10.2); G.add(M);
+      box(G, 2.2, 1.0, 2.2, stone, -7.5, 0, -10.2, 0.05);
       break;
     }
     case "vormir": {

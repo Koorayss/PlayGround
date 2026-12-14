@@ -66,7 +66,7 @@ const Counter: React.FC<{ t: number; v: Video }> = ({ t, v }) => {
       <div style={{ width: 640, background: green ? "rgba(14,60,30,.88)" : "rgba(70,12,16,.88)", border: `6px solid ${green ? "#3ad16a" : "#e0303a"}`, padding: "20px 0 12px",
         textAlign: "center", transform: `scale(${k * (hit ? 1.08 : 1)})` }}>
         <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: "#f4e9e9", letterSpacing: 6 }}>{tru(c.label)}</div>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, lineHeight: 1.05, color: green ? "#44f07c" : "#ff3540", textShadow: outline(4, "#120608") }}>%{val0}</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, lineHeight: 1.05, color: green ? "#44f07c" : "#ff3540", textShadow: outline(4, "#120608") }}>{c.unit ?? "%"}{val0}</div>
       </div>
     </div>);
 };

@@ -39,7 +39,7 @@ const blobTex = (() => {
 type Pool = { body: THREE.Mesh[]; blob: THREE.Mesh[]; fx: THREE.Mesh[] };
 const makePool = (scene: THREE.Group): Pool => {
   const P: Pool = { body: [], blob: [], fx: [] };
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 12; i++) {
     const m = new THREE.Mesh(BODY, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, toneMapped: false }));
     m.rotation.order = "YXZ"; m.renderOrder = 2; scene.add(m); P.body.push(m);
     const b = new THREE.Mesh(CARD, new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
@@ -70,7 +70,7 @@ const Scene: React.FC<{ t: number; frame: number; v: Video }> = ({ t, frame, v }
   for (const [k, g] of envs) g.visible = k === s.env;
   s.envAnim?.(envs.get(s.env), lt, t);
   scene.background = new THREE.Color(s.env === "hq" ? "#1c1730" : "#000000");
-  scene.fog = s.env === "hq" || s.env === "home" || s.env === "xmas" || s.env === "siberia" ? null : new THREE.Fog(s.env === "tokyo" || s.env === "vormir" ? "#2a1f4a" : s.env === "titan" ? "#c86a4a" : "#c9dbef", 40, 260);
+  scene.fog = s.env === "hq" || s.env === "home" || s.env === "xmas" || s.env === "siberia" ? null : new THREE.Fog(s.env === "latveria" ? "#0e221c" : s.env === "latveriaPurple" ? "#3a1a5a" : s.env === "tokyo" || s.env === "vormir" ? "#2a1f4a" : s.env === "titan" ? "#c86a4a" : "#c9dbef", 40, 260);
   // camera + kick
   const c = camAt(s, t);
   let kick = 0;

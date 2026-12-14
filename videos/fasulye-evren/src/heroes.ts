@@ -283,3 +283,60 @@ HERO_HOOKS.goblin = {
 };
 export const GOBLIN: Outfit = { jacket: "#4f8a3a", pants: "#3f6a2e", boots: "#6a3a9a", hero: "goblin", hat: null, skin: "#8cc152" };
 export const THUG: Outfit = { jacket: "#5a5a66", pants: "#2e2e36", boots: "#1c1c22", hat: "cap", cap: "#2e2e36" };
+
+// ================= Doomsday cast =================
+/** Doctor Doom parody: green hood + cape, steel mask with slit eyes (glow orange when `t` < 0 is not used; glow via expr) */
+HERO_HOOKS.doom = {
+  behind: (p, c) => { // long green cape
+    p.poly([[c.tcx - 1.0 * c.Ta, c.chin - 0.02 * c.HH], [c.tcx + 1.0 * c.Ta, c.chin - 0.02 * c.HH], [c.tcx + 1.55 * c.Ta, c.torsoBot + 1.25 * c.HH],
+      [c.tcx - 1.55 * c.Ta, c.torsoBot + 1.25 * c.HH]], "#1f5a32", c.ow);
+  },
+  torso: (p, c) => { // steel chest plate edges + green tunic panel + belt with a round buckle
+    for (const s of [-1, 1]) p.poly([[c.tcx + s * 0.45 * c.Ta, c.chin - 0.1 * c.HH], [c.tcx + s * 2 * c.Ta, c.chin - 0.1 * c.HH], [c.tcx + s * 2 * c.Ta, c.chin + 0.28 * c.HH], [c.tcx + s * 0.45 * c.Ta, c.chin + 0.16 * c.HH]], "#9aa3ad", 0);
+    const by = c.torsoBot - 0.32 * c.HH;
+    p.band([[c.tcx - 2 * c.Ta, by], [c.tcx + 2 * c.Ta, by]], "#4a3a26", 0.09 * c.HH, 1.6 * c.u);
+    p.ell(c.tcx, by, 9 * c.u, 9 * c.u, "#d9b84a", 1.8 * c.u);
+  },
+  headBack: (p, c) => { // hood behind the head
+    p.poly(rrect(300 - c.W * 0.62, c.hc - c.Hb * 1.12, 300 + c.W * 0.62, c.hc + c.Hb * 1.25, c.W * 0.3), "#1f5a32", c.ow);
+  },
+  head: (p, c) => {
+    const u = c.u, fx = 5 * u * c.facing, glow = c.expr === "stern" || c.expr === "laugh" || c.expr === "grin";
+    p.clip(c.hp, () => {
+      p.poly(c.hp, "#a9b1bb", 0);
+      p.ell(300 - 26 * u, c.hc - 20 * u, 26 * u, 40 * u, "#c9d0d8", 0); // sheen
+      p.stroke([[300 + fx, c.hc - c.Hb], [300 + fx, c.hc + c.Hb]], 2 * u, "#6f7884"); // centre seam
+      // brow ridge + cheek plates
+      p.poly([[300 - c.W * 0.5, c.hc - 22 * u], [300 + c.W * 0.5, c.hc - 22 * u], [300 + c.W * 0.5, c.hc - 14 * u], [300 - c.W * 0.5, c.hc - 14 * u]], "#7d8692", 0);
+      for (const s of [-1, 1]) p.stroke([[300 + fx + s * 34 * u, c.hc + 12 * u], [300 + fx + s * 22 * u, c.hc + 40 * u]], 2.4 * u, "#6f7884");
+      for (const s of [-1, 1]) for (const k of [0, 1]) p.dot(300 + fx + s * (44 - k * 6) * u, c.hc + (8 + k * 30) * u, 2.6 * u, "#5d6570");
+    });
+    p.inkRing(c.hp, c.ow, c.thick);
+    // hood rim framing the mask
+    const top = c.hc - c.Hb;
+    p.poly([[300 - c.W * 0.62, c.hc + c.Hb * 0.6], [300 - c.W * 0.58, c.hc - c.Hb * 0.5], [300 - c.W * 0.3, top - 10 * u], [300 + c.W * 0.3, top - 10 * u],
+      [300 + c.W * 0.58, c.hc - c.Hb * 0.5], [300 + c.W * 0.62, c.hc + c.Hb * 0.6], [300 + c.W * 0.46, c.hc + c.Hb * 0.4], [300 + c.W * 0.4, c.hc - c.Hb * 0.55],
+      [300, top + 8 * u], [300 - c.W * 0.4, c.hc - c.Hb * 0.55], [300 - c.W * 0.46, c.hc + c.Hb * 0.4]], "#24683a", c.ow * 0.8);
+    // eye slits
+    for (const s of [-1, 1]) {
+      const cx = 300 + fx + s * 22 * u, cy = c.hc - 6 * u;
+      const pts: P2[] = [[cx - 15 * u, cy - (s < 0 ? 4 : 0) * u], [cx + 15 * u, cy - (s > 0 ? 4 : 0) * u], [cx + 13 * u, cy + 5 * u], [cx - 13 * u, cy + 5 * u]];
+      p.poly(pts, "#120d14", 2 * u);
+      if (glow) { p.ell(cx, cy + 1 * u, 7 * u, 3 * u, "#ff9a2a", 0); p.ell(cx, cy + 1 * u, 3.5 * u, 1.6 * u, "#fff0b0", 0); }
+    }
+    // mouth grille
+    const my = c.hc + 30 * u;
+    p.poly(rrect(300 + fx - 20 * u, my - 6 * u, 300 + fx + 20 * u, my + 6 * u, 3 * u), "#2a2630", 2 * u);
+    for (let k = -1; k <= 1; k++) p.stroke([[300 + fx + k * 9 * u, my - 6 * u], [300 + fx + k * 9 * u, my + 6 * u]], 2 * u, "#6f7884");
+  },
+};
+export const DOOM: Outfit = { jacket: "#2a6b3e", pants: "#6f7884", boots: "#5d6570", hero: "doom", hat: null, skin: "#a9b1bb", belt: null };
+/** Cap with a broken shield (last stand) */
+HERO_HOOKS.capBroken = { ...HERO_HOOKS.cap, prop: (p, c) => {
+  const [hx, hy] = c.hands[0], r = 0.36 * c.HH, x = hx - 0.05 * c.HH, y = hy - 0.1 * c.HH;
+  p.clip([[x - r - 10, y - r - 10], [x + r * 0.35, y - r - 10], [x - r * 0.1, y], [x + r * 0.5, y + r + 10], [x - r - 10, y + r + 10]], () => {
+    for (const [k, col] of [[1, "#d8333a"], [0.78, "#f2f2f2"], [0.56, "#d8333a"], [0.36, "#2f5fc9"]] as const) p.ell(x, y, r * k, r * k, col, k === 1 ? c.ow : 1.5 * c.u);
+  });
+  p.line([[x + r * 0.35, y - r], [x - r * 0.1, y], [x + r * 0.5, y + r]], "#241726", 4 * c.u);
+} };
+export const CAP_BROKEN: Outfit = { ...CAP, hero: "capBroken" };

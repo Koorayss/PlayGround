@@ -9,7 +9,7 @@ export type ActorDef = { o: Outfit; x: number; z: number; y?: number; s?: number
 export type PropDef = { key: string; draw: (p: Pen, lt: number) => void; cw: number; ch: number; x: number; y: number; z: number; w: number; h: number;
   anim?: (lt: number) => { x?: number; y?: number; z?: number; s?: number; on?: boolean }; dynamic?: boolean };
 export type Tag = { text: string; color: "green" | "red" | "grey" | "gold" | "purple"; at: number; until?: number; y?: number; rot?: number; size?: number };
-export type Counter = { label: string; from: number; steps: [number, number][]; color?: "red" | "green"; at: number };
+export type Counter = { label: string; from: number; steps: [number, number][]; color?: "red" | "green"; at: number; unit?: string };
 export type Shot = { id: string; a: number; b: number; env: Env; cam: [CamKey, CamKey]; actors: ActorDef[]; props?: PropDef[];
   tags?: Tag[]; counter?: Counter; kicks?: number[]; ui?: "cta" | "outro" | "tease"; envAnim?: (g: any, lt: number, t: number) => void };
 export type Timeline = { segments: { id: string; scene: string; start: number; dur: number; words: { w: string; t: number }[] }[]; total: number };
