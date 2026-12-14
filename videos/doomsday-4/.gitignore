@@ -1,3 +1,4 @@
 audio/
 build/
 *.mp4
+tts.log
