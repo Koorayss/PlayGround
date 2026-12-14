@@ -1,0 +1,77 @@
+{
+ "title": "Doomsday — Bölüm 4: Doom vs Thanos",
+ "segments": [
+  {
+   "id": "s01",
+   "scene": "hook",
+   "caption": "Thanos, Doom'a sadece tek bir yumruk atabildi. Sonra omuriliğini kaybetti.",
+   "tts": "Tanos Duma sadece tek bir yumruk atabildi. Sonra omuriliğini kaybetti."
+  },
+  {
+   "id": "s02",
+   "scene": "recap",
+   "caption": "Geçen bölümde Doom bütün Avengerları yendi. Sonra gökyüzü mora döndü.",
+   "tts": "Geçen bölümde Dum bütün Avencırları yendi. Sonra gökyüzü mora döndü."
+  },
+  {
+   "id": "s03",
+   "scene": "want",
+   "caption": "Thanos, Doom'un makinesini istiyordu. Onunla bütün evrenlere hükmedecekti.",
+   "tts": "Tanos Dumun makinesini istiyordu. Onunla bütün evrenlere hükmedecekti."
+  },
+  {
+   "id": "s04",
+   "scene": "kneel",
+   "caption": "Doom ona sadece tek bir şey söyledi: Diz çök.",
+   "tts": "Dum ona sadece tek bir şey söyledi. Diz çök."
+  },
+  {
+   "id": "s05",
+   "scene": "punch",
+   "caption": "Thanos güldü ve ilk yumruğu attı. Doom'un maskesi çatladı.",
+   "tts": "Tanos güldü ve ilk yumruğu attı. Dumun maskesi çatladı."
+  },
+  {
+   "id": "s06",
+   "scene": "god",
+   "caption": "Ama Doom makinenin gücünü içine çekti ve Tanrı İmparator Doom oldu.",
+   "tts": "Ama Dum makinenin gücünü içine çekti ve Tanrı İmparator Dum oldu."
+  },
+  {
+   "id": "s07",
+   "scene": "gauntlet",
+   "caption": "Ve Thanos'un elinde bu sefer Sonsuzluk Eldiveni yoktu.",
+   "tts": "Ve Tanosun elinde bu sefer Sonsuzluk Eldiveni yoktu."
+  },
+  {
+   "id": "s08",
+   "scene": "cta_mid",
+   "caption": "Ama ne olduğunu söylemeden önce: takip etmeyi, like atmayı ve bu videoyu Marvel hayranı arkadaşına göndermeyi unutma!",
+   "tts": "Ama ne olduğunu söylemeden önce takip etmeyi, layk atmayı ve bu videoyu Marvel hayranı arkadaşına göndermeyi unutma!"
+  },
+  {
+   "id": "s09",
+   "scene": "spine",
+   "caption": "Doom, Thanos'un arkasına geçti ve omuriliğini tek hamlede söküp aldı.",
+   "tts": "Dum Tanosun arkasına geçti ve omuriliğini tek hamlede söküp aldı."
+  },
+  {
+   "id": "s10",
+   "scene": "fall",
+   "caption": "Çılgın Titan yere yığıldı. Ve bu sahne gerçekten Secret Wars'un sekizinci sayısında var.",
+   "tts": "Çılgın Titan yere yığıldı. Ve bu sahne gerçekten Sikrit Vorsun sekizinci sayısında var."
+  },
+  {
+   "id": "s11",
+   "scene": "twist",
+   "caption": "Ama Doom'un korktuğu tek bir kişi hâlâ hayattaydı: Reed Richards.",
+   "tts": "Ama Dumun korktuğu tek bir kişi hâlâ hayattaydı. Rid Riçırds."
+  },
+  {
+   "id": "s12",
+   "scene": "outro",
+   "caption": "Sence Reed Richards, Doom'u yenebilir mi? Yorumlara yaz. Unutma: takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "tts": "Sence Rid Riçırds Dumu yenebilir mi? Yorumlara yaz. Unutma takip edenlerin en çok beğeni alan yorumu video oluyor!"
+  }
+ ]
+}
