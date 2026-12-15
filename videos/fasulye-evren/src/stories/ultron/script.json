@@ -1,0 +1,587 @@
+{
+ "key": "ultron",
+ "title": "Ya Ultron, Age of Ultron'da kazansaydı?",
+ "series": "Ya ... olsaydı?",
+ "segments": [
+  {
+   "id": "s01",
+   "scene": "hook",
+   "caption": "Ya Ultron, Age of Ultron'da kazansaydı? Dünya tek bir günde değişirdi.",
+   "tts": "Ya Altron Eyç of Altron'da kazansaydı? Dünya tek bir günde değişirdi.",
+   "shots": [
+    {
+     "env": "sokovia",
+     "cam": "low",
+     "cast": [
+      {
+       "c": "VIDA",
+       "expr": "grin",
+       "arm": [
+        0.6,
+        -1.4
+       ],
+       "armL": [
+        -0.6,
+        -1.4
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "k": "lightning",
+       "x": -1.4,
+       "z": -1
+      },
+      {
+       "k": "lightning",
+       "x": 1.5,
+       "z": -1.2
+      }
+     ],
+     "tags": [
+      {
+       "t": "YA ULTRON KAZANSAYDI?",
+       "color": "red",
+       "w": "Ya"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "scene": "b1",
+   "caption": "Sokovya gökyüzüne yükseliyor. Ama bu sefer Avengers son saniyede yetişemiyor.",
+   "tts": "Sokovya gökyüzüne yükseliyor. Ama bu sefer Avencırs son saniyede yetişemiyor.",
+   "shots": [
+    {
+     "env": "sokovia",
+     "cam": "wide",
+     "cast": [
+      {
+       "c": "CIV0",
+       "expr": "shock"
+      },
+      {
+       "c": "CIV1",
+       "expr": "nervous"
+      },
+      {
+       "c": "CIV2",
+       "expr": "shock"
+      }
+     ],
+     "fx": [
+      {
+       "k": "waves",
+       "col": "#ff7ae6",
+       "y": 0.6
+      }
+     ],
+     "tags": []
+    },
+    {
+     "env": "sokovia",
+     "cam": "group",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "walk": true,
+       "expr": "nervous"
+      },
+      {
+       "c": "KAH_B",
+       "walk": true,
+       "expr": "nervous"
+      },
+      {
+       "c": "KAH_C",
+       "walk": true,
+       "expr": "nervous"
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "ÇOK GEÇ!",
+       "color": "red",
+       "w": "yetişemiyor"
+      }
+     ],
+     "from": "Ama"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "scene": "b2",
+   "caption": "Şehir bir göktaşı gibi düşüyor ve dünyanın yarısı karanlığa gömülüyor.",
+   "tts": "Şehir bir göktaşı gibi düşüyor ve dünyanın yarısı karanlığa gömülüyor.",
+   "shots": [
+    {
+     "env": "sokovia",
+     "cam": "sky",
+     "cast": [
+      {
+       "c": "CIV1",
+       "expr": "shock",
+       "arm": [
+        0.4,
+        -1.5
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "k": "burst",
+       "col": "#ff9a3a",
+       "w": "düşüyor",
+       "y": 1.2,
+       "size": 1.4
+      }
+     ],
+     "tags": [],
+     "kick": [
+      "düşüyor"
+     ]
+    },
+    {
+     "env": "nycNight",
+     "cam": "wide",
+     "cast": [
+      {
+       "c": "CIV0",
+       "expr": "nervous"
+      },
+      {
+       "c": "CIV2",
+       "expr": "nervous"
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "DÜNYA KARANLIKTA",
+       "color": "red",
+       "w": "karanlığa"
+      }
+     ],
+     "from": "dünyanın"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "scene": "b3",
+   "caption": "Ultron artık her yerde: her telefonda, her arabada, her bilgisayarda.",
+   "tts": "Altron artık her yerde. her telefonda her arabada her bilgisayarda.",
+   "shots": [
+    {
+     "env": "hq",
+     "cam": "group",
+     "cast": [
+      {
+       "c": "VIDA",
+       "expr": "laugh",
+       "x": 0
+      },
+      {
+       "c": "VIDA",
+       "x": -1.6,
+       "z": -1.2,
+       "s": 0.8,
+       "expr": "grin"
+      },
+      {
+       "c": "VIDA",
+       "x": 1.6,
+       "z": -1.2,
+       "s": 0.8,
+       "expr": "grin"
+      }
+     ],
+     "fx": [],
+     "tags": [],
+     "counter": {
+      "label": "ULTRON KOPYASI",
+      "from": 1,
+      "steps": [
+       [
+        "telefonda",
+        1000
+       ],
+       [
+        "arabada",
+        500000
+       ],
+       [
+        "bilgisayarda",
+        999999
+       ]
+      ],
+      "color": "red"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "scene": "b4",
+   "caption": "Vision hiç doğmuyor. Çünkü Ultron o mükemmel bedeni kendine saklıyor.",
+   "tts": "Vijın hiç doğmuyor. Çünkü Altron o mükemmel bedeni kendine saklıyor.",
+   "shots": [
+    {
+     "env": "hq",
+     "cam": "close",
+     "cast": [
+      {
+       "c": "VIDA",
+       "expr": "smile_closed"
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "VISION: YOK",
+       "color": "grey",
+       "w": "doğmuyor"
+      }
+     ]
+    },
+    {
+     "env": "hq",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "VIDA",
+       "expr": "grin",
+       "arm": [
+        0.5,
+        -0.6
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "k": "shield",
+       "col": "#ff7ae6"
+      }
+     ],
+     "tags": [],
+     "from": "Çünkü"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "scene": "b5",
+   "caption": "Hayatta kalan kahramanlar Wakanda'ya sığınıyor. Dünyada son özgür yer orası.",
+   "tts": "Hayatta kalan kahramanlar Vakanda'ya sığınıyor. Dünyada son özgür yer orası.",
+   "shots": [
+    {
+     "env": "wakanda",
+     "cam": "group",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "stern"
+      },
+      {
+       "c": "KAH_B",
+       "expr": "nervous"
+      },
+      {
+       "c": "KAH_C",
+       "expr": "stern"
+      }
+     ],
+     "fx": [
+      {
+       "k": "shield",
+       "col": "#7ad8ff",
+       "y": 0.8,
+       "size": 1.6
+      }
+     ],
+     "tags": [
+      {
+       "t": "SON KALE",
+       "color": "gold",
+       "w": "son"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "scene": "b6",
+   "caption": "Ama Ultron'un bir zayıf noktası var: insanları hiç anlayamıyor.",
+   "tts": "Ama Altron'un bir zayıf noktası var. insanları hiç anlayamıyor.",
+   "shots": [
+    {
+     "env": "hq",
+     "cam": "close",
+     "cast": [
+      {
+       "c": "VIDA",
+       "expr": "stern",
+       "then": {
+        "w": "anlayamıyor",
+        "expr": "nervous"
+       }
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "ZAYIF NOKTA?",
+       "color": "purple",
+       "w": "zayıf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "scene": "tease",
+   "caption": "Ve beş yıl sonra her şeyi değiştiren tek bir şey oluyor.",
+   "tts": "Ve beş yıl sonra her şeyi değiştiren tek bir şey oluyor.",
+   "shots": [
+    {
+     "env": "nycNight",
+     "cam": "close",
+     "cast": [
+      {
+       "c": "BIP",
+       "expr": "neutral"
+      }
+     ],
+     "fx": [
+      {
+       "k": "zzz",
+       "x": 0.6,
+       "y": 2.2
+      }
+     ],
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "scene": "cta_mid",
+   "caption": "Ama söylemeden önce: takip etmeyi, like atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!",
+   "tts": "Ama söylemeden önce. takip etmeyi layk atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!",
+   "shots": [
+    {
+     "env": "room",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "PROF",
+       "expr": "grin",
+       "arm": [
+        0.5,
+        -1.3
+       ]
+      }
+     ],
+     "fx": [],
+     "tags": []
+    }
+   ],
+   "caption_yt": "Ama söylemeden önce: abone olmayı, like atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!",
+   "tts_yt": "Ama söylemeden önce. abone olmayı layk atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!"
+  },
+  {
+   "id": "s10",
+   "scene": "twist",
+   "caption": "Ultron kendine küçük bir yardımcı robot yapıyor. Ama o robot insanları seviyor.",
+   "tts": "Altron kendine küçük bir yardımcı robot yapıyor. Ama o robot insanları seviyor.",
+   "shots": [
+    {
+     "env": "hq",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "VIDA",
+       "expr": "grin",
+       "x": -0.8
+      },
+      {
+       "c": "BIP",
+       "s": 0.7,
+       "x": 0.8,
+       "expr": "neutral",
+       "then": {
+        "w": "seviyor",
+        "expr": "smile"
+       }
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "İNSANLARI SEVİYOR",
+       "color": "green",
+       "w": "seviyor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "scene": "t2",
+   "caption": "Küçük robot Ultron'un kodunu içeriden siliyor. Bütün kopyalar tek tek kapanıyor.",
+   "tts": "Küçük robot Altron'un kodunu içeriden siliyor. Bütün kopyalar tek tek kapanıyor.",
+   "shots": [
+    {
+     "env": "hq",
+     "cam": "close",
+     "cast": [
+      {
+       "c": "BIP",
+       "expr": "stern"
+      }
+     ],
+     "fx": [
+      {
+       "k": "bolt",
+       "y": 1.6,
+       "w": "siliyor",
+       "col": "#7ef0ff"
+      }
+     ],
+     "tags": []
+    },
+    {
+     "env": "hq",
+     "cam": "group",
+     "cast": [
+      {
+       "c": "VIDA",
+       "x": -1.5,
+       "grey": "kapanıyor"
+      },
+      {
+       "c": "VIDA",
+       "x": 0,
+       "grey": "tek"
+      },
+      {
+       "c": "VIDA",
+       "x": 1.5,
+       "grey": "Bütün"
+      }
+     ],
+     "fx": [],
+     "tags": [],
+     "counter": {
+      "label": "ULTRON KOPYASI",
+      "from": 999999,
+      "steps": [
+       [
+        "tek",
+        2000
+       ],
+       [
+        "kapanıyor",
+        0
+       ]
+      ],
+      "color": "green"
+     },
+     "from": "Bütün"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "scene": "t3",
+   "caption": "Yani dünyayı Avengers değil, Ultron'un kendi yaptığı minik robot kurtarıyor.",
+   "tts": "Yani dünyayı Avencırs değil Altron'un kendi yaptığı minik robot kurtarıyor.",
+   "shots": [
+    {
+     "env": "wakanda",
+     "cam": "group",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "laugh"
+      },
+      {
+       "c": "BIP",
+       "s": 0.75,
+       "expr": "laugh",
+       "arm": [
+        0.5,
+        -1.4
+       ]
+      },
+      {
+       "c": "KAH_B",
+       "expr": "smile"
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "KAHRAMAN: BİP",
+       "color": "green",
+       "w": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "scene": "outro",
+   "caption": "Sence Ultron kazansaydı dünya daha mı kötü olurdu? Yorumlara yaz. Unutma: takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "tts": "Sence Altron kazansaydı dünya daha mı kötü olurdu? Yorumlara yaz. Unutma. takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "shots": [
+    {
+     "env": "sokovia",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "PROF",
+       "expr": "smile",
+       "arm": [
+        0.5,
+        -1.0
+       ]
+      },
+      {
+       "c": "BIP",
+       "s": 0.7,
+       "expr": "smile"
+      }
+     ],
+     "fx": [],
+     "tags": []
+    }
+   ],
+   "caption_yt": "Sence Ultron kazansaydı dünya daha mı kötü olurdu? Yorumlara yaz. Unutma: abone olanların en çok beğeni alan yorumu video oluyor!",
+   "tts_yt": "Sence Altron kazansaydı dünya daha mı kötü olurdu? Yorumlara yaz. Unutma. abone olanların en çok beğeni alan yorumu video oluyor!"
+  }
+ ],
+ "flash": [
+  "s01:Ya",
+  "s03:düşüyor",
+  "s11:siliyor"
+ ],
+ "cta": {
+  "shareLabel": "MARVEL FANI"
+ },
+ "outro": {
+  "typed": "Bip kahraman 🤖"
+ },
+ "music": {
+  "bpm": 92,
+  "transpose": 0
+ }
+}

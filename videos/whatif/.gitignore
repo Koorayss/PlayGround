@@ -1,0 +1,7 @@
+*/audio/
+*/audio_yt/
+*/build/
+build/
+*.mp4
+*.log
+*/events*.json
