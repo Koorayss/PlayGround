@@ -53,8 +53,8 @@
   {
    "id": "s02",
    "scene": "b1",
-   "caption": "2008. Tony Stark mağaradan kaçıyor. Ama onu çölde bulan kişi Profesör X.",
-   "tts": "iki bin sekiz. Toni Stark mağaradan kaçıyor. Ama onu çölde bulan kişi Profesör X.",
+   "caption": "2008. Tony Stark mağaradan kaçıyor. Ama onu çölde Profesör X buluyor.",
+   "tts": "iki bin sekiz. Toni Stark mağaradan kaçıyor. Ama onu çölde Profesör X buluyor.",
    "shots": [
     {
      "env": "battle",
@@ -301,8 +301,8 @@
   {
    "id": "s07",
    "scene": "b6",
-   "caption": "Civil War artık takım içi bir kavga değil. İnsanlar ile mutantlar arasında bir savaş.",
-   "tts": "Sivil Vor artık takım içi bir kavga değil. İnsanlar ile mutantlar arasında bir savaş.",
+   "caption": "Artık asıl savaş kahramanlar arasında değil. İnsanlar ile mutantlar arasında.",
+   "tts": "Artık asıl savaş kahramanlar arasında değil. İnsanlar ile mutantlar arasında.",
    "shots": [
     {
      "env": "battle",

@@ -1,0 +1,497 @@
+{
+ "key": "loki",
+ "title": "Ya Loki New York savaşını kazansaydı?",
+ "series": "Ya ... olsaydı?",
+ "segments": [
+  {
+   "id": "s01",
+   "scene": "hook",
+   "caption": "Ya Loki 2012'de New York savaşını kazansaydı? Dünya bir tanrının önünde diz çökerdi.",
+   "tts": "Ya Loki iki bin on iki'de Nevyork savaşını kazansaydı? Dünya bir tanrının önünde diz çökerdi.",
+   "shots": [
+    {
+     "env": "nycNight",
+     "cam": "low",
+     "cast": [
+      {
+       "c": "KRAL",
+       "expr": "grin",
+       "arm": [
+        0.5,
+        -1.5
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "k": "portal",
+       "y": 3.6,
+       "z": -3,
+       "size": 1.2
+      }
+     ],
+     "tags": [
+      {
+       "t": "YA LOKİ KAZANSAYDI?",
+       "color": "purple",
+       "w": "Ya"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "scene": "b1",
+   "caption": "Portal hiç kapanmıyor. Çünkü Tony bombayı uzaya taşıyamıyor.",
+   "tts": "Portal hiç kapanmıyor. Çünkü Toni bombayı uzaya taşıyamıyor.",
+   "shots": [
+    {
+     "env": "nycNight",
+     "cam": "sky",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "shock"
+      }
+     ],
+     "fx": [
+      {
+       "k": "portal",
+       "y": 3.2,
+       "z": -3,
+       "size": 1.3
+      }
+     ],
+     "tags": []
+    },
+    {
+     "env": "nycNight",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "dazed",
+       "tilt": -10
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "PORTAL AÇIK",
+       "color": "red",
+       "w": "taşıyamıyor"
+      }
+     ],
+     "from": "Çünkü"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "scene": "b2",
+   "caption": "Chitauri ordusu tek gecede bütün şehri ele geçiriyor.",
+   "tts": "Çitauri ordusu tek gecede bütün şehri ele geçiriyor.",
+   "shots": [
+    {
+     "env": "nycNight",
+     "cam": "group",
+     "cast": [
+      {
+       "c": "ALIEN",
+       "expr": "grin"
+      },
+      {
+       "c": "ALIEN",
+       "expr": "laugh"
+      },
+      {
+       "c": "ALIEN",
+       "expr": "grin"
+      },
+      {
+       "c": "ALIEN",
+       "expr": "grin"
+      }
+     ],
+     "fx": [],
+     "tags": [],
+     "counter": {
+      "label": "UZAYLI",
+      "from": 100,
+      "steps": [
+       [
+        "ordusu",
+        20000
+       ],
+       [
+        "şehri",
+        900000
+       ]
+      ],
+      "color": "red"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "scene": "b3",
+   "caption": "Loki dünyanın kralı ilan ediliyor. Herkes her sabah önünde diz çökmek zorunda.",
+   "tts": "Loki dünyanın kralı ilan ediliyor. Herkes her sabah önünde diz çökmek zorunda.",
+   "shots": [
+    {
+     "env": "nyc",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "KRAL",
+       "expr": "laugh",
+       "x": -0.6
+      }
+     ],
+     "fx": [
+      {
+       "k": "news",
+       "text": "KRAL LOKİ",
+       "sub": "diz çökün!",
+       "x": 0.8,
+       "w": "kralı"
+      }
+     ],
+     "tags": []
+    },
+    {
+     "env": "nyc",
+     "cam": "group",
+     "cast": [
+      {
+       "c": "KRAL",
+       "expr": "grin",
+       "x": 0,
+       "z": -0.8,
+       "s": 1.15
+      },
+      {
+       "c": "CIV0",
+       "x": -1.4,
+       "sit": true,
+       "expr": "nervous"
+      },
+      {
+       "c": "CIV1",
+       "x": 1.4,
+       "sit": true,
+       "expr": "nervous",
+       "mirror": true
+      }
+     ],
+     "fx": [],
+     "tags": [],
+     "from": "Herkes"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "scene": "b4",
+   "caption": "Ama bir sorun var. Thanos'un taşı hâlâ Loki'nin asasında duruyor.",
+   "tts": "Ama bir sorun var. Tanos'un taşı hâlâ Loki'nin asasında duruyor.",
+   "shots": [
+    {
+     "env": "nyc",
+     "cam": "close",
+     "cast": [
+      {
+       "c": "KRAL",
+       "expr": "nervous"
+      }
+     ],
+     "fx": [
+      {
+       "k": "waves",
+       "col": "#ffd23a",
+       "y": 1.4,
+       "size": 0.6,
+       "x": 0.7,
+       "w": "taşı"
+      }
+     ],
+     "tags": [
+      {
+       "t": "ZİHİN TAŞI",
+       "color": "gold",
+       "w": "taşı"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "scene": "b5",
+   "caption": "Thanos, sözünü tutmayan Loki'yi cezalandırmak için bizzat dünyaya geliyor.",
+   "tts": "Tanos sözünü tutmayan Loki'yi cezalandırmak için bizzat dünyaya geliyor.",
+   "shots": [
+    {
+     "env": "nycNight",
+     "cam": "low",
+     "cast": [
+      {
+       "c": "GOLGE",
+       "expr": "stern",
+       "s": 1.3
+      }
+     ],
+     "fx": [
+      {
+       "k": "lightning",
+       "x": -1.6,
+       "z": -1
+      }
+     ],
+     "tags": [
+      {
+       "t": "THANOS GELİYOR",
+       "color": "red",
+       "w": "geliyor"
+      }
+     ],
+     "kick": [
+      "dünyaya"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "scene": "b6",
+   "caption": "Ve bu sefer karşısında onu durduracak hiçbir kahraman yok.",
+   "tts": "Ve bu sefer karşısında onu durduracak hiçbir kahraman yok.",
+   "shots": [
+    {
+     "env": "nycNight",
+     "cam": "wide",
+     "cast": [
+      {
+       "c": "KRAL",
+       "expr": "shock"
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "KAHRAMAN: 0",
+       "color": "grey",
+       "w": "hiçbir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "scene": "tease",
+   "caption": "Ama yalanların tanrısının son bir numarası var.",
+   "tts": "Ama yalanların tanrısının son bir numarası var.",
+   "shots": [
+    {
+     "env": "nycNight",
+     "cam": "close",
+     "cast": [
+      {
+       "c": "KRAL",
+       "expr": "smile_closed"
+      }
+     ],
+     "fx": [],
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "scene": "cta_mid",
+   "caption": "Ama söylemeden önce: takip etmeyi, like atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!",
+   "tts": "Ama söylemeden önce. takip etmeyi layk atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!",
+   "shots": [
+    {
+     "env": "room",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "PROF",
+       "expr": "grin",
+       "arm": [
+        0.5,
+        -1.3
+       ]
+      }
+     ],
+     "fx": [],
+     "tags": []
+    }
+   ],
+   "caption_yt": "Ama söylemeden önce: abone olmayı, like atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!",
+   "tts_yt": "Ama söylemeden önce. abone olmayı layk atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!"
+  },
+  {
+   "id": "s10",
+   "scene": "twist",
+   "caption": "Loki teslim olmuş gibi yapıyor. Ama Thanos'a gerçek taşı değil, sahte bir kopyasını veriyor.",
+   "tts": "Loki teslim olmuş gibi yapıyor. Ama Tanos'a gerçek taşı değil sahte bir kopyasını veriyor.",
+   "shots": [
+    {
+     "env": "titan",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "KRAL",
+       "expr": "smile",
+       "sit": true,
+       "x": -0.8
+      },
+      {
+       "c": "GOLGE",
+       "s": 1.2,
+       "expr": "grin",
+       "x": 0.9
+      }
+     ],
+     "fx": [],
+     "tags": []
+    },
+    {
+     "env": "titan",
+     "cam": "close",
+     "cast": [
+      {
+       "c": "KRAL",
+       "expr": "grin"
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "SAHTE TAŞ!",
+       "color": "green",
+       "w": "sahte"
+      }
+     ],
+     "from": "Ama"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "scene": "t2",
+   "caption": "Thanos sahte taşı eldivene takıyor ve eldiven elinde patlıyor.",
+   "tts": "Tanos sahte taşı eldivene takıyor ve eldiven elinde patlıyor.",
+   "shots": [
+    {
+     "env": "titan",
+     "cam": "low",
+     "cast": [
+      {
+       "c": "GOLGE",
+       "s": 1.25,
+       "expr": "grin",
+       "then": {
+        "w": "patlıyor",
+        "expr": "shock"
+       },
+       "grey": "patlıyor+0.4"
+      }
+     ],
+     "fx": [
+      {
+       "k": "burst",
+       "col": "#ffd23a",
+       "y": 2.0,
+       "w": "patlıyor"
+      }
+     ],
+     "tags": [],
+     "kick": [
+      "patlıyor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "scene": "t3",
+   "caption": "Yani dünyayı kurtaran kişi, dünyayı ele geçiren kişinin ta kendisi oluyor.",
+   "tts": "Yani dünyayı kurtaran kişi dünyayı ele geçiren kişinin ta kendisi oluyor.",
+   "shots": [
+    {
+     "env": "nyc",
+     "cam": "low",
+     "cast": [
+      {
+       "c": "KRAL",
+       "expr": "laugh",
+       "arm": [
+        0.5,
+        -1.5
+       ]
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "KAHRAMAN MI KÖTÜ MÜ?",
+       "color": "purple",
+       "w": "ele"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "scene": "outro",
+   "caption": "Sence Loki iyi bir kral olur muydu? Yorumlara yaz. Unutma: takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "tts": "Sence Loki iyi bir kral olur muydu? Yorumlara yaz. Unutma. takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "shots": [
+    {
+     "env": "nyc",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "PROF",
+       "expr": "smile",
+       "arm": [
+        0.5,
+        -1.0
+       ]
+      },
+      {
+       "c": "KRAL",
+       "expr": "grin"
+      }
+     ],
+     "fx": [],
+     "tags": []
+    }
+   ],
+   "caption_yt": "Sence Loki iyi bir kral olur muydu? Yorumlara yaz. Unutma: abone olanların en çok beğeni alan yorumu video oluyor!",
+   "tts_yt": "Sence Loki iyi bir kral olur muydu? Yorumlara yaz. Unutma. abone olanların en çok beğeni alan yorumu video oluyor!"
+  }
+ ],
+ "flash": [
+  "s01:Ya",
+  "s07:geliyor",
+  "s12:patlıyor"
+ ],
+ "cta": {
+  "shareLabel": "MARVEL FANI"
+ },
+ "outro": {
+  "typed": "Loki en iyisi 👑"
+ },
+ "music": {
+  "bpm": 88,
+  "transpose": -2
+ }
+}

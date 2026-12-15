@@ -71,7 +71,7 @@ c, o = EV["ui"]["cta"], EV["ui"]["outro"]
 if rv > rv0: drone(rv0, rv - rv0 + 0.4); boom(rv)
 click(c["sub"] + 0.3); pop(c["like"]); pop(c["share"]); pop(o["card"]); click(o["subPress"]); pop(o["video"])
 for i in range(0, 24, 2): click(o["typeAt"] + i / 9)
-envv = np.convolve(np.abs(voice), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
+L = int(0.25 * SR); cs = np.concatenate([[0], np.cumsum(np.abs(voice))]); envv = (cs[np.clip(np.arange(N) + L // 2, 0, N)] - cs[np.clip(np.arange(N) - L // 2, 0, N)]) / L
 out = voice + music * 0.5 * (1 - 0.6 * np.clip(envv / 0.04, 0, 1)) + sfx * 0.8
 out = out / max(1.0, np.abs(out).max() / 0.97)
 (HERE / key / "build").mkdir(exist_ok=True)
