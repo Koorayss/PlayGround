@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "youtube-uploader-mcp": {
+      "command": "bash",
+      "args": ["scripts/youtube-uploader-mcp.sh"]
+    }
+  }
+}
