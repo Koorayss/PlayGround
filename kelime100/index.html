@@ -61,8 +61,25 @@ input{font:inherit;font-size:17px;width:100%;padding:13px 18px;border-radius:999
 .mk{font-size:13px;color:var(--mut);margin-top:3px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-left:6px;vertical-align:middle}
 .done{text-align:center}
-footer{color:var(--mut);font-size:13px;padding:36px 0 40px}
+footer{color:var(--mut);font-size:13px;padding:36px 0 110px}
 @media(max-width:560px){.li{grid-template-columns:1fr;gap:2px}.stage{border-radius:24px;padding:18px 20px 22px}}
+body{background:light-dark(#e9e9ec,#0e0e10)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38vmax 38vmax at 8% 4%,light-dark(rgba(0,0,0,.07),rgba(255,255,255,.06)),transparent 70%),radial-gradient(30vmax 30vmax at 96% 28%,light-dark(rgba(255,255,255,.9),rgba(255,255,255,.04)),transparent 70%),radial-gradient(44vmax 44vmax at 28% 100%,light-dark(rgba(0,0,0,.05),rgba(255,255,255,.05)),transparent 70%),radial-gradient(26vmax 26vmax at 80% 85%,light-dark(rgba(120,120,130,.12),rgba(160,160,170,.06)),transparent 70%)}
+.seg{background:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.07))}
+.sets button{background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.07))}
+.panel{position:relative;background:light-dark(rgba(255,255,255,.94),rgba(26,26,29,.92));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid light-dark(rgba(0,0,0,.05),rgba(255,255,255,.07));border-radius:30px;padding:16px 16px 22px;box-shadow:0 18px 50px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.5))}
+.panel:empty{display:none}
+.pz{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;background:light-dark(rgba(255,255,255,.85),rgba(40,40,44,.85));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 8px 24px rgba(0,0,0,.15);font-weight:600;font-size:15px}
+.pz svg{width:20px;height:20px;fill:currentColor}
+@media(min-width:1000px){.pz{top:50%;bottom:auto;transform:translateY(-50%);right:max(24px,calc(50vw - 380px - 130px))}}
+.ov{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:20px;background:light-dark(rgba(233,233,236,.7),rgba(10,10,12,.7));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.paused .ov{display:grid;animation:fade .25s both}
+.ov div{background:var(--bg);border-radius:28px;padding:30px 26px;text-align:center;width:min(360px,100%);box-shadow:0 20px 60px rgba(0,0,0,.2);animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+.ov b{display:block;font:800 34px/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.ov p{color:var(--mut);margin:8px 0 18px}
+body.paused .tm i,body.paused .anim,body.paused .fresh>*{animation-play-state:paused}
+body.list .pz{display:none}
+@keyframes fade{from{opacity:0}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 @keyframes pop{from{opacity:0;transform:scale(.9)}}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
@@ -84,9 +101,11 @@ footer{color:var(--mut);font-size:13px;padding:36px 0 40px}
 <header><div class="wrap"><div class="logo">kelime<i>.</i></div><nav class="seg" id="modes"><button data-m="study" class="on">Çalış</button><button data-m="wrong">Yanlışlar</button><button data-m="list">Liste</button></nav></div></header>
 <main class="wrap">
 <div class="sets" id="sets"></div>
-<div id="view"></div>
+<div class="panel"><div id="view"></div></div>
 </main>
-<footer class="wrap">Her grup iki tur: önce cümlelerle, sonra cümlesiz. Kaçırdıkların doğru bilene kadar tekrar gelir, eski yanlışların sonraki gruplara karışır. İlerlemen bu tarayıcıda saklanır, kaldığın yerden devam edersin. Her soru için 20 saniyen var, süre biterse yanlış sayılır. Klavye: 1–4 şık, Enter devam.</footer>
+<button class="pz" id="pz" aria-label="Durdur"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>Durdur</button>
+<div class="ov" id="ov"><div><b>Durdu.</b><p>Süre duruyor. Hazır olunca devam et.</p><button class="go" id="res">Devam et</button></div></div>
+<footer class="wrap">Her grup iki tur: önce cümlelerle, sonra cümlesiz. Kaçırdıkların doğru bilene kadar tekrar gelir, eski yanlışların sonraki gruplara karışır. İlerlemen bu tarayıcıda saklanır, kaldığın yerden devam edersin. Her soru için 20 saniyen var, süre biterse yanlış sayılır. Klavye: 1–4 şık, Enter devam, Esc durdur. Sekmeden çıkınca kendiliğinden durur.</footer>
 <script>
 {
 const RAW=`abstain|v|1. çekimser olmak, kararsız kalmak 2. kaçınmak, uzak durmak|ab = uzak: oylamadan uzak durmak → çekimser kalmak
@@ -311,7 +330,7 @@ function drawNav(){const n=wrong().length;document.querySelectorAll('#modes butt
 $('sets').innerHTML=COL.map((k,i)=>`<button data-s="${i}" style="--k:${k}" class="${mode==='study'&&P.g===i?'on':''}"><b></b>${grp(i)}${P.done.includes(i)?' ✓':''}</button>`).join('')}
 const TL=20;
 const mk=(L,stage,nopt,ex,re)=>({anim:true,t0:0,q:shuf(L),n:L.length,done:0,first:0,stage,nopt,ex,re,miss:[],rem:new Set(),ans:null,opts:null,reveal:false});
-function begin(){clearTimeout(timer);drawNav();
+function begin(){clearTimeout(timer);drawNav();document.body.classList.toggle('list',mode==='list');
 if(mode==='list')return list();
 if(mode==='wrong'){const L=wrong();if(!L.length)return screen('#18803c','Yanlış yok.','Yanlış yaptığın her kelime burada toplanır ve sen doğru bilene kadar kalır.','Çalışmaya dön','study',0);st=mk(L,'review',4,false,true);return render()}
 const g=P.g;
@@ -323,7 +342,7 @@ else{const L=W.filter(x=>P.miss.includes(x.w));if(!L.length)return nextGroup();s
 render()}
 function screen(c,t,txt,btn,act,auto){clearTimeout(timer);paint(c);save();drawNav();
 view.innerHTML=`<section class="stage anim"><div class="word tr" style="font-size:clamp(34px,9vw,56px)">${t}</div><div class="pos" style="font-weight:500;font-size:17px;opacity:.95;max-width:30em">${txt}</div></section><button class="go" id="act" data-a="${act}">${btn}${auto?' <span id="cd">('+auto+')</span>':''}</button>`;
-if(auto){let n=auto;const tick=()=>{n--;const e=$('cd');if(!e)return;if(n<=0)return act_(act);e.textContent='('+n+')';timer=setTimeout(tick,1000)};timer=setTimeout(tick,1000)}}
+if(auto)countdown(act,auto)}
 function act_(a){clearTimeout(timer);if(a==='reset'){P={g:0,stage:'learn',done:[],miss:[]};save()}if(a==='study')mode='study';begin();scrollTo({top:0})}
 function endStage(){const s=st;
 if(s.stage==='review')return screen('#18803c','Yanlışlar temizlendi.',`${s.n} kelimenin hepsini doğru bildin.`,'Çalışmaya dön','study',0);
@@ -341,7 +360,7 @@ const ex=st.ex?`<h2>Cümlelerde nasıl kullanılıyor?</h2><ul class="ex ${fr?'f
 view.innerHTML=`<section class="stage ${fr?'anim':''}"><div class="meta"><span>${NAME[st.stage]}</span><span>${show?'':'<b id="sec">'+Math.ceil(TL-el)+'</b> sn · '}${st.done} / ${st.n}</span></div><div class="prog"><i style="width:${p}%"></i></div><div class="tm ${TL-el<=5?'low':''}"><i class="${show?'stop':''}" style="animation-delay:-${el}s"></i></div><div class="word">${esc(c.w)}</div><div class="pos">${c.p}${st.rem.has(c.w)?'<span>hatırlatma</span>':''}${S[c.w]&&S[c.w].l===0&&!st.rem.has(c.w)&&st.stage!=='learn'?'<span>daha önce yanlış</span>':''}</div></section>`+ex+
 `<h2>${st.ex?'Sence ne demek?':'Türkçesi hangisi?'}</h2><div class="opts ${fr?'fresh':''}">${st.opts.map((x,i)=>`<button data-o="${i}" style="--i:${i+(st.ex?3:0)}" class="${!show?'':x===c?'ok':i===a?'bad':'dim'}"><span>${i+1}</span>${esc(x.t)}</button>`).join('')}</div>`+
 (show?`<div class="ans"><div class="v" style="color:${st.opts[a]===c?'var(--ok)':'var(--bad)'}">${a==null?(st.timeout?'Süre doldu · doğrusu':'Anlamı'):st.opts[a]===c?'Doğru':'Doğrusu'}</div><div class="t">${esc(c.w)} — ${esc(c.t)}</div>${c.h?`<div class="h"><b>Aklında tut:</b> ${esc(c.h)}</div>`:''}</div><button class="go" id="next">Devam</button>`:(st.ex?'<button class="skip" id="reveal">Bilmiyorum, göster</button>':''))}
-function choose(i){if(st.ans!=null||st.reveal||Date.now()<st.lock)return;st.alock=Date.now()+600;const c=st.q[0],ok=st.opts[i]===c;st.ans=i;
+function choose(i){if(paused||st.ans!=null||st.reveal||Date.now()<st.lock)return;st.alock=Date.now()+600;const c=st.q[0],ok=st.opts[i]===c;st.ans=i;
 if(!st.seen)st.seen=new Set();if(!st.seen.has(c.w)){st.seen.add(c.w);mark(c.w,ok);if(ok)st.first++;else st.miss.push(c)}else if(ok)mark(c.w,1);
 render();drawNav();if(ok){const k=st;timer=setTimeout(()=>{if(st===k&&st.ans===i&&st.q[0]===c)next()},st.ex?1700:1100)}}
 function next(){if(Date.now()<(st.alock||0))return;clearTimeout(timer);st.t0=0;st.anim=true;st.timeout=false;const c=st.q.shift(),ok=!st.reveal&&st.opts[st.ans]===c;if(ok||!st.re)st.done++;else st.q.push(c);st.ans=null;st.opts=null;st.reveal=false;render();scrollTo({top:0})}
@@ -353,11 +372,20 @@ $('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 view.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.o)choose(+b.dataset.o);else if(b.id==='next')next();else if(b.id==='act')act_(b.dataset.a);
 else if(b.id==='reveal'){if(Date.now()>=st.lock)giveUp(false)}});
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const a=$('act');if(a&&e.key==='Enter'){e.preventDefault();return act_(a.dataset.a)}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='Escape'||e.key==='p'){e.preventDefault();return paused?resume():pause()}if(paused){if(e.key==='Enter'){e.preventDefault();resume()}return}const a=$('act');if(a&&e.key==='Enter'){e.preventDefault();return act_(a.dataset.a)}
 if(!st||mode==='list'||!view.querySelector('.opts'))return;
 if(/^[1-4]$/.test(e.key)&&+e.key<=st.opts.length)choose(+e.key-1);else if(e.key==='Enter'&&(st.ans!=null||st.reveal)){e.preventDefault();next()}});
+function countdown(act,n){clearTimeout(timer);const tick=()=>{if(paused)return;n--;const e=$('cd');if(!e)return;if(n<=0)return act_(act);e.textContent='('+n+')';timer=setTimeout(tick,1000)};timer=setTimeout(tick,1000)}
+let paused=0;
+function pause(){if(paused||mode==='list')return;paused=Date.now();clearTimeout(timer);document.body.classList.add('paused');$('res').focus()}
+function resume(){if(!paused)return;const d=Date.now()-paused;paused=0;document.body.classList.remove('paused');
+if(st){if(st.t0)st.t0+=d;if(st.lock)st.lock+=d}
+const a=$('act'),cd=$('cd');if(a&&cd)return countdown(a.dataset.a,parseInt(cd.textContent.slice(1))||1);
+if(st&&st.ans!=null&&st.opts&&st.opts[st.ans]===st.q[0]&&$('next')){const k=st;timer=setTimeout(()=>{if(st===k&&!paused)next()},1100)}}
+$('pz').addEventListener('click',pause);$('res').addEventListener('click',resume);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function giveUp(to){const c=st.q[0];st.reveal=true;st.timeout=to;st.alock=Date.now()+600;if(!st.seen)st.seen=new Set();if(!st.seen.has(c.w)){st.seen.add(c.w);mark(c.w,0);st.miss.push(c)}render();drawNav()}
-setInterval(()=>{if(!st||mode==='list'||!st.t0||st.ans!=null||st.reveal||!view.querySelector('.opts'))return;const left=TL-(Date.now()-st.t0)/1000,e=$('sec');
+setInterval(()=>{if(paused||!st||mode==='list'||!st.t0||st.ans!=null||st.reveal||!view.querySelector('.opts'))return;const left=TL-(Date.now()-st.t0)/1000,e=$('sec');
 if(left<=0)return giveUp(true);if(e)e.textContent=Math.ceil(left);const t=view.querySelector('.tm');if(t)t.classList.toggle('low',left<=5)},200);
 begin();
 }
