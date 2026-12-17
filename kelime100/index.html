@@ -6,53 +6,64 @@
 <title>100 kelime çalışma</title>
 <meta name="claude:search" content="İngilizce-Türkçe 100 kelimelik bir çalışma sayfası. Kartlarla kelimeyi öğrenir, hafıza ipuçlarını görür, sonra çoktan seçmeli testle kendini sınarsın. Yanlış yapılan kelimeler tekrar sorulur ve ayrı bir listede toplanır. Flashcard ve quiz uygulaması gibi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff7f0,#1d1410);--card:light-dark(#ffffff,#2b1e18);--ink:light-dark(#2a1a12,#fbeee4);--mut:light-dark(#7a6155,#c4a999);--acc:#e8562a;--band:light-dark(#fbd9c4,#4a2a1c);--ok:#1f9d55;--bad:#d7263d}
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#98989d);--acc:light-dark(#0071e3,#0a84ff);--fill:light-dark(#e8e8ed,#2c2c2e);--line:light-dark(#d2d2d7,#38383a);--ok:light-dark(#248a3d,#30d158);--bad:light-dark(#d70015,#ff453a);--bar:light-dark(rgba(245,245,247,.8),rgba(0,0,0,.7))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--acc);color:#fff;padding:18px 16px 14px}
-header div,main{max-width:760px;margin:auto}
-h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.05;font-weight:800}
-header p{margin:6px 0 0;opacity:.9;font-size:15px}
-main{padding:14px 16px 40px}
-nav,.sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 14px;background:var(--band);color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.top{position:sticky;top:0;z-index:5;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.top div{max-width:720px;margin:auto;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top b{font-size:17px;font-weight:600}
+main{max-width:720px;margin:auto;padding:0 20px 56px}
+.hero{padding:44px 0 22px}
+h1{margin:0;font-size:clamp(40px,9vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.035em}
+.hero p{margin:10px 0 0;color:var(--mut);font-size:19px;max-width:30em}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;color:var(--ink);background:none}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-nav button{font-weight:600;flex:1}
-nav button.on,.sets button.on{background:var(--ink);color:var(--bg)}
-.sets button{min-height:38px;padding:6px 12px;font-size:14px}
-.bar{height:10px;background:var(--band);border-radius:9px;overflow:hidden;margin:4px 0 6px}
-.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px}
+.seg button{min-height:34px;padding:4px 14px;border-radius:8px;font-size:14px;font-weight:500}
+.seg button.on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.sets{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px;margin:0 -20px;padding-inline:20px}
+.sets::-webkit-scrollbar{display:none}
+.sets button{flex:none;min-height:36px;padding:6px 16px;border-radius:980px;background:var(--card);font-size:15px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
+.sets button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.bar{height:4px;background:var(--fill);border-radius:4px;overflow:hidden;margin:6px 0 8px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1)}
 .info{font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.card{background:var(--card);border-radius:20px;padding:28px 20px;margin:12px 0;box-shadow:0 6px 24px #0002;text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.w{font-size:clamp(32px,8vw,50px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.card{background:var(--card);border-radius:22px;padding:40px 28px;margin:14px 0;box-shadow:0 2px 14px rgba(0,0,0,.06);text-align:center;min-height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;cursor:default}
+#flip{cursor:pointer}
+.w{font-size:clamp(38px,9vw,60px);font-weight:700;line-height:1.05;letter-spacing:-.035em;overflow-wrap:anywhere}
 .pos{color:var(--mut);font-size:15px}
-.tr{font-size:20px;font-weight:600}
-.hint{background:var(--band);border-radius:12px;padding:10px 12px;font-size:15px}
-.star{color:var(--acc)}
-.row{display:flex;gap:10px}.row button{flex:1;font-weight:600}
+.tr{font-size:22px;font-weight:600;line-height:1.3;max-width:26em}
+.tag{font-size:12px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);padding:3px 10px;border-radius:980px;letter-spacing:0}
+.hint{background:var(--bg);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--ink);text-align:start;max-width:30em}
+.hint span{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:2px;letter-spacing:0}
+.row{display:flex;gap:12px;width:100%}.row button{flex:1}
+.btn{min-height:50px;border-radius:980px;font-size:17px;font-weight:500;background:var(--fill);padding:10px 20px}
 .big{background:var(--acc);color:#fff}
-.opts{display:grid;gap:10px;margin-top:6px}
-.opts button{text-align:start;background:var(--band);font-size:16px;padding:10px 14px}
+.link{color:var(--acc);font-size:15px;min-height:36px}
+.opts{display:grid;gap:10px;width:100%;margin-top:8px}
+.opts button{text-align:start;background:var(--bg);border-radius:14px;min-height:52px;padding:12px 16px;font-size:16px;transition:background .2s}
 .opts button.ok{background:var(--ok);color:#fff}.opts button.bad{background:var(--bad);color:#fff}
-.fb{font-weight:600;min-height:24px}
-input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--band);background:var(--card);color:var(--ink);margin-bottom:10px}
-table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 6px;border-bottom:1px solid var(--band);vertical-align:top}
-td:first-child{font-weight:600;white-space:nowrap}
-.mk{font-size:13px;color:var(--mut)}
-.tip{font-size:13px;color:var(--mut);margin-top:16px}
+.fb{font-weight:600;min-height:24px;font-size:16px}
+input{font:inherit;font-size:17px;width:100%;padding:12px 16px;border-radius:12px;border:0;background:var(--fill);color:var(--ink);margin-bottom:14px}
+.list{background:var(--card);border-radius:18px;overflow:hidden}
+.li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.li:last-child{border:0}.li b{font-weight:600}
+.mk{font-size:13px;color:var(--mut);margin-top:2px}
+.tip{font-size:13px;color:var(--mut);margin-top:22px;text-align:center}
+@media(max-width:560px){.li{grid-template-columns:1fr;gap:2px}.card{padding:32px 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div><h1>100 kelime, yarınki quize</h1><p>Önce kartlarla öğren, sonra testle kendini sına. Yanlışlar tekrar karşına gelir.</p></div></header>
+<div class="top"><div><b>Kelime</b><nav class="seg" id="modes"><button data-m="learn" class="on">Öğren</button><button data-m="quiz">Test</button><button data-m="list">Liste</button></nav></div></div>
 <main>
-<nav id="modes"><button data-m="learn" class="on">Öğren</button><button data-m="quiz">Test</button><button data-m="list">Liste</button></nav>
+<section class="hero"><h1>100 kelime.<br>Tek gece.</h1><p>Önce kartlarla öğren, sonra testle sına. Bilemediklerin sen bilene kadar geri gelir.</p></section>
 <div class="sets" id="sets"></div>
 <div id="view"></div>
-<p class="tip">Kısayollar: Boşluk = anlamı göster, ← bilemedim, → bildim, 1-4 = şık seç, Enter = sonraki. ★ = kitapta işaretlediğin zor kelimeler. İlerlemen bu tarayıcıda saklanır.</p>
+<p class="tip">Boşluk: anlamı göster · ← → bilemedim / bildim · 1–4: şık seç · Enter: sonraki. İlerlemen bu tarayıcıda saklanır.</p>
 </main>
 <script>
 {
@@ -164,7 +175,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const mark=(w,ok)=>{const s=S[w]||(S[w]={o:0,b:0,l:1});ok?s.o++:s.b++;s.l=ok?1:0;save()};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const SETS=[['all','Tümü (100)'],['hard','★ Zorlar (31)'],['wrong','Yanlışlarım'],...Array.from({length:10},(_,i)=>['g'+i,`${i*10+1}–${i*10+10}`])];
+const SETS=[['all','Tümü (100)'],['hard','Zorlar (31)'],['wrong','Yanlışlarım'],...Array.from({length:10},(_,i)=>['g'+i,`${i*10+1}–${i*10+10}`])];
 let mode='learn',set='g0',dir='en',st=null;
 const pick=()=>set==='all'?W:set==='hard'?W.filter(x=>x.hard):set==='wrong'?W.filter(x=>S[x.w]&&S[x.w].l===0):W.filter(x=>x.g===+set.slice(1));
 const $=id=>document.getElementById(id),view=$('view');
@@ -175,21 +186,21 @@ if(mode==='list')return list();
 if(!L.length){view.innerHTML='<div class="card"><div class="tr">Bu listede kelime yok.</div><div class="pos">Yanlış yaptığın kelimeler burada toplanır.</div></div>';return}
 st={q:shuf(L),n:L.length,done:0,first:0,seen:new Set(),show:false,ans:null};mode==='learn'?learn():quiz()}
 function head(){const p=Math.round(st.done/st.n*100);return`<div class="bar"><i style="width:${p}%"></i></div><div class="info"><span>${st.done} / ${st.n} tamam</span><span>${mode==='quiz'?'İlk denemede doğru: '+st.first:'Kalan kart: '+st.q.length}</span></div>`}
-function finish(){view.innerHTML=head()+`<div class="card"><div class="w">Bitti!</div><div class="tr">${mode==='quiz'?`İlk denemede ${st.first} / ${st.n} doğru`:'Bütün kartları bildin.'}</div><div class="pos">${mode==='learn'?'Şimdi aynı grubu Test ile sına.':'Yanlışların "Yanlışlarım" listesinde.'}</div><div class="row"><button id="again">Tekrar</button>${mode==='learn'?'<button class="big" id="toq">Teste geç</button>':''}</div></div>`}
+function finish(){view.innerHTML=head()+`<div class="card"><div class="w">Bitti.</div><div class="tr">${mode==='quiz'?`İlk denemede ${st.first} / ${st.n} doğru`:'Bütün kartları bildin.'}</div><div class="pos">${mode==='learn'?'Şimdi aynı grubu Test ile sına.':'Yanlışların "Yanlışlarım" listesinde.'}</div><div class="row"><button class="btn" id="again">Tekrar</button>${mode==='learn'?'<button class="btn big" id="toq">Teste geç</button>':''}</div></div>`}
 function learn(){const c=st.q[0];if(!c)return finish();
-view.innerHTML=head()+`<div class="card" id="flip"><div class="w">${c.hard?'<span class="star">★ </span>':''}${esc(c.w)}</div><div class="pos">${c.p}</div>${st.show?`<div class="tr">${esc(c.t)}</div>${c.h?`<div class="hint">💡 ${esc(c.h)}</div>`:''}`:'<div class="pos">Anlamını aklından söyle, sonra aç.</div>'}</div>`+
-(st.show?'<div class="row"><button id="no">← Bilemedim</button><button class="big" id="yes">Bildim →</button></div>':'<div class="row"><button class="big" id="show">Anlamı göster</button></div>')}
+view.innerHTML=head()+`<div class="card" id="flip">${c.hard?'<span class="tag">Zor</span>':''}<div class="w">${esc(c.w)}</div><div class="pos">${c.p}</div>${st.show?`<div class="tr">${esc(c.t)}</div>${c.h?`<div class="hint"><span>İpucu</span>${esc(c.h)}</div>`:''}`:'<div class="pos">Anlamını aklından söyle, sonra dokun.</div>'}</div>`+
+(st.show?'<div class="row"><button class="btn" id="no">Bilemedim</button><button class="btn big" id="yes">Bildim</button></div>':'<div class="row"><button class="btn big" id="show">Anlamı göster</button></div>')}
 function lAns(ok){const c=st.q.shift();mark(c.w,ok);if(ok)st.done++;else st.q.splice(Math.min(3,st.q.length),0,c);st.show=false;learn();drawSets()}
 function quiz(){const c=st.q[0];if(!c)return finish();
 if(!st.opts){const o=shuf(W.filter(x=>x!==c)).slice(0,3);st.opts=shuf([c,...o])}
 const en=dir==='en',a=st.ans;
-view.innerHTML=head()+`<div class="row" style="margin-top:8px"><button id="dir">${en?'İngilizce → Türkçe':'Türkçe → İngilizce'} (değiştir)</button></div><div class="card"><div class="${en?'w':'tr'}">${esc(en?c.w:c.t)}</div>${en?`<div class="pos">${c.p}</div>`:''}<div class="opts">${st.opts.map((x,i)=>`<button data-o="${i}" class="${a==null?'':x===c?'ok':i===a?'bad':''}">${i+1}. ${esc(en?x.t:x.w)}</button>`).join('')}</div><div class="fb">${a==null?'':st.opts[a]===c?'Doğru!':'Doğrusu: '+esc(c.w)+' = '+esc(c.t)}</div>${a!=null&&st.opts[a]!==c&&c.h?`<div class="hint">💡 ${esc(c.h)}</div>`:''}${a!=null?'<button class="big" id="next">Sonraki (Enter)</button>':''}</div>`}
+view.innerHTML=head()+`<div class="card"><button class="link" id="dir">${en?'İngilizce → Türkçe':'Türkçe → İngilizce'} · değiştir</button><div class="${en?'w':'tr'}">${esc(en?c.w:c.t)}</div>${en?`<div class="pos">${c.p}</div>`:''}<div class="opts">${st.opts.map((x,i)=>`<button data-o="${i}" class="${a==null?'':x===c?'ok':i===a?'bad':''}">${i+1}. ${esc(en?x.t:x.w)}</button>`).join('')}</div><div class="fb">${a==null?'':st.opts[a]===c?'Doğru!':'Doğrusu: '+esc(c.w)+' = '+esc(c.t)}</div>${a!=null&&st.opts[a]!==c&&c.h?`<div class="hint"><span>İpucu</span>${esc(c.h)}</div>`:''}${a!=null?'<div class="row"><button class="btn big" id="next">Sonraki</button></div>':''}</div>`}
 function qAns(i){if(st.ans!=null)return;const c=st.q[0],ok=st.opts[i]===c;st.ans=i;
 if(!st.seen.has(c.w)){st.seen.add(c.w);mark(c.w,ok);if(ok)st.first++}else if(ok)mark(c.w,1);
 quiz();drawSets();if(ok)setTimeout(()=>st&&st.ans===i&&st.q[0]===c&&qNext(),700)}
 function qNext(){const c=st.q.shift(),ok=st.opts[st.ans]===c;if(ok)st.done++;else st.q.push(c);st.ans=null;st.opts=null;quiz()}
-function list(){const L=pick();view.innerHTML=`<input id="q" placeholder="Ara (İngilizce ya da Türkçe)"><table><tbody id="tb"></tbody></table>`;
-const draw=f=>$('tb').innerHTML=L.filter(x=>!f||(x.w+' '+x.t).toLowerCase().includes(f)).map(x=>{const s=S[x.w];return`<tr><td>${x.hard?'<span class="star">★</span> ':''}${esc(x.w)}<div class="mk">${x.p}${s?` · ✓${s.o} ✗${s.b}`:''}</div></td><td>${esc(x.t)}${x.h?`<div class="mk">💡 ${esc(x.h)}</div>`:''}</td></tr>`}).join('');
+function list(){const L=pick();view.innerHTML=`<input id="q" placeholder="Ara"><div class="list" id="tb"></div>`;
+const draw=f=>$('tb').innerHTML=L.filter(x=>!f||(x.w+' '+x.t).toLowerCase().includes(f)).map(x=>{const s=S[x.w];return`<div class="li"><div><b>${esc(x.w)}</b> ${x.hard?'<span class="tag">Zor</span>':''}<div class="mk">${x.p}${s?` · ${s.o} doğru, ${s.b} yanlış`:''}</div></div><div>${esc(x.t)}${x.h?`<div class="mk">${esc(x.h)}</div>`:''}</div></div>`}).join('');
 draw('');$('q').addEventListener('input',e=>draw(e.target.value.toLowerCase().trim()))}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b));start()});
 $('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set=b.dataset.s;start()});
