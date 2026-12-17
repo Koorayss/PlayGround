@@ -4,67 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>100 kelime çalışma</title>
-<meta name="claude:search" content="İngilizce-Türkçe 100 kelimelik bir çalışma sayfası. Kartlarla kelimeyi öğrenir, hafıza ipuçlarını görür, sonra çoktan seçmeli testle kendini sınarsın. Yanlış yapılan kelimeler tekrar sorulur ve ayrı bir listede toplanır. Flashcard ve quiz uygulaması gibi.">
+<meta name="claude:search" content="İngilizce-Türkçe 100 kelimelik bir çalışma sayfası. Her kelime üç örnek cümleyle gösterilir, anlamını üç şık arasından tahmin edersin, sonra dört şıklı testle kendini sınarsın. Her grup kendi renginde büyük bir kelime kartıyla gelir. Flashcard ve quiz uygulaması gibi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#98989d);--acc:light-dark(#0071e3,#0a84ff);--fill:light-dark(#e8e8ed,#2c2c2e);--line:light-dark(#d2d2d7,#38383a);--ok:light-dark(#248a3d,#30d158);--bad:light-dark(#d70015,#ff453a);--bar:light-dark(rgba(245,245,247,.8),rgba(0,0,0,.7))}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#111,#f4f4f5);--mut:light-dark(#6b6b70,#9a9aa0);--soft:light-dark(#f2f2f4,#1b1b1e);--line:light-dark(#e3e3e6,#2a2a2e);--c:#0060df;--ok:light-dark(#137a3a,#2fd17a);--bad:light-dark(#c8102e,#ff5c6c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip}
-.top{position:sticky;top:0;z-index:5;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
-.top div{max-width:720px;margin:auto;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top b{font-size:17px;font-weight:600}
-main{max-width:720px;margin:auto;padding:0 20px 56px}
-.hero{padding:44px 0 22px}
-h1{margin:0;font-size:clamp(40px,9vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.035em}
-.hero p{margin:10px 0 0;color:var(--mut);font-size:19px;max-width:30em}
-button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;color:var(--ink);background:none}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px}
-.seg button{min-height:34px;padding:4px 14px;border-radius:8px;font-size:14px;font-weight:500}
-.seg button.on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.15)}
-.sets{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px;margin:0 -20px;padding-inline:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:760px;margin:auto;padding:0 18px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.logo{font:800 20px/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.logo i{font-style:normal;color:var(--c)}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.seg{display:flex;gap:2px;background:var(--soft);border-radius:999px;padding:3px}
+.seg button{min-height:36px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.sets{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 18px 16px;margin:0 -18px}
 .sets::-webkit-scrollbar{display:none}
-.sets button{flex:none;min-height:36px;padding:6px 16px;border-radius:980px;background:var(--card);font-size:15px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
-.sets button.on{background:var(--ink);color:var(--bg);box-shadow:none}
-.bar{height:4px;background:var(--fill);border-radius:4px;overflow:hidden;margin:6px 0 8px}
-.bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1)}
-.info{font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.card{background:var(--card);border-radius:22px;padding:40px 28px;margin:14px 0;box-shadow:0 2px 14px rgba(0,0,0,.06);text-align:center;min-height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;cursor:default}
-#flip{cursor:pointer}
-.w{font-size:clamp(38px,9vw,60px);font-weight:700;line-height:1.05;letter-spacing:-.035em;overflow-wrap:anywhere}
-.pos{color:var(--mut);font-size:15px}
-.tr{font-size:22px;font-weight:600;line-height:1.3;max-width:26em}
-.tag{font-size:12px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);padding:3px 10px;border-radius:980px;letter-spacing:0}
-.hint{background:var(--bg);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--ink);text-align:start;max-width:30em}
-.hint span{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:2px;letter-spacing:0}
-.row{display:flex;gap:12px;width:100%}.row button{flex:1}
-.btn{min-height:50px;border-radius:980px;font-size:17px;font-weight:500;background:var(--fill);padding:10px 20px}
-.big{background:var(--acc);color:#fff}
-.link{color:var(--acc);font-size:15px;min-height:36px}
-.opts{display:grid;gap:10px;width:100%;margin-top:8px}
-.opts button{text-align:start;background:var(--bg);border-radius:14px;min-height:52px;padding:12px 16px;font-size:16px;transition:background .2s}
+.sets button{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 10px;border-radius:999px;font-size:15px;font-weight:600;background:var(--soft)}
+.sets button b{width:14px;height:14px;border-radius:50%;background:var(--k)}
+.sets button.on{background:var(--k);color:#fff}.sets button.on b{background:#fff}
+.stage{background:var(--c);color:#fff;border-radius:28px;padding:22px 24px 26px;min-height:min(34vh,250px);display:flex;flex-direction:column;transition:background .35s}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;opacity:.85}
+.prog{height:3px;background:rgba(255,255,255,.28);border-radius:3px;margin:10px 0 0;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;transition:width .4s}
+.word{margin:auto 0 0;padding-top:28px;font:800 clamp(46px,13vw,96px)/.95 "Inter Tight",sans-serif;letter-spacing:-.045em;overflow-wrap:anywhere}
+.word.tr{font-size:clamp(28px,7vw,44px);line-height:1.1;letter-spacing:-.03em}
+.pos{margin-top:10px;font-size:15px;font-weight:600;opacity:.85}
+.pos span{border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:1px 9px;margin-left:6px}
+h2{font:600 13px/1 Inter,sans-serif;color:var(--mut);margin:28px 0 12px;letter-spacing:.01em}
+.ex{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ex li{display:grid;grid-template-columns:28px minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.45}
+.ex li:last-child{border:0}
+.ex li span{color:var(--mut);font-weight:600;font-size:15px;padding-top:2px}
+.ex mark{background:none;color:inherit;font-weight:600;box-shadow:inset 0 -.42em 0 color-mix(in srgb,var(--c) 28%,transparent)}
+.opts{display:grid;gap:8px}
+.opts button{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;text-align:start;min-height:56px;padding:12px 16px;border-radius:16px;background:var(--soft);font-size:17px;font-weight:500;transition:background .2s,transform .1s}
+.opts button:active{transform:scale(.99)}
+.opts button span{color:var(--mut);font-weight:600}
 .opts button.ok{background:var(--ok);color:#fff}.opts button.bad{background:var(--bad);color:#fff}
-.fb{font-weight:600;min-height:24px;font-size:16px}
-input{font:inherit;font-size:17px;width:100%;padding:12px 16px;border-radius:12px;border:0;background:var(--fill);color:var(--ink);margin-bottom:14px}
-.list{background:var(--card);border-radius:18px;overflow:hidden}
-.li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
-.li:last-child{border:0}.li b{font-weight:600}
-.mk{font-size:13px;color:var(--mut);margin-top:2px}
-.tip{font-size:13px;color:var(--mut);margin-top:22px;text-align:center}
-@media(max-width:560px){.li{grid-template-columns:1fr;gap:2px}.card{padding:32px 20px}}
+.opts button.ok span,.opts button.bad span{color:#fff}
+.opts button.dim{opacity:.45}
+.ans{margin-top:18px;padding:18px 20px;border-radius:20px;background:var(--soft)}
+.ans .v{font-weight:700;font-size:15px;margin-bottom:4px}
+.ans .t{font:600 22px/1.3 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.ans .h{margin-top:10px;font-size:15px;color:var(--mut)}
+.ans .h b{color:var(--ink);font-weight:600}
+.go{display:block;width:100%;margin-top:14px;min-height:54px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:17px}
+.skip{display:block;margin:10px auto 0;min-height:40px;color:var(--mut);font-size:15px;font-weight:500}
+.dir{margin-left:auto;color:#fff;font-size:14px;font-weight:600;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:2px 12px;min-height:32px}
+input{font:inherit;font-size:17px;width:100%;padding:13px 18px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);margin-bottom:8px}
+.li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.li b{font:700 18px/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.mk{font-size:13px;color:var(--mut);margin-top:3px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-left:6px;vertical-align:middle}
+.done{text-align:center}
+footer{color:var(--mut);font-size:13px;padding:36px 0 40px}
+@media(max-width:560px){.li{grid-template-columns:1fr;gap:2px}.stage{border-radius:24px;padding:18px 20px 22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="top"><div><b>Kelime</b><nav class="seg" id="modes"><button data-m="learn" class="on">Öğren</button><button data-m="quiz">Test</button><button data-m="list">Liste</button></nav></div></div>
-<main>
-<section class="hero"><h1>100 kelime.<br>Tek gece.</h1><p>Önce kartlarla öğren, sonra testle sına. Bilemediklerin sen bilene kadar geri gelir.</p></section>
+<header><div class="wrap"><div class="logo">kelime<i>.</i></div><nav class="seg" id="modes"><button data-m="learn" class="on">Öğren</button><button data-m="quiz">Test</button><button data-m="list">Liste</button></nav></div></header>
+<main class="wrap">
 <div class="sets" id="sets"></div>
 <div id="view"></div>
-<p class="tip">Boşluk: anlamı göster · ← → bilemedim / bildim · 1–4: şık seç · Enter: sonraki. İlerlemen bu tarayıcıda saklanır.</p>
 </main>
+<footer class="wrap">Klavye: 1–4 şık seçer, Enter devam eder. İlerlemen bu tarayıcıda saklanır.</footer>
 <script>
 {
 const RAW=`abstain|v|1. çekimser olmak, kararsız kalmak 2. kaçınmak, uzak durmak|ab = uzak: oylamadan uzak durmak → çekimser kalmak
@@ -167,50 +175,155 @@ vibrate|v|titre(t)mek|
 violence|n|1. doğal olayın yıkıcı gücü 2. şiddet, zorbalık, vahşet|
 vulnerable|adj|saldırıya açık, hassas, zayıf|Latince vulnus = yara → yaralanabilir, savunmasız
 withhold|v|saklamak, vermemek, alıkoymak|with + HOLD: elinde tutup vermemek`;
+const EXR=`abstain|Three members *abstained* from the vote.|Doctors told him to *abstain* from alcohol.|I chose to *abstain* rather than vote against my friend.
+advocate|She is a strong *advocate* of free education.|His lawyer will *advocate* for him in court.|Many doctors *advocate* walking every day.
+alarming|The ice is melting at an *alarming* rate.|There was an *alarming* noise from the engine.|The news about the virus was *alarming*.
+allow|My parents don't *allow* me to stay out late.|Phones are not *allowed* in the exam room.|Please *allow* me to explain.
+ancestor|My *ancestors* came from a small village.|Humans and apes share a common *ancestor*.|He respects the traditions of his *ancestors*.
+application|I sent my job *application* yesterday.|Fill in the *application* form carefully.|The *application* of this theory is difficult in real life.
+appoint|She was *appointed* as the new manager.|The president *appointed* a new minister.|Let's *appoint* a time for the meeting.
+attribute|Patience is an important *attribute* of a teacher.|He *attributes* his success to hard work.|The poem is *attributed* to a famous poet.
+awaken|The noise *awakened* the baby.|The trip *awakened* her interest in history.|He *awakened* early on Sunday.
+ban|The city has a *ban* on smoking in parks.|They *banned* plastic bags last year.|He was *banned* from driving for a year.
+bearable|The pain was *bearable* after the medicine.|Friends make hard times *bearable*.|The heat was hardly *bearable* in July.
+blow|*Blow* out the candles on your cake!|A strong wind *blew* the roof away.|He received a *blow* to the head.
+brutal|It was a *brutal* attack on innocent people.|The dictator was known for his *brutal* rule.|Her criticism was honest but *brutal*.
+captivity|The bird was born in *captivity*.|He spent five years in *captivity* during the war.|Animals in *captivity* often feel stressed.
+caring|She is a kind and *caring* nurse.|He grew up in a *caring* family.|Thank you for being so *caring*.
+cease|The factory *ceased* production in 2010.|The rain finally *ceased* at night.|You never *cease* to surprise me.
+challenge|Learning 100 words in a day is a real *challenge*.|He *challenged* the referee's decision.|She accepted the *challenge* to a chess match.
+clarify|Could you *clarify* what you mean?|The teacher *clarified* the rules of the exam.|Let me *clarify* one point.
+colleague|I had lunch with my *colleagues* from work.|My *colleague* helped me with the report.|She is liked by all her *colleagues*.
+commence|The ceremony will *commence* at 10 a.m.|Work on the bridge *commenced* last month.|Please *commence* writing now.
+commercial|The TV show stopped for a *commercial*.|The city is a big *commercial* centre.|The film was a *commercial* success.
+concurrently|The two films were shown *concurrently*.|He studies and works *concurrently*.|Both events happened *concurrently*.
+contemporary|I like *contemporary* art more than classical art.|She is a *contemporary* writer living in Istanbul.|The museum has a *contemporary* design.
+content|The *content* of the box was a surprise.|Check the table of *contents* first.|The website has a lot of useful *content*.
+contest|She won a singing *contest*.|He *contested* the result of the election.|Ten teams will *contest* the final.
+coward|Only a *coward* would run away and leave his friends.|Don't be a *coward*, tell her the truth.|He was called a *coward* for not fighting.
+crucially|*Crucially*, the medicine must be taken on time.|Sleep is *crucially* important for memory.|*Crucially*, nobody saw the thief's face.
+defect|The car was returned because of a *defect* in the brakes.|The soldier *defected* to the enemy side.|The phone has a small *defect* on the screen.
+delightfully|The room was *delightfully* warm.|She sang *delightfully* at the party.|The weather was *delightfully* sunny.
+detest|I *detest* waking up early.|She *detests* people who lie.|Cats *detest* water.
+diagnose|The doctor *diagnosed* him with flu.|It is hard to *diagnose* this illness early.|The mechanic *diagnosed* the problem quickly.
+discount|Students get a 20% *discount*.|The shop *discounted* all winter clothes.|Don't *discount* her opinion just because she is young.
+disgusting|The food smelled *disgusting*.|Cheating is a *disgusting* habit.|The toilet was absolutely *disgusting*.
+dissolve|Sugar *dissolves* in hot water.|The parliament was *dissolved*.|Her anger slowly *dissolved*.
+diverse|Istanbul has a *diverse* population.|The class has students from *diverse* backgrounds.|The menu offers a *diverse* range of dishes.
+dramatically|Prices have risen *dramatically* this year.|His life changed *dramatically* after the accident.|Temperatures fell *dramatically* at night.
+effective|This medicine is very *effective* against headaches.|Exercise is an *effective* way to reduce stress.|The new law is *effective* from Monday.
+embarrass|Please don't *embarrass* me in front of my friends.|She was *embarrassed* when she fell.|His question *embarrassed* the teacher.
+emission|Cars are a major source of carbon *emissions*.|The factory must reduce its *emissions*.|*Emission* of gases harms the air.
+entrance|We met at the main *entrance*.|The *entrance* fee is 50 lira.|The audience was *entranced* by her voice.
+exceptional|She is an *exceptional* student.|The food was *exceptional* tonight.|Late homework is accepted only in *exceptional* cases.
+exclusive|This is an *exclusive* club for members only.|The magazine has an *exclusive* interview with the star.|The hotel offers *exclusive* services to VIP guests.
+exhibit|The museum has a new *exhibit* on Egypt.|She *exhibited* her paintings in Paris.|He *exhibited* signs of stress.
+extraordinary|She has an *extraordinary* talent for music.|It was an *extraordinary* experience.|He showed *extraordinary* courage.
+fatigue|After the marathon, he suffered from *fatigue*.|Lack of sleep causes *fatigue*.|*Fatigue* made her mistakes more frequent.
+fortress|The old *fortress* stands on a hill.|Soldiers defended the *fortress* for months.|Rumeli *Fortress* is in Istanbul.
+frank|To be *frank*, I didn't like the film.|She gave me a *frank* answer.|Let's have a *frank* discussion about it.
+freeze|Water *freezes* at zero degrees.|I'm *freezing* — close the window!|The lake *froze* in January.
+fundamental|Reading is a *fundamental* skill.|There is a *fundamental* difference between them.|Freedom of speech is a *fundamental* right.
+glamorous|She lives a *glamorous* life in Paris.|Hollywood looks *glamorous* from outside.|The actress wore a *glamorous* dress.
+grip|Keep a firm *grip* on the rope.|She *gripped* my hand in fear.|The film *gripped* the audience from start to end.
+hesitantly|He answered the question *hesitantly*.|She *hesitantly* opened the door.|The child stepped *hesitantly* into the water.
+hijack|Terrorists *hijacked* the plane.|The *hijack* lasted ten hours.|Someone *hijacked* my social media account.
+idle|The machines stood *idle* during the strike.|Don't sit *idle* — help me!|He *idled* away the whole afternoon.
+implore|She *implored* him to stay.|I *implore* you to listen to me.|The child *implored* his mother for a toy.
+incidentally|*Incidentally*, have you seen my keys?|I found the book *incidentally* while cleaning.|*Incidentally*, the meeting is cancelled.
+inflexible|My boss is very *inflexible* about working hours.|The rules are too *inflexible*.|This plastic is hard and *inflexible*.
+inhabitant|The city has two million *inhabitants*.|The island's *inhabitants* live by fishing.|The first *inhabitants* of the area were farmers.
+intend|I *intend* to finish this today.|She didn't *intend* to hurt you.|What do you *intend* to do after school?
+interpret|She *interpreted* for the Turkish president.|How do you *interpret* this poem?|He *interpreted* her silence as a yes.
+investigate|The police are *investigating* the crime.|Scientists *investigated* the cause of the disease.|We need to *investigate* this problem.
+knot|Tie a *knot* in the rope.|She wore her hair in a *knot*.|My stomach was in *knots* before the exam.
+legible|Your handwriting is barely *legible*.|Please write in *legible* letters.|The old sign was no longer *legible*.
+load|The truck carried a heavy *load*.|I have a huge work *load* this week.|Talking to you took a *load* off my mind.
+massive|A *massive* earthquake hit the city.|They live in a *massive* house.|The film was a *massive* success.
+measure|The government took *measures* against inflation.|A metre is a *measure* of length.|Money is not the only *measure* of success.
+merchandise|The shop sells football *merchandise*.|All *merchandise* is 30% off.|They *merchandise* their products online.
+mercy|The prisoner begged for *mercy*.|The king showed no *mercy* to his enemies.|They were at the *mercy* of the storm.
+necessity|Water is a basic *necessity*.|A car is a *necessity* in this village.|There is no *necessity* to hurry.
+network|The city has a good railway *network*.|Social *networks* connect people all over the world.|The computer *network* was down all day.
+occupation|Please write your name and *occupation*.|Gardening is her favourite *occupation*.|The *occupation* of the city lasted three years.
+optimum|The *optimum* temperature for this plant is 20°C.|We want the *optimum* result.|Eight hours is the *optimum* amount of sleep.
+option|You have two *options*: stay or leave.|Taking the bus is the cheapest *option*.|There was no other *option*.
+peculiar|There is a *peculiar* smell in the kitchen.|He has some *peculiar* habits.|This custom is *peculiar* to this region.
+periodically|The machines are checked *periodically*.|She *periodically* visits her grandmother.|Change your password *periodically*.
+persevere|If you *persevere*, you will succeed.|She *persevered* despite many problems.|You must *persevere* with your studies.
+preserve|We must *preserve* the forests.|Salt is used to *preserve* fish.|The old town is well *preserved*.
+proceed|Please *proceed* to gate 5.|After a short break, the meeting *proceeded*.|How should we *proceed* now?
+proportion|A large *proportion* of students passed.|The *proportion* of girls to boys is 3:2.|Her head is small in *proportion* to her body.
+racial|*Racial* discrimination is against the law.|The country has a history of *racial* conflict.|We should fight *racial* prejudice.
+recede|The flood waters slowly *receded*.|His hairline started to *recede* at 30.|The sound of the car *receded* into the distance.
+recurrence|Doctors want to prevent a *recurrence* of the illness.|The *recurrence* of the problem worried us.|There was a *recurrence* of the pain at night.
+repetitive|Factory work can be very *repetitive*.|The song is too *repetitive*.|*Repetitive* exercises help you learn.
+respiration|Fish use gills for *respiration*.|The doctor checked her *respiration*.|Plants take in oxygen during *respiration*.
+ripe|These bananas are not *ripe* yet.|She lived to the *ripe* old age of 95.|Pick the tomatoes when they are *ripe*.
+scope|That question is beyond the *scope* of this lesson.|The *scope* of the project is very wide.|There is *scope* for improvement in your work.
+sentimentally|She keeps the old letter *sentimentally*.|He talked *sentimentally* about his childhood.|The song is *sentimentally* important to me.
+slaughter|The *slaughter* of innocent people shocked the world.|Animals are *slaughtered* for meat.|The army *slaughtered* the villagers.
+spot|There is a *spot* of ink on your shirt.|This is a nice *spot* for a picnic.|I *spotted* my friend in the crowd.
+stimulate|Coffee *stimulates* the brain.|The government wants to *stimulate* the economy.|Good teachers *stimulate* students' curiosity.
+suffer|He *suffers* from headaches.|Many people *suffered* during the war.|Your grades will *suffer* if you don't study.
+suspect|The police arrested the *suspect*.|I *suspect* he is lying.|She is the main *suspect* in the case.
+tenderly|The mother held her baby *tenderly*.|He kissed her *tenderly*.|She *tenderly* touched the injured dog.
+treat|The doctor *treated* his broken arm.|Don't *treat* me like a child.|This illness is easy to *treat*.
+truly|I am *truly* sorry.|She was *truly* happy that day.|It was a *truly* amazing film.
+unrest|There was political *unrest* in the capital.|Rising prices caused social *unrest*.|The *unrest* lasted for weeks.
+vibrate|My phone *vibrated* in my pocket.|The windows *vibrated* during the earthquake.|The guitar strings *vibrate* to make sound.
+violence|There is too much *violence* on TV.|The storm hit with great *violence*.|Domestic *violence* is a serious crime.
+vulnerable|Old people are *vulnerable* to the flu.|The city was *vulnerable* to attack.|She felt *vulnerable* and alone.
+withhold|The company *withheld* his salary.|He *withheld* important information from the police.|She *withheld* her name from reporters.
+`;
+const EX={};EXR.trim().split('\n').forEach(l=>{const[w,...s]=l.split('|');EX[w]=s});
 const HARD="abstain advocate bearable concurrently contemporary contest crucially defect detest diverse exclusive extraordinary fatigue frank fundamental hesitantly idle implore incidentally interpret merchandise occupation persevere preserve recede recurrence respiration sentimentally stimulate vulnerable withhold".split(' ');
 const W=RAW.split('\n').map((l,i)=>{const[w,p,t,h]=l.split('|');return{w,p,t,h,hard:HARD.includes(w),g:Math.floor(i/10)}});
+const COL=['#0060df','#d1004b','#00798c','#c24e00','#4b47d6','#18803c','#8a3cc4','#c0261c','#006c9c','#7a5536'];
 const KEY='kelime100';
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const mark=(w,ok)=>{const s=S[w]||(S[w]={o:0,b:0,l:1});ok?s.o++:s.b++;s.l=ok?1:0;save()};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const SETS=[['all','Tümü (100)'],['hard','Zorlar (31)'],['wrong','Yanlışlarım'],...Array.from({length:10},(_,i)=>['g'+i,`${i*10+1}–${i*10+10}`])];
+const wrong=()=>W.filter(x=>S[x.w]&&S[x.w].l===0);
+const SETS=()=>[['all','Tümü',100,'#111'],['hard','Zorlar',31,'#111'],['wrong','Yanlışlarım',wrong().length,'#c0261c'],...COL.map((k,i)=>['g'+i,`${i*10+1}–${i*10+10}`,0,k])];
 let mode='learn',set='g0',dir='en',st=null;
-const pick=()=>set==='all'?W:set==='hard'?W.filter(x=>x.hard):set==='wrong'?W.filter(x=>S[x.w]&&S[x.w].l===0):W.filter(x=>x.g===+set.slice(1));
+const pick=()=>set==='all'?W:set==='hard'?W.filter(x=>x.hard):set==='wrong'?wrong():W.filter(x=>x.g===+set.slice(1));
+const col=c=>set.startsWith('g')?COL[+set.slice(1)]:set==='wrong'?'#c0261c':set==='hard'?'#1d1d1f':COL[c.g];
 const $=id=>document.getElementById(id),view=$('view');
-function drawSets(){const n=W.filter(x=>S[x.w]&&S[x.w].l===0).length;
-$('sets').innerHTML=SETS.map(([k,l])=>`<button data-s="${k}" class="${k===set?'on':''}">${k==='wrong'?l+' ('+n+')':l}</button>`).join('')}
-function start(){drawSets();const L=pick();
+function drawSets(){$('sets').innerHTML=SETS().map(([k,l,n,c])=>`<button data-s="${k}" style="--k:${c}" class="${k===set?'on':''}"><b></b>${l}${k==='wrong'?' '+n:''}</button>`).join('')}
+function start(){drawSets();const L=pick();document.documentElement.style.setProperty('--c',set.startsWith('g')?COL[+set.slice(1)]:'#0060df');
 if(mode==='list')return list();
-if(!L.length){view.innerHTML='<div class="card"><div class="tr">Bu listede kelime yok.</div><div class="pos">Yanlış yaptığın kelimeler burada toplanır.</div></div>';return}
-st={q:shuf(L),n:L.length,done:0,first:0,seen:new Set(),show:false,ans:null};mode==='learn'?learn():quiz()}
-function head(){const p=Math.round(st.done/st.n*100);return`<div class="bar"><i style="width:${p}%"></i></div><div class="info"><span>${st.done} / ${st.n} tamam</span><span>${mode==='quiz'?'İlk denemede doğru: '+st.first:'Kalan kart: '+st.q.length}</span></div>`}
-function finish(){view.innerHTML=head()+`<div class="card"><div class="w">Bitti.</div><div class="tr">${mode==='quiz'?`İlk denemede ${st.first} / ${st.n} doğru`:'Bütün kartları bildin.'}</div><div class="pos">${mode==='learn'?'Şimdi aynı grubu Test ile sına.':'Yanlışların "Yanlışlarım" listesinde.'}</div><div class="row"><button class="btn" id="again">Tekrar</button>${mode==='learn'?'<button class="btn big" id="toq">Teste geç</button>':''}</div></div>`}
-function learn(){const c=st.q[0];if(!c)return finish();
-view.innerHTML=head()+`<div class="card" id="flip">${c.hard?'<span class="tag">Zor</span>':''}<div class="w">${esc(c.w)}</div><div class="pos">${c.p}</div>${st.show?`<div class="tr">${esc(c.t)}</div>${c.h?`<div class="hint"><span>İpucu</span>${esc(c.h)}</div>`:''}`:'<div class="pos">Anlamını aklından söyle, sonra dokun.</div>'}</div>`+
-(st.show?'<div class="row"><button class="btn" id="no">Bilemedim</button><button class="btn big" id="yes">Bildim</button></div>':'<div class="row"><button class="btn big" id="show">Anlamı göster</button></div>')}
-function lAns(ok){const c=st.q.shift();mark(c.w,ok);if(ok)st.done++;else st.q.splice(Math.min(3,st.q.length),0,c);st.show=false;learn();drawSets()}
-function quiz(){const c=st.q[0];if(!c)return finish();
-if(!st.opts){const o=shuf(W.filter(x=>x!==c)).slice(0,3);st.opts=shuf([c,...o])}
-const en=dir==='en',a=st.ans;
-view.innerHTML=head()+`<div class="card"><button class="link" id="dir">${en?'İngilizce → Türkçe':'Türkçe → İngilizce'} · değiştir</button><div class="${en?'w':'tr'}">${esc(en?c.w:c.t)}</div>${en?`<div class="pos">${c.p}</div>`:''}<div class="opts">${st.opts.map((x,i)=>`<button data-o="${i}" class="${a==null?'':x===c?'ok':i===a?'bad':''}">${i+1}. ${esc(en?x.t:x.w)}</button>`).join('')}</div><div class="fb">${a==null?'':st.opts[a]===c?'Doğru!':'Doğrusu: '+esc(c.w)+' = '+esc(c.t)}</div>${a!=null&&st.opts[a]!==c&&c.h?`<div class="hint"><span>İpucu</span>${esc(c.h)}</div>`:''}${a!=null?'<div class="row"><button class="btn big" id="next">Sonraki</button></div>':''}</div>`}
-function qAns(i){if(st.ans!=null)return;const c=st.q[0],ok=st.opts[i]===c;st.ans=i;
+if(!L.length){view.innerHTML='<div class="stage"><div class="word tr">Burada kelime yok.</div><div class="pos">Yanlış yaptığın kelimeler bu listede toplanır.</div></div>';return}
+st={q:shuf(L),n:L.length,done:0,first:0,seen:new Set(),ans:null,opts:null};mode==='learn'?learn():quiz()}
+function stage(c,big,extra=''){document.documentElement.style.setProperty('--c',col(c));const p=Math.round(st.done/st.n*100);
+return`<section class="stage"><div class="meta"><span>${st.done} / ${st.n}</span>${extra}</div><div class="prog"><i style="width:${p}%"></i></div>${big}</section>`}
+function finish(){view.innerHTML=`<section class="stage"><div class="meta"><span>${st.n} / ${st.n}</span></div><div class="prog"><i style="width:100%"></i></div><div class="word">Bitti.</div><div class="pos">${mode==='quiz'?`İlk denemede ${st.first} / ${st.n} doğru`:`${st.first} kelimeyi ilk tahminde bildin`}</div></section><button class="go" id="${mode==='learn'?'toq':'again'}">${mode==='learn'?'Bu grubu test et':'Tekrar çöz'}</button>${mode==='learn'?'<button class="skip" id="again">Grubu tekrar öğren</button>':''}`}
+function optsFor(c,n){if(!st.opts)st.opts=shuf([c,...shuf(W.filter(x=>x!==c)).slice(0,n-1)]);return st.opts}
+function optHtml(c,en){const a=st.ans;return`<div class="opts">${st.opts.map((x,i)=>`<button data-o="${i}" class="${a==null?'':x===c?'ok':i===a?'bad':'dim'}"><span>${i+1}</span>${esc(en?x.t:x.w)}</button>`).join('')}</div>`}
+function ansHtml(c){return`<div class="ans"><div class="v" style="color:${st.opts[st.ans]===c?'var(--ok)':'var(--bad)'}">${st.ans==null?'Anlamı':st.opts[st.ans]===c?'Doğru':'Doğrusu'}</div><div class="t">${esc(c.w)} — ${esc(c.t)}</div>${c.h?`<div class="h"><b>Aklında tut:</b> ${esc(c.h)}</div>`:''}</div><button class="go" id="next">Devam</button>`}
+function learn(){const c=st.q[0];if(!c)return finish();optsFor(c,3);
+const ex=(EX[c.w]||[]).map((s,i)=>`<li><span>${i+1}</span><div>${esc(s).replace(/\*(.+?)\*/g,'<mark>$1</mark>')}</div></li>`).join('');
+view.innerHTML=stage(c,`<div class="word">${esc(c.w)}</div><div class="pos">${c.p}${c.hard?'<span>zor</span>':''}</div>`,`<span>${c.hard?'':''}</span>`)+
+`<h2>Cümlelerde nasıl kullanılıyor?</h2><ul class="ex">${ex}</ul><h2>Sence ne demek?</h2>${optHtml(c,1)}`+(st.ans!=null||st.reveal?ansHtml(c):'<button class="skip" id="reveal">Bilmiyorum, göster</button>')}
+function quiz(){const c=st.q[0];if(!c)return finish();optsFor(c,4);const en=dir==='en';
+view.innerHTML=stage(c,`<div class="word${en?'':' tr'}">${esc(en?c.w:c.t)}</div>${en?`<div class="pos">${c.p}</div>`:''}`,`<button class="dir" id="dir">${en?'EN → TR':'TR → EN'}</button>`)+`<h2>${en?'Türkçesi hangisi?':'İngilizcesi hangisi?'}</h2>${optHtml(c,en)}`+(st.ans!=null?ansHtml(c):'')}
+function choose(i){if(st.ans!=null||st.reveal)return;const c=st.q[0],ok=st.opts[i]===c;st.ans=i;
 if(!st.seen.has(c.w)){st.seen.add(c.w);mark(c.w,ok);if(ok)st.first++}else if(ok)mark(c.w,1);
-quiz();drawSets();if(ok)setTimeout(()=>st&&st.ans===i&&st.q[0]===c&&qNext(),700)}
-function qNext(){const c=st.q.shift(),ok=st.opts[st.ans]===c;if(ok)st.done++;else st.q.push(c);st.ans=null;st.opts=null;quiz()}
-function list(){const L=pick();view.innerHTML=`<input id="q" placeholder="Ara"><div class="list" id="tb"></div>`;
-const draw=f=>$('tb').innerHTML=L.filter(x=>!f||(x.w+' '+x.t).toLowerCase().includes(f)).map(x=>{const s=S[x.w];return`<div class="li"><div><b>${esc(x.w)}</b> ${x.hard?'<span class="tag">Zor</span>':''}<div class="mk">${x.p}${s?` · ${s.o} doğru, ${s.b} yanlış`:''}</div></div><div>${esc(x.t)}${x.h?`<div class="mk">${esc(x.h)}</div>`:''}</div></div>`}).join('');
+mode==='learn'?learn():quiz();drawSets();if(ok&&mode==='quiz')setTimeout(()=>st&&st.ans===i&&st.q[0]===c&&next(),700)}
+function next(){const c=st.q.shift(),ok=!st.reveal&&st.opts[st.ans]===c;if(ok)st.done++;else st.q.splice(mode==='learn'?Math.min(3,st.q.length):st.q.length,0,c);st.ans=null;st.opts=null;st.reveal=false;mode==='learn'?learn():quiz();scrollTo({top:0})}
+function list(){const L=pick();view.innerHTML=`<input id="q" placeholder="Ara"><div id="tb"></div>`;
+const draw=f=>$('tb').innerHTML=L.filter(x=>!f||(x.w+' '+x.t).toLowerCase().includes(f)).map(x=>{const s=S[x.w];return`<div class="li"><div><b>${esc(x.w)}</b>${x.hard?'<i class="dot" style="background:'+COL[x.g]+'"></i>':''}<div class="mk">${x.p}${s?` · ${s.o} doğru, ${s.b} yanlış`:''}</div></div><div>${esc(x.t)}${x.h?`<div class="mk">${esc(x.h)}</div>`:''}</div></div>`}).join('');
 draw('');$('q').addEventListener('input',e=>draw(e.target.value.toLowerCase().trim()))}
-$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b));start()});
+const setMode=m=>{mode=m;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));start()};
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
 $('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set=b.dataset.s;start()});
-view.addEventListener('click',e=>{const b=e.target.closest('button,#flip');if(!b)return;const id=b.id;
-if(id==='show'||(id==='flip'&&!st.show)){st.show=true;learn()}else if(id==='yes')lAns(1);else if(id==='no')lAns(0);
-else if(b.dataset.o)qAns(+b.dataset.o);else if(id==='next')qNext();else if(id==='dir'){dir=dir==='en'?'tr':'en';quiz()}
-else if(id==='again')start();else if(id==='toq'){mode='quiz';document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.m==='quiz'));start()}});
-addEventListener('keydown',e=>{if(!st||mode==='list'||e.target.tagName==='INPUT')return;
-if(mode==='learn'&&st.q[0]){if(e.key===' '&&!st.show){e.preventDefault();st.show=true;learn()}else if(st.show&&e.key==='ArrowRight')lAns(1);else if(st.show&&e.key==='ArrowLeft')lAns(0)}
-if(mode==='quiz'&&st.q[0]){if(/^[1-4]$/.test(e.key))qAns(+e.key-1);else if(e.key==='Enter'&&st.ans!=null){e.preventDefault();qNext()}}});
+view.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id;
+if(b.dataset.o)choose(+b.dataset.o);else if(id==='next')next();else if(id==='reveal'){const c=st.q[0];st.reveal=true;if(!st.seen.has(c.w)){st.seen.add(c.w);mark(c.w,0)}learn();drawSets()}
+else if(id==='dir'){dir=dir==='en'?'tr':'en';st.opts=null;quiz()}else if(id==='again')start();else if(id==='toq')setMode('quiz')});
+addEventListener('keydown',e=>{if(!st||mode==='list'||e.target.tagName==='INPUT'||!st.q[0])return;
+if(/^[1-4]$/.test(e.key)&&+e.key<=st.opts.length)choose(+e.key-1);else if(e.key==='Enter'&&(st.ans!=null||st.reveal)){e.preventDefault();next()}});
 start();
 }
 </script>
