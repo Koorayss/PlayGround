@@ -67,12 +67,12 @@ footer{color:var(--mut);font-size:13px;padding:36px 0 40px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="logo">kelime<i>.</i></div><nav class="seg" id="modes"><button data-m="learn" class="on">Öğren</button><button data-m="quiz">Test</button><button data-m="list">Liste</button></nav></div></header>
+<header><div class="wrap"><div class="logo">kelime<i>.</i></div><nav class="seg" id="modes"><button data-m="study" class="on">Çalış</button><button data-m="wrong">Yanlışlar</button><button data-m="list">Liste</button></nav></div></header>
 <main class="wrap">
 <div class="sets" id="sets"></div>
 <div id="view"></div>
 </main>
-<footer class="wrap">Klavye: 1–4 şık seçer, Enter devam eder. İlerlemen bu tarayıcıda saklanır.</footer>
+<footer class="wrap">Her grup iki tur: önce cümlelerle, sonra cümlesiz. Kaçırdıkların doğru bilene kadar tekrar gelir, eski yanlışların sonraki gruplara karışır. İlerlemen bu tarayıcıda saklanır, kaldığın yerden devam edersin. Klavye: 1–4 şık, Enter devam.</footer>
 <script>
 {
 const RAW=`abstain|v|1. çekimser olmak, kararsız kalmak 2. kaçınmak, uzak durmak|ab = uzak: oylamadan uzak durmak → çekimser kalmak
@@ -280,51 +280,68 @@ const EX={};EXR.trim().split('\n').forEach(l=>{const[w,...s]=l.split('|');EX[w]=
 const HARD="abstain advocate bearable concurrently contemporary contest crucially defect detest diverse exclusive extraordinary fatigue frank fundamental hesitantly idle implore incidentally interpret merchandise occupation persevere preserve recede recurrence respiration sentimentally stimulate vulnerable withhold".split(' ');
 const W=RAW.split('\n').map((l,i)=>{const[w,p,t,h]=l.split('|');return{w,p,t,h,hard:HARD.includes(w),g:Math.floor(i/10)}});
 const COL=['#0060df','#d1004b','#00798c','#c24e00','#4b47d6','#18803c','#8a3cc4','#c0261c','#006c9c','#7a5536'];
-const KEY='kelime100';
-let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const KEY='kelime100',PK='kelime100p';
+let S={},P={g:0,stage:'learn',done:[],miss:[]};
+try{S=JSON.parse(localStorage.getItem(KEY))||{};P=Object.assign(P,JSON.parse(localStorage.getItem(PK))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
 const mark=(w,ok)=>{const s=S[w]||(S[w]={o:0,b:0,l:1});ok?s.o++:s.b++;s.l=ok?1:0;save()};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const wrong=()=>W.filter(x=>S[x.w]&&S[x.w].l===0);
-const SETS=()=>[['all','Tümü',100,'#111'],['hard','Zorlar',31,'#111'],['wrong','Yanlışlarım',wrong().length,'#c0261c'],...COL.map((k,i)=>['g'+i,`${i*10+1}–${i*10+10}`,0,k])];
-let mode='learn',set='g0',dir='en',st=null;
-const pick=()=>set==='all'?W:set==='hard'?W.filter(x=>x.hard):set==='wrong'?wrong():W.filter(x=>x.g===+set.slice(1));
-const col=c=>set.startsWith('g')?COL[+set.slice(1)]:set==='wrong'?'#c0261c':set==='hard'?'#1d1d1f':COL[c.g];
-const $=id=>document.getElementById(id),view=$('view');
-function drawSets(){$('sets').innerHTML=SETS().map(([k,l,n,c])=>`<button data-s="${k}" style="--k:${c}" class="${k===set?'on':''}"><b></b>${l}${k==='wrong'?' '+n:''}</button>`).join('')}
-function start(){drawSets();const L=pick();document.documentElement.style.setProperty('--c',set.startsWith('g')?COL[+set.slice(1)]:'#0060df');
+const NAME={learn:'1. tur · cümlelerle',test:'2. tur · cümlesiz',fix:'Kaçırdıkların',review:'Yanlışlarım',final:'Son tekrar'};
+const grp=i=>`${i*10+1}–${i*10+10}`;
+let mode='study',st=null,timer=null;
+const $=id=>document.getElementById(id),view=$('view'),root=document.documentElement;
+const paint=c=>root.style.setProperty('--c',c);
+function drawNav(){const n=wrong().length;document.querySelectorAll('#modes button').forEach(b=>{b.classList.toggle('on',b.dataset.m===mode);if(b.dataset.m==='wrong')b.textContent='Yanlışlar'+(n?' '+n:'')});
+$('sets').innerHTML=COL.map((k,i)=>`<button data-s="${i}" style="--k:${k}" class="${mode==='study'&&P.g===i?'on':''}"><b></b>${grp(i)}${P.done.includes(i)?' ✓':''}</button>`).join('')}
+const mk=(L,stage,nopt,ex,re)=>({q:shuf(L),n:L.length,done:0,first:0,stage,nopt,ex,re,miss:[],rem:new Set(),ans:null,opts:null,reveal:false});
+function begin(){clearTimeout(timer);drawNav();
 if(mode==='list')return list();
-if(!L.length){view.innerHTML='<div class="stage"><div class="word tr">Burada kelime yok.</div><div class="pos">Yanlış yaptığın kelimeler bu listede toplanır.</div></div>';return}
-st={q:shuf(L),n:L.length,done:0,first:0,seen:new Set(),ans:null,opts:null};mode==='learn'?learn():quiz()}
-function stage(c,big,extra=''){document.documentElement.style.setProperty('--c',col(c));const p=Math.round(st.done/st.n*100);
-return`<section class="stage"><div class="meta"><span>${st.done} / ${st.n}</span>${extra}</div><div class="prog"><i style="width:${p}%"></i></div>${big}</section>`}
-function finish(){view.innerHTML=`<section class="stage"><div class="meta"><span>${st.n} / ${st.n}</span></div><div class="prog"><i style="width:100%"></i></div><div class="word">Bitti.</div><div class="pos">${mode==='quiz'?`İlk denemede ${st.first} / ${st.n} doğru`:`${st.first} kelimeyi ilk tahminde bildin`}</div></section><button class="go" id="${mode==='learn'?'toq':'again'}">${mode==='learn'?'Bu grubu test et':'Tekrar çöz'}</button>${mode==='learn'?'<button class="skip" id="again">Grubu tekrar öğren</button>':''}`}
-function optsFor(c,n){if(!st.opts)st.opts=shuf([c,...shuf(W.filter(x=>x!==c)).slice(0,n-1)]);return st.opts}
-function optHtml(c,en){const a=st.ans;return`<div class="opts">${st.opts.map((x,i)=>`<button data-o="${i}" class="${a==null?'':x===c?'ok':i===a?'bad':'dim'}"><span>${i+1}</span>${esc(en?x.t:x.w)}</button>`).join('')}</div>`}
-function ansHtml(c){return`<div class="ans"><div class="v" style="color:${st.opts[st.ans]===c?'var(--ok)':'var(--bad)'}">${st.ans==null?'Anlamı':st.opts[st.ans]===c?'Doğru':'Doğrusu'}</div><div class="t">${esc(c.w)} — ${esc(c.t)}</div>${c.h?`<div class="h"><b>Aklında tut:</b> ${esc(c.h)}</div>`:''}</div><button class="go" id="next">Devam</button>`}
-function learn(){const c=st.q[0];if(!c)return finish();optsFor(c,3);
-const ex=(EX[c.w]||[]).map((s,i)=>`<li><span>${i+1}</span><div>${esc(s).replace(/\*(.+?)\*/g,'<mark>$1</mark>')}</div></li>`).join('');
-view.innerHTML=stage(c,`<div class="word">${esc(c.w)}</div><div class="pos">${c.p}${c.hard?'<span>zor</span>':''}</div>`,`<span>${c.hard?'':''}</span>`)+
-`<h2>Cümlelerde nasıl kullanılıyor?</h2><ul class="ex">${ex}</ul><h2>Sence ne demek?</h2>${optHtml(c,1)}`+(st.ans!=null||st.reveal?ansHtml(c):'<button class="skip" id="reveal">Bilmiyorum, göster</button>')}
-function quiz(){const c=st.q[0];if(!c)return finish();optsFor(c,4);const en=dir==='en';
-view.innerHTML=stage(c,`<div class="word${en?'':' tr'}">${esc(en?c.w:c.t)}</div>${en?`<div class="pos">${c.p}</div>`:''}`,`<button class="dir" id="dir">${en?'EN → TR':'TR → EN'}</button>`)+`<h2>${en?'Türkçesi hangisi?':'İngilizcesi hangisi?'}</h2>${optHtml(c,en)}`+(st.ans!=null?ansHtml(c):'')}
+if(mode==='wrong'){const L=wrong();if(!L.length)return screen('#18803c','Yanlış yok.','Yanlış yaptığın her kelime burada toplanır ve sen doğru bilene kadar kalır.','Çalışmaya dön','study',0);st=mk(L,'review',4,false,true);return render()}
+const g=P.g;
+if(g>=10){const L=wrong();if(!L.length)return screen('#111','Hepsi bitti.','100 kelimenin hepsini çalıştın, yanlışın da kalmadı. Yarın quizde başarılar!','Baştan başla','reset',0);st=mk(L,'final',4,false,true);return render()}
+const G=W.filter(x=>x.g===g);
+if(P.stage==='learn')st=mk(G,'learn',3,true,false);
+else if(P.stage==='test'){const R=shuf(wrong().filter(x=>x.g!==g)).slice(0,5);st=mk([...G,...R],'test',4,false,false);R.forEach(x=>st.rem.add(x.w))}
+else{const L=W.filter(x=>P.miss.includes(x.w));if(!L.length)return nextGroup();st=mk(L,'fix',4,false,true)}
+render()}
+function screen(c,t,txt,btn,act,auto){clearTimeout(timer);paint(c);save();drawNav();
+view.innerHTML=`<section class="stage"><div class="word tr" style="font-size:clamp(34px,9vw,56px)">${t}</div><div class="pos" style="font-weight:500;font-size:17px;opacity:.95;max-width:30em">${txt}</div></section><button class="go" id="act" data-a="${act}">${btn}${auto?' <span id="cd">('+auto+')</span>':''}</button>`;
+if(auto){let n=auto;const tick=()=>{n--;const e=$('cd');if(!e)return;if(n<=0)return act_(act);e.textContent='('+n+')';timer=setTimeout(tick,1000)};timer=setTimeout(tick,1000)}}
+function act_(a){clearTimeout(timer);if(a==='reset'){P={g:0,stage:'learn',done:[],miss:[]};save()}if(a==='study')mode='study';begin();scrollTo({top:0})}
+function endStage(){const s=st;
+if(s.stage==='review')return screen('#18803c','Yanlışlar temizlendi.',`${s.n} kelimenin hepsini doğru bildin.`,'Çalışmaya dön','study',0);
+if(s.stage==='final')return begin();
+if(s.stage==='learn'){P.stage='test';const r=Math.min(5,wrong().filter(x=>x.g!==P.g).length);
+return screen(COL[P.g],'1. tur bitti.',`${s.first} / ${s.n} doğru. Şimdi aynı kelimeler cümlesiz geliyor${r?`, araya önceki gruplardan ${r} yanlışın da karışacak`:''}.`,'2. tura geç','go',5)}
+if(s.stage==='test'){P.miss=s.miss.map(x=>x.w);if(P.miss.length){P.stage='fix';return screen(COL[P.g],'2. tur bitti.',`${s.first} / ${s.n} doğru. Kaçırdığın ${P.miss.length} kelimeyi, doğru bilene kadar tekrar soruyorum.`,'Kaçırdıklarına geç','go',5)}}
+nextGroup()}
+function nextGroup(){const g=P.g;if(!P.done.includes(g))P.done.push(g);P.miss=[];P.stage='learn';let n=0;while(n<10&&P.done.includes(n))n++;P.g=n;
+const left=wrong().length;
+screen(COL[g],`${grp(g)} tamam.`,n<10?`Sıradaki grup: ${grp(n)}.${left?` Toplam ${left} yanlışın kayıtlı, sonraki gruplarda araya karışacaklar.`:''}`:`10 grubun hepsi bitti. ${left?`Şimdi kalan ${left} yanlışını son kez soruyorum.`:'Hiç yanlışın kalmadı!'}`,n<10?'Sıradaki gruba geç':'Devam','go',5)}
+function optsFor(c){if(!st.opts)st.opts=shuf([c,...shuf(W.filter(x=>x!==c)).slice(0,st.nopt-1)]);return st.opts}
+function render(){const c=st.q[0];if(!c)return endStage();optsFor(c);paint(COL[c.g]);const a=st.ans,show=a!=null||st.reveal,p=Math.round(st.done/st.n*100);
+const ex=st.ex?`<h2>Cümlelerde nasıl kullanılıyor?</h2><ul class="ex">${(EX[c.w]||[]).map((s,i)=>`<li><span>${i+1}</span><div>${esc(s).replace(/\*(.+?)\*/g,'<mark>$1</mark>')}</div></li>`).join('')}</ul>`:'';
+view.innerHTML=`<section class="stage"><div class="meta"><span>${NAME[st.stage]}</span><span>${st.done} / ${st.n}</span></div><div class="prog"><i style="width:${p}%"></i></div><div class="word">${esc(c.w)}</div><div class="pos">${c.p}${st.rem.has(c.w)?'<span>hatırlatma</span>':''}${S[c.w]&&S[c.w].l===0&&!st.rem.has(c.w)&&st.stage!=='learn'?'<span>daha önce yanlış</span>':''}</div></section>`+ex+
+`<h2>${st.ex?'Sence ne demek?':'Türkçesi hangisi?'}</h2><div class="opts">${st.opts.map((x,i)=>`<button data-o="${i}" class="${!show?'':x===c?'ok':i===a?'bad':'dim'}"><span>${i+1}</span>${esc(x.t)}</button>`).join('')}</div>`+
+(show?`<div class="ans"><div class="v" style="color:${st.opts[a]===c?'var(--ok)':'var(--bad)'}">${a==null?'Anlamı':st.opts[a]===c?'Doğru':'Doğrusu'}</div><div class="t">${esc(c.w)} — ${esc(c.t)}</div>${c.h?`<div class="h"><b>Aklında tut:</b> ${esc(c.h)}</div>`:''}</div><button class="go" id="next">Devam</button>`:(st.ex?'<button class="skip" id="reveal">Bilmiyorum, göster</button>':''))}
 function choose(i){if(st.ans!=null||st.reveal)return;const c=st.q[0],ok=st.opts[i]===c;st.ans=i;
-if(!st.seen.has(c.w)){st.seen.add(c.w);mark(c.w,ok);if(ok)st.first++}else if(ok)mark(c.w,1);
-mode==='learn'?learn():quiz();drawSets();if(ok&&mode==='quiz')setTimeout(()=>st&&st.ans===i&&st.q[0]===c&&next(),700)}
-function next(){const c=st.q.shift(),ok=!st.reveal&&st.opts[st.ans]===c;if(ok)st.done++;else st.q.splice(mode==='learn'?Math.min(3,st.q.length):st.q.length,0,c);st.ans=null;st.opts=null;st.reveal=false;mode==='learn'?learn():quiz();scrollTo({top:0})}
-function list(){const L=pick();view.innerHTML=`<input id="q" placeholder="Ara"><div id="tb"></div>`;
-const draw=f=>$('tb').innerHTML=L.filter(x=>!f||(x.w+' '+x.t).toLowerCase().includes(f)).map(x=>{const s=S[x.w];return`<div class="li"><div><b>${esc(x.w)}</b>${x.hard?'<i class="dot" style="background:'+COL[x.g]+'"></i>':''}<div class="mk">${x.p}${s?` · ${s.o} doğru, ${s.b} yanlış`:''}</div></div><div>${esc(x.t)}${x.h?`<div class="mk">${esc(x.h)}</div>`:''}</div></div>`}).join('');
+if(!st.seen)st.seen=new Set();if(!st.seen.has(c.w)){st.seen.add(c.w);mark(c.w,ok);if(ok)st.first++;else st.miss.push(c)}else if(ok)mark(c.w,1);
+render();drawNav();if(ok){const k=st;timer=setTimeout(()=>{if(st===k&&st.ans===i&&st.q[0]===c)next()},st.ex?1600:800)}}
+function next(){clearTimeout(timer);const c=st.q.shift(),ok=!st.reveal&&st.opts[st.ans]===c;if(ok||!st.re)st.done++;else st.q.push(c);st.ans=null;st.opts=null;st.reveal=false;render();scrollTo({top:0})}
+function list(){paint('#111');view.innerHTML=`<input id="q" placeholder="Ara"><div id="tb"></div>`;
+const draw=f=>$('tb').innerHTML=W.filter(x=>!f||(x.w+' '+x.t).toLowerCase().includes(f)).map(x=>{const s=S[x.w];return`<div class="li"><div><b>${esc(x.w)}</b>${s&&s.l===0?'<i class="dot" style="background:var(--bad)"></i>':''}<div class="mk">${x.p}${s?` · ${s.o} doğru, ${s.b} yanlış`:''}</div></div><div>${esc(x.t)}${x.h?`<div class="mk">${esc(x.h)}</div>`:''}</div></div>`}).join('');
 draw('');$('q').addEventListener('input',e=>draw(e.target.value.toLowerCase().trim()))}
-const setMode=m=>{mode=m;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));start()};
-$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
-$('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set=b.dataset.s;start()});
-view.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id;
-if(b.dataset.o)choose(+b.dataset.o);else if(id==='next')next();else if(id==='reveal'){const c=st.q[0];st.reveal=true;if(!st.seen.has(c.w)){st.seen.add(c.w);mark(c.w,0)}learn();drawSets()}
-else if(id==='dir'){dir=dir==='en'?'tr':'en';st.opts=null;quiz()}else if(id==='again')start();else if(id==='toq')setMode('quiz')});
-addEventListener('keydown',e=>{if(!st||mode==='list'||e.target.tagName==='INPUT'||!st.q[0])return;
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;begin()}});
+$('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.g=+b.dataset.s;P.stage='learn';P.miss=[];save();mode='study';begin()});
+view.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.o)choose(+b.dataset.o);else if(b.id==='next')next();else if(b.id==='act')act_(b.dataset.a);
+else if(b.id==='reveal'){const c=st.q[0];st.reveal=true;if(!st.seen)st.seen=new Set();if(!st.seen.has(c.w)){st.seen.add(c.w);mark(c.w,0);st.miss.push(c)}render();drawNav()}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const a=$('act');if(a&&e.key==='Enter'){e.preventDefault();return act_(a.dataset.a)}
+if(!st||mode==='list'||!view.querySelector('.opts'))return;
 if(/^[1-4]$/.test(e.key)&&+e.key<=st.opts.length)choose(+e.key-1);else if(e.key==='Enter'&&(st.ans!=null||st.reveal)){e.preventDefault();next()}});
-start();
+begin();
 }
 </script>
 </body>
