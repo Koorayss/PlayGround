@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100 kelime çalışma</title>
+<meta name="claude:search" content="İngilizce-Türkçe 100 kelimelik bir çalışma sayfası. Kartlarla kelimeyi öğrenir, hafıza ipuçlarını görür, sonra çoktan seçmeli testle kendini sınarsın. Yanlış yapılan kelimeler tekrar sorulur ve ayrı bir listede toplanır. Flashcard ve quiz uygulaması gibi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7f0,#1d1410);--card:light-dark(#ffffff,#2b1e18);--ink:light-dark(#2a1a12,#fbeee4);--mut:light-dark(#7a6155,#c4a999);--acc:#e8562a;--band:light-dark(#fbd9c4,#4a2a1c);--ok:#1f9d55;--bad:#d7263d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:18px 16px 14px}
+header div,main{max-width:760px;margin:auto}
+h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.05;font-weight:800}
+header p{margin:6px 0 0;opacity:.9;font-size:15px}
+main{padding:14px 16px 40px}
+nav,.sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 14px;background:var(--band);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav button{font-weight:600;flex:1}
+nav button.on,.sets button.on{background:var(--ink);color:var(--bg)}
+.sets button{min-height:38px;padding:6px 12px;font-size:14px}
+.bar{height:10px;background:var(--band);border-radius:9px;overflow:hidden;margin:4px 0 6px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.info{font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border-radius:20px;padding:28px 20px;margin:12px 0;box-shadow:0 6px 24px #0002;text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.w{font-size:clamp(32px,8vw,50px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.pos{color:var(--mut);font-size:15px}
+.tr{font-size:20px;font-weight:600}
+.hint{background:var(--band);border-radius:12px;padding:10px 12px;font-size:15px}
+.star{color:var(--acc)}
+.row{display:flex;gap:10px}.row button{flex:1;font-weight:600}
+.big{background:var(--acc);color:#fff}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opts button{text-align:start;background:var(--band);font-size:16px;padding:10px 14px}
+.opts button.ok{background:var(--ok);color:#fff}.opts button.bad{background:var(--bad);color:#fff}
+.fb{font-weight:600;min-height:24px}
+input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--band);background:var(--card);color:var(--ink);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 6px;border-bottom:1px solid var(--band);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.mk{font-size:13px;color:var(--mut)}
+.tip{font-size:13px;color:var(--mut);margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div><h1>100 kelime, yarınki quize</h1><p>Önce kartlarla öğren, sonra testle kendini sına. Yanlışlar tekrar karşına gelir.</p></div></header>
+<main>
+<nav id="modes"><button data-m="learn" class="on">Öğren</button><button data-m="quiz">Test</button><button data-m="list">Liste</button></nav>
+<div class="sets" id="sets"></div>
+<div id="view"></div>
+<p class="tip">Kısayollar: Boşluk = anlamı göster, ← bilemedim, → bildim, 1-4 = şık seç, Enter = sonraki. ★ = kitapta işaretlediğin zor kelimeler. İlerlemen bu tarayıcıda saklanır.</p>
+</main>
+<script>
+{
+const RAW=`abstain|v|1. çekimser olmak, kararsız kalmak 2. kaçınmak, uzak durmak|ab = uzak: oylamadan uzak durmak → çekimser kalmak
+advocate|n/v|avukat, savunucu / savunmak, desteklemek|ad-VOCATE ≈ aVUKAT: birini savunan kişi
+alarming|adj|korkutucu, endişe verici|
+allow|v|izin vermek|
+ancestor|n|ata, ecdat|
+application|n|1. başvuru 2. uygulama|
+appoint|v|1. atamak, tayin etmek 2. belirlemek, kararlaştırmak|
+attribute|n/v|özellik, nitelik / atfetmek, bağlamak, bir nedene dayandırmak|
+awaken|v|uyandırmak, uyanmak|
+ban|n/v|yasak / yasaklamak|
+bearable|adj|tahammül edilebilir, katlanılabilir|bear = katlanmak, -able = edilebilir → katlanılabilir
+blow|n/v|1. üfleme 2. darbe / 1. üflemek 2. esmek, uçurmak 3. patla(t)mak|
+brutal|adj|gaddar, acımasız, zalim, nezaketsiz|
+captivity|n|esaret|
+caring|adj|şefkatli, ilgili|
+cease|v|sona er(dir)mek, dur(dur)mak, din(dir)mek|
+challenge|n|1. zorluk, sorun 2. itiraz, sorgulama 3. düello, karşı koyma|
+clarify|v|açıklamak, açıklık getirmek|
+colleague|n|iş arkadaşı, meslektaş|
+commence|v|başlamak|
+commercial|n/adj|reklam / ticari|
+concurrently|adv|aynı zamanda|con = birlikte + current = akış → aynı anda akan, aynı zamanda
+contemporary|adj|çağdaş|con = birlikte + tempo = zaman → zamanıyla birlikte → çağdaş
+content|n|içerik, içindekiler|
+contest|n/v|yarışma, mücadele / 1. yarışmak 2. itiraz etmek, karşı çıkmak|Yarışmayı (contest) kaybeden sonuca itiraz eder (contest the result)
+coward|n|korkak, ödlek|
+crucially|adv|hayati bir şekilde, kritik bir biçimde|crucial = can alıcı, kritik → crucially = kritik biçimde
+defect|n/v|kusur, hata, arıza / iltica etmek, kaçmak|Defolu (de-FECT) ürün = kusurlu. Asker ülkesindeki kusurdan kaçar → iltica eder
+delightfully|adv|memnuniyetle, hoş bir şekilde|
+detest|v|iğrenmek, tiksinmek, nefret etmek|de-TEST: testlerden NEFRET ediyorum
+diagnose|v|teşhis etmek, teşhis koymak|
+discount|n/v|indirim / 1. indirim yapmak 2. önemsememek, dikkate almamak|
+disgusting|adj|iğrenç, tiksindirici|
+dissolve|v|1. çözülmek 2. sona erdirmek 3. yok olmak|
+diverse|adj|farklı, çeşitli, değişik|diversity = çeşitlilik → diverse = çeşitli
+dramatically|adv|çarpıcı biçimde, beklenmedik biçimde|
+effective|adj|1. etkili 2. geçerli, yürürlükte|
+embarrass|v|utandırmak, mahcup etmek, sıkıntı vermek|
+emission|n|salım, yayım|
+entrance|n/v|kapı, giriş / büyülemek, ilgi uyandırmak|
+exceptional|adj|istisnai, olağanüstü|
+exclusive|adj|belli bir gruba ait, özel|exclude = dışarıda bırakmak → herkesi dışarıda bırakıp sadece bir gruba özel
+exhibit|n/v|sergilenen şeyler, sergi / sergilemek|
+extraordinary|adj|olağanüstü, sıra dışı|extra + ordinary (sıradan) → sıradanın dışında
+fatigue|n|yorgunluk, bitkinlik|Fransızca "fatigué" = yorgun. Maratondan sonra "fa-tiiig" diye yığılmak
+fortress|n|kale, hisar|
+frank|adj|açık sözlü, dobra|Frank adında, lafını esirgemeyen dobra bir arkadaş düşün
+freeze|v|1. don(dur)mak 2. buz kesmek, (hava) çok soğuk olmak|
+fundamental|n/adj|temel, esas / temel, ana, önemli|fund ≈ foundation (temel) → temel, esas
+glamorous|adj|büyüleyici, çekici, göz kamaştırıcı|
+grip|n/v|1. sıkıca tutma 2. anlama, idrak / 1. sıkıca tutmak, kavramak 2. ilgisini çekmek 3. etkilemek|
+hesitantly|adv|tereddütle|hesitate = tereddüt etmek → hesitantly = tereddütle
+hijack|n/v|(uçak vb.) kaçırma(k)|
+idle|adj/v|aylak, avare, işsiz, boş / aylaklık etmek|Oyunlarda "idle" karakter: boşta duran, bir şey yapmayan
+implore|v|yalvarmak, yakarmak|im + plore (Latince ağlamak) → ağlayarak yalvarmak
+incidentally|adv|1. aklıma gelmişken, bu arada 2. tesadüfen|incident = olay. Bir olay aklına geldi → "bu arada..."
+inflexible|adj|1. kararlı, katı 2. bükülmez, esnek olmayan|
+inhabitant|n|(bir yerde) oturan kimse, sakin, yerli|
+intend|v|niyet etmek, planlamak|
+interpret|v|1. sözlü çeviri yapmak 2. anlamını açıklamak 3. yorumlamak|interpreter = tercüman: çevirir, açıklar, yorumlar
+investigate|v|araştırma yapmak, soruşturmak|
+knot|n/v|1. düğüm, ilmek 2. topuz / düğümlemek, dolaşmak|
+legible|adj|okunaklı|
+load|n|1. yük 2. sorumluluk, iş 3. sıkıntı|
+massive|adj|büyük, ağır, büyük çapta, şiddetli|
+measure|n|1. önlem, tedbir 2. ölçü 3. ölçüt, kriter|
+merchandise|n/v|mal / -in ticaretini yapmak|merchant = tüccar → tüccarın sattığı mal
+mercy|n|acıma, merhamet|
+necessity|n|ihtiyaç, gereklilik|
+network|n|ağ, iletişim ağı, şebeke|
+occupation|n|1. iş, meslek 2. meşguliyet, uğraş 3. işgal, istila|occupy = meşgul etmek / yer kaplamak. Seni meşgul eden şey = iş, uğraş; bir yeri kaplamak = işgal
+optimum|adj|en iyi, en uygun|
+option|n|seçenek, tercih, opsiyon|
+peculiar|adj|1. tuhaf, acayip 2. özgü, has|
+periodically|adv|belirli aralıklarla|
+persevere|v|azmetmek, direnmek|per + SEVERE (sert, zor): zorluklara rağmen devam → azmetmek
+preserve|v|korumak, muhafaza etmek|pre + RESERVE (ayırmak): önceden ayırıp saklamak → korumak. Preservative = koruyucu
+proceed|v|1. devam etmek, ilerlemek 2. ileri gitmek|
+proportion|n|oran, orantı|
+racial|adj|ırksal, ırki|
+recede|v|geri çekilmek, uzaklaşmak|re = geri + cede = gitmek → geri çekilmek (receding hairline = geri çekilen saç çizgisi)
+recurrence|n|tekrar, yineleme, nüksetme|re + occur (olmak) → yeniden olma, nüksetme
+repetitive|adj|tekrarlayıp duran, tekrarlı|
+respiration|n|nefes alma, solunum|respirator = solunum cihazı
+ripe|adj|1. olgun, olmuş 2. ergin, yaşlıca|
+scope|n|1. kapsam, alan, amaç 2. olanak, fırsat|
+sentimentally|adv|duygusal olarak|sentiment = duygu → sentimental = duygusal
+slaughter|n/v|kıyım, katliam / katletmek|
+spot|n/v|1. benek, leke 2. yer, nokta / bulmak, fark etmek|
+stimulate|v|harekete geçirmek, canlandırmak|stimulan = uyarıcı (kahve gibi) → seni harekete geçirir, canlandırır
+suffer|v|(acı, sıkıntı) çekmek|
+suspect|n/v|şüpheli / şüphelenmek|
+tenderly|adv|kibarca, nazik şekilde|
+treat|v|1. tedavi etmek 2. davranmak|
+truly|adv|gerçekten, tam olarak|
+unrest|n|kargaşa, karışıklık, huzursuzluk|
+vibrate|v|titre(t)mek|
+violence|n|1. doğal olayın yıkıcı gücü 2. şiddet, zorbalık, vahşet|
+vulnerable|adj|saldırıya açık, hassas, zayıf|Latince vulnus = yara → yaralanabilir, savunmasız
+withhold|v|saklamak, vermemek, alıkoymak|with + HOLD: elinde tutup vermemek`;
+const HARD="abstain advocate bearable concurrently contemporary contest crucially defect detest diverse exclusive extraordinary fatigue frank fundamental hesitantly idle implore incidentally interpret merchandise occupation persevere preserve recede recurrence respiration sentimentally stimulate vulnerable withhold".split(' ');
+const W=RAW.split('\n').map((l,i)=>{const[w,p,t,h]=l.split('|');return{w,p,t,h,hard:HARD.includes(w),g:Math.floor(i/10)}});
+const KEY='kelime100';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mark=(w,ok)=>{const s=S[w]||(S[w]={o:0,b:0,l:1});ok?s.o++:s.b++;s.l=ok?1:0;save()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SETS=[['all','Tümü (100)'],['hard','★ Zorlar (31)'],['wrong','Yanlışlarım'],...Array.from({length:10},(_,i)=>['g'+i,`${i*10+1}–${i*10+10}`])];
+let mode='learn',set='g0',dir='en',st=null;
+const pick=()=>set==='all'?W:set==='hard'?W.filter(x=>x.hard):set==='wrong'?W.filter(x=>S[x.w]&&S[x.w].l===0):W.filter(x=>x.g===+set.slice(1));
+const $=id=>document.getElementById(id),view=$('view');
+function drawSets(){const n=W.filter(x=>S[x.w]&&S[x.w].l===0).length;
+$('sets').innerHTML=SETS.map(([k,l])=>`<button data-s="${k}" class="${k===set?'on':''}">${k==='wrong'?l+' ('+n+')':l}</button>`).join('')}
+function start(){drawSets();const L=pick();
+if(mode==='list')return list();
+if(!L.length){view.innerHTML='<div class="card"><div class="tr">Bu listede kelime yok.</div><div class="pos">Yanlış yaptığın kelimeler burada toplanır.</div></div>';return}
+st={q:shuf(L),n:L.length,done:0,first:0,seen:new Set(),show:false,ans:null};mode==='learn'?learn():quiz()}
+function head(){const p=Math.round(st.done/st.n*100);return`<div class="bar"><i style="width:${p}%"></i></div><div class="info"><span>${st.done} / ${st.n} tamam</span><span>${mode==='quiz'?'İlk denemede doğru: '+st.first:'Kalan kart: '+st.q.length}</span></div>`}
+function finish(){view.innerHTML=head()+`<div class="card"><div class="w">Bitti!</div><div class="tr">${mode==='quiz'?`İlk denemede ${st.first} / ${st.n} doğru`:'Bütün kartları bildin.'}</div><div class="pos">${mode==='learn'?'Şimdi aynı grubu Test ile sına.':'Yanlışların "Yanlışlarım" listesinde.'}</div><div class="row"><button id="again">Tekrar</button>${mode==='learn'?'<button class="big" id="toq">Teste geç</button>':''}</div></div>`}
+function learn(){const c=st.q[0];if(!c)return finish();
+view.innerHTML=head()+`<div class="card" id="flip"><div class="w">${c.hard?'<span class="star">★ </span>':''}${esc(c.w)}</div><div class="pos">${c.p}</div>${st.show?`<div class="tr">${esc(c.t)}</div>${c.h?`<div class="hint">💡 ${esc(c.h)}</div>`:''}`:'<div class="pos">Anlamını aklından söyle, sonra aç.</div>'}</div>`+
+(st.show?'<div class="row"><button id="no">← Bilemedim</button><button class="big" id="yes">Bildim →</button></div>':'<div class="row"><button class="big" id="show">Anlamı göster</button></div>')}
+function lAns(ok){const c=st.q.shift();mark(c.w,ok);if(ok)st.done++;else st.q.splice(Math.min(3,st.q.length),0,c);st.show=false;learn();drawSets()}
+function quiz(){const c=st.q[0];if(!c)return finish();
+if(!st.opts){const o=shuf(W.filter(x=>x!==c)).slice(0,3);st.opts=shuf([c,...o])}
+const en=dir==='en',a=st.ans;
+view.innerHTML=head()+`<div class="row" style="margin-top:8px"><button id="dir">${en?'İngilizce → Türkçe':'Türkçe → İngilizce'} (değiştir)</button></div><div class="card"><div class="${en?'w':'tr'}">${esc(en?c.w:c.t)}</div>${en?`<div class="pos">${c.p}</div>`:''}<div class="opts">${st.opts.map((x,i)=>`<button data-o="${i}" class="${a==null?'':x===c?'ok':i===a?'bad':''}">${i+1}. ${esc(en?x.t:x.w)}</button>`).join('')}</div><div class="fb">${a==null?'':st.opts[a]===c?'Doğru!':'Doğrusu: '+esc(c.w)+' = '+esc(c.t)}</div>${a!=null&&st.opts[a]!==c&&c.h?`<div class="hint">💡 ${esc(c.h)}</div>`:''}${a!=null?'<button class="big" id="next">Sonraki (Enter)</button>':''}</div>`}
+function qAns(i){if(st.ans!=null)return;const c=st.q[0],ok=st.opts[i]===c;st.ans=i;
+if(!st.seen.has(c.w)){st.seen.add(c.w);mark(c.w,ok);if(ok)st.first++}else if(ok)mark(c.w,1);
+quiz();drawSets();if(ok)setTimeout(()=>st&&st.ans===i&&st.q[0]===c&&qNext(),700)}
+function qNext(){const c=st.q.shift(),ok=st.opts[st.ans]===c;if(ok)st.done++;else st.q.push(c);st.ans=null;st.opts=null;quiz()}
+function list(){const L=pick();view.innerHTML=`<input id="q" placeholder="Ara (İngilizce ya da Türkçe)"><table><tbody id="tb"></tbody></table>`;
+const draw=f=>$('tb').innerHTML=L.filter(x=>!f||(x.w+' '+x.t).toLowerCase().includes(f)).map(x=>{const s=S[x.w];return`<tr><td>${x.hard?'<span class="star">★</span> ':''}${esc(x.w)}<div class="mk">${x.p}${s?` · ✓${s.o} ✗${s.b}`:''}</div></td><td>${esc(x.t)}${x.h?`<div class="mk">💡 ${esc(x.h)}</div>`:''}</td></tr>`}).join('');
+draw('');$('q').addEventListener('input',e=>draw(e.target.value.toLowerCase().trim()))}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b));start()});
+$('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set=b.dataset.s;start()});
+view.addEventListener('click',e=>{const b=e.target.closest('button,#flip');if(!b)return;const id=b.id;
+if(id==='show'||(id==='flip'&&!st.show)){st.show=true;learn()}else if(id==='yes')lAns(1);else if(id==='no')lAns(0);
+else if(b.dataset.o)qAns(+b.dataset.o);else if(id==='next')qNext();else if(id==='dir'){dir=dir==='en'?'tr':'en';quiz()}
+else if(id==='again')start();else if(id==='toq'){mode='quiz';document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.m==='quiz'));start()}});
+addEventListener('keydown',e=>{if(!st||mode==='list'||e.target.tagName==='INPUT')return;
+if(mode==='learn'&&st.q[0]){if(e.key===' '&&!st.show){e.preventDefault();st.show=true;learn()}else if(st.show&&e.key==='ArrowRight')lAns(1);else if(st.show&&e.key==='ArrowLeft')lAns(0)}
+if(mode==='quiz'&&st.q[0]){if(/^[1-4]$/.test(e.key))qAns(+e.key-1);else if(e.key==='Enter'&&st.ans!=null){e.preventDefault();qNext()}}});
+start();
+}
+</script>
+</body>
+</html>
