@@ -1,0 +1,6 @@
+*.log
+stills/
+renders/silent.mp4
+renders/silent.hits.json
+renders/*_check/
+sound/*.wav

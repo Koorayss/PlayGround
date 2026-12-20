@@ -1,0 +1,10 @@
+[
+ {"id":"hook","text":"Doom beş evreni yok etmeye karar verdi. Peki hangisi en son yok olacak?"},
+ {"id":"thor","text":"Birinci evren Thor'un evreni. Asgard sağlam ama Doom tek hamlede şimşeği kesiyor. Evren yok oldu."},
+ {"id":"iron","text":"İkinci evren Iron Man'in evreni. Zırhlar Doom'un robotlarına hacklenince her şey çöküyor."},
+ {"id":"cap","text":"Üçüncü evren Kaptan Amerika'nın evreni. Kalkan Doom'un zırhına çarpıp geri dönüyor. Üç evren gitti."},
+ {"id":"cta","text":"Ama devamını göstermeden önce abone olmayı like atmayı ve arkadaşına göndermeyi unutma."},
+ {"id":"hawk","text":"İki evren kaldı. Doom Hawkeye'ın evrenine saldırıyor ama bulamıyor. Çünkü Hawkeye her savaşı kazandığı için o evren hep kazanılmış sayılıyor."},
+ {"id":"fasulye","text":"Son evren Fasulye Evren. Doom bu karakterleri küçük ve komik bulup ciddiye almıyor. Ve en son yok olacak evren burası."},
+ {"id":"outro","text":"Abone olanların en çok beğeni alan yorumu video oluyor. Sen hangi evrende yaşamak isterdin?"}
+]
