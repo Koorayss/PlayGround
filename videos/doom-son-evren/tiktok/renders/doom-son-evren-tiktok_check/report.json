@@ -1,0 +1,159 @@
+{
+ "file": "renders/doom-son-evren-tiktok.mp4",
+ "info": {
+  "has_video": true,
+  "has_audio": true,
+  "duration": 43.233333,
+  "channels": 1,
+  "sample_rate": 48000,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "frames": 1297,
+  "codec": "h264"
+ },
+ "blank_frames": [],
+ "flashes": [],
+ "frozen": [],
+ "low_motion": [],
+ "cuts": [
+  119,
+  191,
+  266,
+  333,
+  404,
+  475,
+  566,
+  719,
+  928
+ ],
+ "shots": [
+  [
+   0,
+   118
+  ],
+  [
+   119,
+   190
+  ],
+  [
+   191,
+   265
+  ],
+  [
+   266,
+   332
+  ],
+  [
+   333,
+   403
+  ],
+  [
+   404,
+   474
+  ],
+  [
+   475,
+   565
+  ],
+  [
+   566,
+   718
+  ],
+  [
+   719,
+   927
+  ],
+  [
+   928,
+   1296
+  ]
+ ],
+ "look_hints": [
+  {
+   "frame": 0,
+   "tonal_range": 195.5,
+   "flat_fill": 0.494,
+   "saturation": 0.736
+  },
+  {
+   "frame": 118,
+   "tonal_range": 201.2,
+   "flat_fill": 0.424,
+   "saturation": 0.706
+  },
+  {
+   "frame": 236,
+   "tonal_range": 235.5,
+   "flat_fill": 0.391,
+   "saturation": 0.644
+  },
+  {
+   "frame": 353,
+   "tonal_range": 210.4,
+   "flat_fill": 0.431,
+   "saturation": 0.783
+  },
+  {
+   "frame": 471,
+   "tonal_range": 229.1,
+   "flat_fill": 0.438,
+   "saturation": 0.427
+  },
+  {
+   "frame": 589,
+   "tonal_range": 235.4,
+   "flat_fill": 0.455,
+   "saturation": 0.711
+  },
+  {
+   "frame": 707,
+   "tonal_range": 235.9,
+   "flat_fill": 0.444,
+   "saturation": 0.715
+  },
+  {
+   "frame": 825,
+   "tonal_range": 203.5,
+   "flat_fill": 0.427,
+   "saturation": 0.744
+  },
+  {
+   "frame": 943,
+   "tonal_range": 215.4,
+   "flat_fill": 0.291,
+   "saturation": 0.392
+  },
+  {
+   "frame": 1060,
+   "tonal_range": 214.4,
+   "flat_fill": 0.283,
+   "saturation": 0.399
+  },
+  {
+   "frame": 1178,
+   "tonal_range": 236.1,
+   "flat_fill": 0.512,
+   "saturation": 0.586
+  },
+  {
+   "frame": 1296,
+   "tonal_range": 236.1,
+   "flat_fill": 0.521,
+   "saturation": 0.576
+  }
+ ],
+ "sound": {
+  "present": true,
+  "peak_db": -0.0,
+  "loudness_lufs": -16.1,
+  "silent_start_s": 0.0,
+  "silent_end_s": 0.15,
+  "silent_stretches": [],
+  "clipped_samples": 0
+ },
+ "problems": [
+  "large flat fills: check the TEXTURE cue"
+ ],
+ "failed": []
+}

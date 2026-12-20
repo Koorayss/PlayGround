@@ -1,0 +1,13 @@
+FILE       doom-son-evren-tiktok.mp4: 1080x1920, 30 fps, 1297 frames, 43.23 s
+BLANK      none
+FLASHES    none
+FROZEN     none
+LOW MOTION none
+CUTS       9 cuts, 10 shots, average shot 4.32 s (shortest 2.23, longest 12.30)
+           cut frames: f119, f191, f266, f333, f404, f475, f566, f719, f928
+MOTION     average change per frame 3.71 (0 = still, above 3 = busy), busiest f333
+LOOK HINTS tonal range 222 of 255 (under about 110 on most frames often means flat light); 43% of the frame is perfectly flat fill (over about 35% often means no texture)
+           these are hints. Look at the sheet before deciding.
+SOUND      present, loudness -16.1 LUFS (about -14 is the usual target), peak -0.0 dB
+
+RESULT     look at: large flat fills: check the TEXTURE cue

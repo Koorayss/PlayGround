@@ -4,3 +4,8 @@ renders/silent.mp4
 renders/silent.hits.json
 renders/*_check/
 sound/*.wav
+tiktok/*.log
+tiktok/stills/
+tiktok/renders/silent.mp4
+tiktok/renders/silent.hits.json
+tiktok/sound/*.wav
