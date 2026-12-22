@@ -1,0 +1,47 @@
+// "$10 Million, But a Snail Hunts You Forever": the real snail hides behind you from the steel-box shot on.
+import { Shot, Timeline, Video } from "../types";
+import { C, CAM, ME, P, at, clockOf, ease, lerp, st, tag } from "./common";
+import { UI } from "./hunter";
+import { money, plane, snail, snailBoat, steelBox, waves } from "./critters";
+
+export const snailV = (tl: Timeline, follow: boolean): Video => {
+  const { S, E, W } = clockOf(tl);
+  const SN = (key: string, m: Parameters<typeof snail>[0], x: number, y: number, z: number, w: number, anim?: any, toy = false) => P(key, snail(m, toy), 600, 420, x, y, z, w, anim, true);
+  const day = (label: string, from: number, to: number, t: number, a: number) => ({ label, from, steps: [[t, to]] as [number, number][], at: a, unit: "" });
+  const but = W("hook", "But"), three = W("pick", "Three"), lock = W("pick", "Locked"), rep = W("behind", "Did");
+  const HID = SN("hid", "evil", -1.3, 1.62, -4.7, 0.62, () => ({})); // sits on the couch back in the "home" set
+  const boxShot = (id: string, a: number, b: number, extra: Partial<Shot> = {}): Shot => ({ id, a, b, env: "home", cam: [C([0, 1.5, 6.0], [0, 1.45, 0], 44, 0), C([0, 1.5, 5.6], [0, 1.45, 0], 44, 0)],
+    actors: [ME(0.95, 0, st("relief", { armR: [0.4, -0.5] }), { mirror: true })], props: [HID, P("sb", steelBox(false), 600, 480, -0.75, 0, 0.2, 1.7, undefined, false)], ...extra });
+  const shots: Shot[] = [
+    { id: "money", a: 0, b: but, env: "mansion", cam: CAM.mid(1), actors: [ME(0, 0.5, st("laugh", { armL: [0.6, -0.9], armR: [0.6, -0.9] }))], props: [P("mn", money, 700, 420, -1.35, 0, -0.2, 2.0, (l) => ({ s: ease(l / 0.25) }), false), P("mn", money, 700, 420, 1.35, 0, -0.3, 2.0, (l) => ({ s: ease((l - 0.12) / 0.25) }), false)],
+      tags: [tag("green", "+$10,000,000", 0.15, { size: 1.25, y: 0.13 })], kicks: [0.3] },
+    { id: "snail", a: but, b: E("hook"), env: "mansion", cam: [C([0.2, 0.35, 3.2], [0, 0.6, 0], 42, -5), C([0.25, 0.4, 1.9], [0.15, 0.62, 0], 40, -9)], actors: [ME(-0.9, -4, st("shock"))], props: [SN("s0", "evil", 0, 0, 0, 1.45)],
+      tags: [tag("red", "IT HUNTS YOU FOREVER", W("hook", "hunt"), { size: 0.8, y: 0.14 })], kicks: [but] },
+    { id: "touch", a: S("rules"), b: W("rules", "It", 1), env: "nycNight", cam: CAM.mid(-1), actors: [ME(0.8, 0, at(W("rules", "die"), { expr: "nervous" }, { expr: "dazed", tilt: -14 }), { mirror: true })], props: [SN("s1", "evil", -1, 0, 0.3, 1.2, (l: number) => ({ x: lerp(-1.6, -0.35, l / 1.6) })) ],
+      tags: [tag("red", "TOUCH = 💀", W("rules", "touches"), { size: 1.2, y: 0.14 })], kicks: [W("rules", "die")] },
+    { id: "never", a: W("rules", "It", 1), b: W("rules", "and"), env: "savanna", cam: [C([-0.6, 0.6, 4.6], [0, 0.9, 0], 44, 4), C([0.6, 0.6, 4.2], [0, 0.9, 0], 44, 5)], actors: [], props: [SN("s2", "evil", 0, 0, 0, 1.9, (l: number) => ({ x: -0.7 + 0.3 * l }))],
+      tags: [tag("grey", "NEVER SLEEPS 😴✘", W("rules", "sleeps") - 0.2, { y: 0.12, size: 0.95 }), tag("grey", "NEVER STOPS ✘", W("rules", "stops") - 0.2, { y: 0.21, size: 0.95, rot: 3 })] },
+    { id: "knows", a: W("rules", "and"), b: E("rules"), env: "space", cam: [C([0.35, 1.9, 3.2], [0.42, 1.9, 0], 40, 0), C([0.35, 1.9, 1.7], [0.42, 1.95, 0], 38, 10)], actors: [], props: [SN("s3", "evil", 0, 0.45, 0, 2.2, (l: number) => ({ r: 0.04 * Math.sin(l * 3) }))], tags: [tag("red", "IT KNOWS WHERE YOU ARE", W("rules", "knows"), { size: 0.72, y: 0.12 })] },
+    { id: "pick", a: S("pick"), b: E("pick"), env: "home", cam: [C([0, 1.5, 6.4], [0, 2.0, 0], 46, 0), C([0, 1.5, 6.0], [0, 2.0, 0], 46, 0)], actors: [ME(0, 0.4, (l) => ({ mode: "stand", expr: "nervous", headTilt: 9 * Math.sin(l * 4) }))],
+      props: [P("mn", money, 700, 420, -1.35, 0, -0.2, 1.6, undefined, false), SN("s4", "evil", 1.35, 0, 0, 1.3, () => ({ flip: true }))], kicks: [lock] },
+    { id: "mansion", a: S("mansion"), b: W("mansion", "And"), env: "mansion", cam: [C([0, 1.2, 4.2], [0, 1.9, -2], 48, 0), C([0, 1.9, 6.6], [0, 2.3, -4], 50, 0)], actors: [ME(0, 0.6, st("grin", { armL: [0.7, -0.8], armR: [0.7, -0.8] }))], counter: day("Day", 0, 1, S("mansion") + 0.1, S("mansion")), tags: [tag("gold", "MY HOUSE 😎", W("mansion", "giant"), { y: 0.25 })] },
+    { id: "crawl", a: W("mansion", "And"), b: E("mansion"), env: "savanna", cam: [C([0, 0.5, 4.6], [0, 0.8, 0], 42, -4), C([0, 0.5, 3.8], [0, 0.8, 0], 42, -7)], actors: [], counter: { ...day("Miles away", 4200, 4199, W("mansion", "crawling"), W("mansion", "And")) }, props: [SN("s5", "evil", 0, 0, 0, 1.7, (l: number) => ({ x: -0.6 + 0.3 * l }))], tags: [tag("red", "IT'S COMING 🐌", W("mansion", "starts"), { y: 0.25 })], kicks: [W("mansion", "And")] },
+    { id: "plane", a: S("ocean"), b: W("ocean", "The", 1), env: "sea", cam: [C([0, 3.4, 6.2], [0, 3.6, 0], 48, 7), C([0, 3.4, 5.4], [0, 3.7, 0], 48, -7)], actors: [], counter: day("Day", 1, 30, S("ocean") + 0.2, S("ocean")), props: [P("pn", plane, 800, 380, 0, 2.8, 0, 3.0, (l) => ({ x: lerp(-3.2, 0.5, ease(l / 1.8)), y: 2.9 + 0.12 * Math.sin(l * 3), r: 0.1 }), false)], tags: [tag("gold", "ESCAPE! ✈️", W("ocean", "fly"), { y: 0.25 })] },
+    { id: "boat", a: W("ocean", "The", 1), b: E("ocean"), env: "sea", cam: [C([0, 1.3, 5.4], [0, 1.3, 0], 46, 5), C([0, 1.3, 4.0], [0, 1.2, 0], 44, -5)], actors: [], counter: day("Miles away", 4199, 312, W("ocean", "already"), W("ocean", "The", 1)),
+      props: [P("bt", snailBoat, 700, 640, 0, 0.05, 0, 2.3, (l) => ({ y: 0.05 + 0.1 * Math.sin(l * 3), r: 0.07 * Math.sin(l * 2.4) })), P("wv", waves, 900, 160, 0, -0.15, 0.4, 5.4)], tags: [tag("red", "NO WAY 💀", W("ocean", "boat"), { y: 0.25 })], kicks: [W("ocean", "The", 1)] },
+    boxShot("box", S("box"), E("box"), { counter: day("Year", 0, 5, S("box") + 0.2, S("box")), tags: [tag("green", "SAFE ✔", W("box", "safe"), { y: 0.25, size: 1.2 })], kicks: [W("box", "trap")] }),
+    { id: "tease", a: S("tease"), b: W("tease", "And"), env: "home", cam: [C([0, 1.5, 6.0], [0, 1.4, 0], 44, 3), C([-0.3, 1.4, 4.0], [-0.4, 1.1, 0], 42, 5)], actors: [ME(0.95, 0, st("neutral", { armR: [0.7, 0.1] }), { mirror: true })], props: [HID, P("sb", steelBox(false), 600, 480, -0.75, 0, 0.2, 1.7, undefined, false)], counter: day("Year", 5, 10, S("tease") + 0.2, S("tease")) },
+    { id: "wrong", a: W("tease", "And"), b: E("tease"), env: "home", cam: [C([0, 1.75, 2.4], [0, 1.72, 0], 40, -8), C([0, 1.75, 1.6], [0, 1.74, 0], 38, -12)], actors: [ME(0, 0, at(W("tease", "wrong"), { expr: "nervous" }, { expr: "shock" }))], tags: [tag("red", "SOMETHING IS WRONG...", W("tease", "something"), { size: 0.8, y: 0.13 })], kicks: [W("tease", "wrong")] },
+    { id: "cta", a: S("cta"), b: E("cta"), env: "home", ui: "cta", cam: [C([0, 1.5, 6.0], [0, 2.1, 0], 46, 0), C([0, 1.5, 5.6], [0, 2.1, 0], 46, 0)], actors: [ME(-0.8, 0.2, (l) => ({ mode: "stand", expr: "grin", armR: l < 1 ? [0.9, -0.3] : [0.35, -0.9 + 0.12 * Math.sin(l * 9)] }))], props: [P("sb", steelBox(false), 600, 480, 0.85, 0, 0, 1.5, undefined, false), SN("hid2", "evil", 1.5, 1.62, -4.7, 0.62, () => ({ flip: true }))] },
+    { id: "twist", a: S("twist"), b: E("twist"), env: "home", cam: [C([0, 1.2, 5.0], [0, 1.0, 0], 44, 6), C([0, 1.1, 3.0], [0, 0.95, 0], 42, -3)], actors: [], props: [P("bo", steelBox(true), 600, 480, 0, 0, 0, 2.6, undefined, false), SN("toy", "calm", 0, 0.28, 0.15, 1.35, (l: number) => ({ r: 0.12 * Math.sin(l * 12) * Math.max(0, 1 - l) }), true)],
+      tags: [tag("red", "IT'S FAKE!!", W("twist", "fake"), { size: 1.3, y: 0.13 }), tag("purple", "PLASTIC TOY", W("twist", "plastic"), { y: 0.23, rot: 4 })], kicks: [W("twist", "fake"), W("twist", "plastic")] },
+    { id: "behind", a: S("behind"), b: W("behind", "Did"), env: "nycNight", cam: [C([0, 1.6, 4.4], [0, 1.6, 0], 42, 0), C([0, 1.7, 3.4], [0, 1.75, 0], 44, 6)], actors: [ME(0, 0.3, at(W("behind", "behind"), { expr: "neutral" }, { expr: "shock" }))],
+      props: [SN("big", "evil", -0.55, -2.6, -1.1, 4.4, (l: number) => ({ y: lerp(-3.0, 0.15, ease((l - (W("behind", "right") - S("behind"))) / 0.5)) }))], tags: [tag("red", "BEHIND YOU!", W("behind", "behind"), { size: 1.3, y: 0.1 })], kicks: [W("behind", "behind"), W("behind", "behind") + 0.15] },
+    boxShot("replay", rep, E("behind"), { tags: [tag("grey", "⏪ YEAR 5", rep, { y: 0.1 }), tag("gold", "DID YOU SEE IT? 👀", rep + 0.3, { y: 0.19, rot: 3 })] }),
+    { id: "outro", a: S("outro"), b: tl.total + 1, env: "mansion", ui: "outro", cam: [C([0, 1.5, 6.2], [0, 1.9, 0], 46, 0), C([0, 1.5, 5.6], [0, 1.9, 0], 46, 0)], actors: [ME(-0.6, 0.2, st("nervous", { armR: [0.5, -0.9] }))], props: [P("mn", money, 700, 420, -1.6, 0, -0.8, 1.6, undefined, false), SN("so", "evil", 1.4, 0, 0, 1.3, (l: number) => ({ x: lerp(1.9, 0.75, l / 7), flip: true }))] },
+  ];
+  return { shots, tl, en: true, flashAt: [but, W("twist", "fake"), rep], ui: UI(tl, follow, "A FRIEND", "Take the money 💰 snails are slow 😂"),
+    fx: { flip: [S("ocean")], mono: [[W("rules", "and"), W("rules", "knows")], [W("tease", "And"), E("tease")]], freeze: [[three, lock]], punch: [three, W("pick", "two"), W("pick", "one"), lock, W("rules", "die"), W("box", "safe"), W("twist", "plastic"), W("behind", "behind")],
+      circle: [{ a: rep + 0.35, b: E("behind"), x: 380, y: 905, r: 105 }],
+      pick: { at: S("pick") + 0.1, until: E("pick"), opts: [["💰", "TAKE IT", "#2e9e4a"], ["🏃", "WALK AWAY", "#c8323a"]], three, two: W("pick", "two"), one: W("pick", "one"), lock }, thrown: { at: S("cta"), text: "INSIDE IS..." } } };
+};

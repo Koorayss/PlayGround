@@ -1,0 +1,494 @@
+{
+ "key": "tony",
+ "title": "Ya Tony Stark Endgame'de ölmeseydi?",
+ "series": "Ya ... olsaydı?",
+ "segments": [
+  {
+   "id": "s01",
+   "scene": "hook",
+   "caption": "Ya Tony Stark Endgame'de ölmeseydi? Marvel evreni bambaşka olurdu.",
+   "tts": "Ya Toni Stark Endgeym'de ölmeseydi? Marvel evreni bambaşka olurdu.",
+   "shots": [
+    {
+     "env": "battle",
+     "cam": "low",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "stern",
+       "arm": [
+        0.6,
+        -1.5
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "k": "burst",
+       "col": "#ffd23a",
+       "y": 2.4,
+       "size": 0.6,
+       "x": 0.6,
+       "w": "Endgame'de"
+      }
+     ],
+     "tags": [
+      {
+       "t": "YA TONY YAŞASAYDI?",
+       "color": "gold",
+       "w": "Ya"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "scene": "b1",
+   "caption": "Parmağını şıklatıyor ama Hulk gibi o da hayatta kalıyor. Sadece kolu yanıyor.",
+   "tts": "Parmağını şıklatıyor ama Halk gibi o da hayatta kalıyor. Sadece kolu yanıyor.",
+   "shots": [
+    {
+     "env": "battle",
+     "cam": "close",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "pained",
+       "arm": [
+        0.6,
+        -1.5
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "k": "burst",
+       "col": "#ffd23a",
+       "y": 2.1,
+       "size": 0.5,
+       "x": 0.5,
+       "w": "şıklatıyor"
+      }
+     ],
+     "tags": [],
+     "kick": [
+      "şıklatıyor"
+     ]
+    },
+    {
+     "env": "battle",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "relief",
+       "tilt": -6
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "HAYATTA!",
+       "color": "green",
+       "w": "hayatta"
+      }
+     ],
+     "from": "Hulk"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "scene": "b2",
+   "caption": "Spider-Man'in kimliği ortaya çıktığında Tony onu korumak için hemen yanında.",
+   "tts": "Spayder Men'in kimliği ortaya çıktığında Toni onu korumak için hemen yanında.",
+   "shots": [
+    {
+     "env": "nyc",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "stern",
+       "x": -0.7
+      },
+      {
+       "c": "KID_ICE",
+       "expr": "nervous",
+       "x": 0.7,
+       "s": 0.85
+      }
+     ],
+     "fx": [
+      {
+       "k": "news",
+       "text": "KİMLİĞİ AÇIKLANDI",
+       "x": 0,
+       "y": 2.6,
+       "w": "kimliği"
+      }
+     ],
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "scene": "b3",
+   "caption": "Doktor Strange'in büyüsüne gerek kalmıyor. Kimse Peter'ı unutmuyor.",
+   "tts": "Doktor Streync'in büyüsüne gerek kalmıyor. Kimse Piter'ı unutmuyor.",
+   "shots": [
+    {
+     "env": "nyc",
+     "cam": "group",
+     "cast": [
+      {
+       "c": "KID_ICE",
+       "expr": "laugh",
+       "s": 0.85
+      },
+      {
+       "c": "KAH_A",
+       "expr": "smile"
+      },
+      {
+       "c": "CIV1",
+       "expr": "smile"
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "KİMSE UNUTMUYOR",
+       "color": "green",
+       "w": "unutmuyor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "scene": "b4",
+   "caption": "Avengers dağılmıyor. Tony yeni takımı kendi elleriyle kuruyor.",
+   "tts": "Avencırs dağılmıyor. Toni yeni takımı kendi elleriyle kuruyor.",
+   "shots": [
+    {
+     "env": "hq",
+     "cam": "group",
+     "cast": [
+      {
+       "c": "KAH_B",
+       "expr": "smile"
+      },
+      {
+       "c": "KAH_A",
+       "expr": "grin",
+       "arm": [
+        0.5,
+        -1.4
+       ]
+      },
+      {
+       "c": "KAH_C",
+       "expr": "smile"
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "YENİ TAKIM",
+       "color": "gold",
+       "w": "takımı"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "scene": "b5",
+   "caption": "Ama kızı Morgan büyüyor ve babası her gece laboratuvarda.",
+   "tts": "Ama kızı Morgın büyüyor ve babası her gece laboratuvarda.",
+   "shots": [
+    {
+     "env": "home",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "KID_MIND",
+       "s": 0.7,
+       "expr": "nervous",
+       "x": -0.8
+      },
+      {
+       "c": "KAH_A",
+       "expr": "dazed",
+       "x": 0.8,
+       "sit": true
+      }
+     ],
+     "fx": [
+      {
+       "k": "zzz",
+       "x": 1.2,
+       "y": 1.9
+      }
+     ],
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "scene": "b6",
+   "caption": "Tony çok yorgun ama bırakamıyor. Çünkü dünya hep tehlikede.",
+   "tts": "Toni çok yorgun ama bırakamıyor. Çünkü dünya hep tehlaykde.",
+   "shots": [
+    {
+     "env": "hq",
+     "cam": "close",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "pained"
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "YORGUN",
+       "color": "grey",
+       "w": "yorgun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "scene": "tease",
+   "caption": "Ve sonra çoklu evrenin kapısı açılıyor. Karşısına kim çıkıyor dersin?",
+   "tts": "Ve sonra çoklu evrenin kapısı açılıyor. Karşısına kim çıkıyor dersin?",
+   "shots": [
+    {
+     "env": "latveriaPurple",
+     "cam": "wide",
+     "cast": [],
+     "fx": [
+      {
+       "k": "portal",
+       "y": 1.6,
+       "size": 1.0,
+       "w": "kapısı"
+      }
+     ],
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "scene": "cta_mid",
+   "caption": "Ama söylemeden önce: takip etmeyi, like atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!",
+   "tts": "Ama söylemeden önce. takip etmeyi layk atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!",
+   "shots": [
+    {
+     "env": "room",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "PROF",
+       "expr": "grin",
+       "arm": [
+        0.5,
+        -1.3
+       ]
+      }
+     ],
+     "fx": [],
+     "tags": []
+    }
+   ],
+   "caption_yt": "Ama söylemeden önce: abone olmayı, like atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!",
+   "tts_yt": "Ama söylemeden önce. abone olmayı layk atmayı ve bu videoyu Marvel fanı arkadaşına göndermeyi unutma!"
+  },
+  {
+   "id": "s10",
+   "scene": "twist",
+   "caption": "Başka bir evrenden gelen Doom. Ve maskenin altındaki yüz, Tony'nin yüzünün aynısı.",
+   "tts": "Başka bir evrenden gelen Dum. Ve maskenin altındaki yüz Toni'nin yüzünün aynısı.",
+   "shots": [
+    {
+     "env": "latveriaPurple",
+     "cam": "low",
+     "cast": [
+      {
+       "c": "KAH_DARK",
+       "expr": "grin",
+       "arm": [
+        0.5,
+        -1.3
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "k": "portal",
+       "y": 1.6,
+       "z": -1.5,
+       "size": 1.2
+      }
+     ],
+     "tags": [
+      {
+       "t": "DOOM?!",
+       "color": "red",
+       "w": "Doom"
+      }
+     ]
+    },
+    {
+     "env": "latveriaPurple",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "shock",
+       "x": -0.9
+      },
+      {
+       "c": "KAH_DARK",
+       "expr": "grin",
+       "x": 0.9
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "AYNI YÜZ",
+       "color": "purple",
+       "w": "aynısı"
+      }
+     ],
+     "from": "maskenin"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "scene": "t2",
+   "caption": "Tony kendi karanlık versiyonuyla yüz yüze. Biri dünyayı kurtarmak istiyor, diğeri yönetmek.",
+   "tts": "Toni kendi karanlık versiyonuyla yüz yüze. Biri dünyayı kurtarmak istiyor diğeri yönetmek.",
+   "shots": [
+    {
+     "env": "latveria",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "stern",
+       "x": -0.9,
+       "arm": [
+        0.6,
+        -0.2
+       ]
+      },
+      {
+       "c": "KAH_DARK",
+       "expr": "stern",
+       "x": 0.9,
+       "arm": [
+        0.6,
+        -0.2
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "k": "bolt",
+       "y": 1.75,
+       "w": "kurtarmak"
+      }
+     ],
+     "tags": [],
+     "kick": [
+      "yönetmek"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "scene": "t3",
+   "caption": "Belki de Tony'nin ölmesi, bu savaşı hiç yaşamamak içindi.",
+   "tts": "Belki de Toni'nin ölmesi bu savaşı hiç yaşamamak içindi.",
+   "shots": [
+    {
+     "env": "battle",
+     "cam": "close",
+     "cast": [
+      {
+       "c": "KAH_A",
+       "expr": "smile_closed"
+      }
+     ],
+     "fx": [],
+     "tags": [
+      {
+       "t": "KADER",
+       "color": "purple",
+       "w": "savaşı"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "scene": "outro",
+   "caption": "Sence Tony yaşasaydı Doom'u yenebilir miydi? Yorumlara yaz. Unutma: takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "tts": "Sence Toni yaşasaydı Dum'u yenebilir miydi? Yorumlara yaz. Unutma. takip edenlerin en çok beğeni alan yorumu video oluyor!",
+   "shots": [
+    {
+     "env": "hq",
+     "cam": "mid",
+     "cast": [
+      {
+       "c": "PROF",
+       "expr": "smile",
+       "arm": [
+        0.5,
+        -1.0
+       ]
+      },
+      {
+       "c": "KAH_A",
+       "expr": "smile"
+      }
+     ],
+     "fx": [],
+     "tags": []
+    }
+   ],
+   "caption_yt": "Sence Tony yaşasaydı Doom'u yenebilir miydi? Yorumlara yaz. Unutma: abone olanların en çok beğeni alan yorumu video oluyor!",
+   "tts_yt": "Sence Toni yaşasaydı Dum'u yenebilir miydi? Yorumlara yaz. Unutma. abone olanların en çok beğeni alan yorumu video oluyor!"
+  }
+ ],
+ "flash": [
+  "s01:Ya",
+  "s09:Doom",
+  "s10:yönetmek"
+ ],
+ "cta": {
+  "shareLabel": "MARVEL FANI"
+ },
+ "outro": {
+  "typed": "Tony olsa yenerdi 🔥"
+ },
+ "music": {
+  "bpm": 90,
+  "transpose": 3
+ }
+}
